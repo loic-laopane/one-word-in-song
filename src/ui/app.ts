@@ -519,7 +519,7 @@ export function mountApp(root: HTMLElement): void {
         <p class="note">${plural(allCards().length, 'carte')}, tirées d’un catalogue de ${plural(SONGS.length, 'chanson')}.</p>
         <div class="row"><button type="button" class="btn ghost icon-label" id="see-cards">${ICON.cards}Voir les cartes</button></div>
         <h3>Notes et corrections</h3>
-        <p class="note">Les paroles du catalogue sont à vérifier. Pendant le jeu ou dans « Voir les cartes » : ${ICON.flag} signale un extrait faux, ${ICON.music} ajoute une chanson trouvée qui manque, ${ICON.up} / ${ICON.down} note la carte. Envoie ensuite le rapport.</p>
+        <p class="note">Les extraits viennent des paroles publiées sur LRCLIB. Une erreur ou un oubli ? Pendant le jeu ou dans « Voir les cartes » : ${ICON.flag} signale un extrait faux, ${ICON.music} ajoute une chanson trouvée qui manque, ${ICON.up} / ${ICON.down} note la carte. Envoie ensuite le rapport.</p>
         <p class="rate-count"><span class="bad">${ICON.flag}${plural(n.wrong, 'extrait')} à vérifier</span><span class="good">${ICON.music}${plural(n.add, 'chanson')} à ajouter</span><span class="bad">${ICON.down}${n.bad} à retirer</span><span class="good">${ICON.up}${plural(n.good, 'bonne carte')}</span></p>
         <label class="chk"><input type="checkbox" id="pref-skipbad" ${state.prefs.skipBad ? 'checked' : ''}> Ne plus tirer les cartes notées ${ICON.down}</label>
         <div class="row">

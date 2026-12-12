@@ -57,7 +57,7 @@ export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): str
     <div class="top"><span>${esc(label)}</span><span class="dots" aria-label="${esc(DIFF_LABEL[card.difficulty])}">${'<i></i>'.repeat(card.difficulty)}</span></div>
     ${opts.timerBar ? '<div class="bar"><div data-bar></div></div>' : ''}
     <div class="word" lang="fr">${esc(card.word)}</div>
-    ${mode === 'word' ? '' : `<p class="count">${n} chanson${n > 1 ? 's' : ''} proposée${n > 1 ? 's' : ''}</p>`}
+    ${mode === 'word' ? '' : `<p class="count">${n} chanson${n > 1 ? 's' : ''} proposée${n > 1 ? 's' : ''}${card.total && card.total > n ? ` sur ${card.total} du catalogue` : ''}</p>`}
     ${list}
   </article>`;
 }

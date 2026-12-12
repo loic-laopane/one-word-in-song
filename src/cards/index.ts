@@ -34,12 +34,16 @@ export interface Card {
   word: string;
   /** Chansons dont les paroles contiennent le mot (les plus anciennes d'abord). */
   answers: Answer[];
+  /** Nombre de chansons du catalogue qui contiennent le mot (au moins answers.length). */
+  total?: number;
   difficulty: Difficulty;
   custom?: boolean;
 }
 
 /** Une carte n'existe que si au moins ce nombre de chansons contiennent le mot. */
 export const MIN_ANSWERS = 3;
+/** Au plus ce nombre de chansons proposées sur une carte, prises dans toutes les décennies. */
+export const MAX_ANSWERS = 12;
 
 /** Mots grammaticaux : jamais une carte, même s'ils se glissent dans le catalogue. */
 const STOP = new Set(('les des une est pas que qui pour dans sur avec mais plus tout tous toute toutes elle elles ils nous vous mon ton son mes tes ses notre votre leur leurs moi toi lui ce cet cette ces quand comme rien bien tres sans sous chez fait faire etre avoir encore aussi alors donc car puis deja meme autre autres').split(' '));
@@ -58,6 +62,8 @@ const FORMS: Record<string, string[]> = {
   mou: ['molle'], doux: ['douce'], faux: ['fausse'], roux: ['rousse'], blanc: ['blanche'], franc: ['franche'],
   sec: ['seche'], frais: ['fraiche'], long: ['longue'], jaloux: ['jalouse'], heureux: ['heureuse'], oeil: ['yeux'],
   ciel: ['cieux'], aller: ['va', 'vais', 'vont', 'irai', 'ira', 'allons', 'allez', 'allait'],
+  boire: ['boit', 'buv', 'boiv', 'bu'], dormir: ['dor'], courir: ['cour'], mourir: ['meur', 'mour'],
+  partir: ['part'], ecrire: ['ecri'],
 };
 
 /** Débuts de mot qui montrent la présence du mot dans les paroles (pluriel, féminin, conjugaison). */
@@ -72,15 +78,35 @@ export function wordStems(word: string): string[] {
 
 /** Ce mot des paroles est-il une forme du mot cherché ? (« l'amour » compte pour « amour ») */
 export function isFormOf(token: string, word: string): boolean {
-  const t = normalize(token).replace(/^([a-z]['’])+/, '');
+  const t = normalize(token).replace(/^([a-z]{1,3}['’])+/, '');
   const n = normalize(word.trim());
   // Mots courts : seulement le pluriel (« vies », pas « vieux » pour « vie »).
   const max = n.length <= 3 ? n.length + 1 : n.length + 4;
   const [stem, ...forms] = wordStems(word);
-  return (stem.length >= 2 && t.startsWith(stem) && t.length <= max) || forms.some((f) => t.startsWith(f) && t.length <= f.length + 2);
+  return (stem.length >= 2 && t.startsWith(stem) && t.length <= max) || forms.some((f) => t.startsWith(f) && t.length <= f.length + 4);
 }
 
 const difficultyOf = (n: number): Difficulty => (n >= 8 ? 1 : n >= 5 ? 2 : 3);
+
+/** Petit hachage stable : le choix des chansons d'une carte ne change pas d'un lancement à l'autre. */
+const hash = (s: string) => [...s].reduce((h, c) => (Math.imul(h, 31) + c.charCodeAt(0)) | 0, 7);
+
+/** Mot très répandu : au plus MAX_ANSWERS chansons, une décennie après l'autre pour toutes les générations. */
+function pickAnswers(all: Answer[], key: string): Answer[] {
+  if (all.length <= MAX_ANSWERS) return all;
+  const decades = new Map<number, Answer[]>();
+  for (const a of all) {
+    const d = Math.floor((a.year ?? 0) / 10);
+    decades.set(d, [...(decades.get(d) ?? []), a]);
+  }
+  const queues = [...decades.entries()].sort((a, b) => a[0] - b[0])
+    .map(([, list]) => list.sort((a, b) => hash(a.song + key) - hash(b.song + key)));
+  const out: Answer[] = [];
+  for (let round = 0; out.length < MAX_ANSWERS; round++) {
+    for (const q of queues) if (q[round] && out.length < MAX_ANSWERS) out.push(q[round]);
+  }
+  return out;
+}
 
 /** Cartes construites en inversant le catalogue : un mot → les chansons qui le contiennent. */
 export function buildCards(songs: readonly Song[]): Card[] {
@@ -101,8 +127,9 @@ export function buildCards(songs: readonly Song[]): Card[] {
     .filter(([, e]) => e.answers.length >= MIN_ANSWERS)
     .map(([key, e]) => {
       const word = [...e.spellings.entries()].sort((a, b) => b[1] - a[1])[0][0];
-      const answers = e.answers.sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.title.localeCompare(b.title, 'fr'));
-      return { id: `m-${key}`, word, answers, difficulty: difficultyOf(answers.length) };
+      const answers = pickAnswers(e.answers, key)
+        .sort((a, b) => (a.year ?? 9999) - (b.year ?? 9999) || a.title.localeCompare(b.title, 'fr'));
+      return { id: `m-${key}`, word, answers, total: e.answers.length, difficulty: difficultyOf(e.answers.length) };
     })
     .sort((a, b) => a.word.localeCompare(b.word, 'fr'));
 }
