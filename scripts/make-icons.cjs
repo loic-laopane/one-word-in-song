@@ -4,7 +4,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 // L’écran de démarrage natif vient ensuite du visuel : python3 scripts/make-splash.py (remplace les splash.png générés).
 const OUT=path.join(__dirname,'..','assets');
 const FONT=path.join(__dirname,'..','node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2');
-const K='#2f6fe0', KD='#0d1638', CREAM='#f4ead5';
+const K='#2f6fe0', KD='#0d1638', CREAM='#f4ead5', PINK='#ff2e88';
 // Logo du verso des cartes (src/ui/card.ts, LOGO) : un vinyle traversé du titre.
 const logo=`
   <circle cx="100" cy="150" r="60" fill="#0b0c16" stroke="${K}" stroke-width="6"/>
@@ -33,13 +33,14 @@ const jobs=[
 ];
 // Visuel de l'écran de démarrage (src/assets/splash.jpg), en portrait.
 const splashJpg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="100%" height="100%">
-  <radialGradient id="g" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#1d2f86"/><stop offset="1" stop-color="#070b26"/></radialGradient>
+  <radialGradient id="g" cx=".5" cy=".42" r=".75"><stop offset="0" stop-color="#3a1170"/><stop offset="1" stop-color="#0e0522"/></radialGradient>
   <rect width="1080" height="1920" fill="url(#g)"/>
-  <g transform="translate(540 820) scale(4.4) translate(-100 -150)">${logo}</g>
+  <g transform="translate(540 820) scale(4.4) translate(-100 -150)">${logo.replaceAll(K,PINK)}</g>
   <text x="540" y="1250" text-anchor="middle" font-family="R" font-weight="800" font-size="46" fill="${CREAM}" opacity=".8">Un mot, des chansons</text>
 </svg>`;
 (async()=>{const b=await chromium.launch();
-for(const [name,px,s] of jobs){const p=await b.newPage({viewport:{width:px,height:px}});
+// --splash : seulement le visuel de l'écran de démarrage, sans régénérer les icônes.
+for(const [name,px,s] of process.argv.includes('--splash')?[]:jobs){const p=await b.newPage({viewport:{width:px,height:px}});
   await p.setContent(`<style>@font-face{font-family:R;font-weight:800;src:url(data:font/woff2;base64,${fs.readFileSync(FONT).toString('base64')})}html,body{margin:0;background:transparent}</style>${s}`);
   await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(100);
   await p.screenshot({path:path.join(OUT,name),omitBackground:name==='icon-foreground.png'});await p.close();}

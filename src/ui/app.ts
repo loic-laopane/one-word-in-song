@@ -278,6 +278,7 @@ export function mountApp(root: HTMLElement): void {
     ];
     view.innerHTML = `<div class="home">
       <h1 class="logo">One Word<span>in Song</span></h1>
+      <div class="eq" aria-hidden="true">${'<i></i>'.repeat(7)}</div>
       <p class="tagline">Un mot, et toutes les chansons qui le chantent.</p>
       <nav class="menu" aria-label="Menu principal">${items.map(([v, icon, label, sub]) => `
         <button type="button" class="menu-item" data-go="${v}">${icon}<span><b>${label}</b><small>${sub}</small></span>${ICON.chevron}</button>`).join('')}
