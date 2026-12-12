@@ -1,0 +1,137 @@
+1960|Dalida|Les enfants du Pirée
+1962|Johnny Hallyday|L'idole des jeunes
+1963|Françoise Hardy|Le premier bonheur du jour
+1964|Serge Gainsbourg|Couleur café
+1966|Jacques Dutronc|J'aime les filles
+1968|Françoise Hardy|Comment te dire adieu
+1969|Serge Gainsbourg|La Javanaise
+1970|Mike Brant|Laisse-moi t'aimer
+1971|Michel Sardou|J'habite en France
+1972|Mike Brant|Qui saura
+1973|Alain Souchon|L'amour en fuite
+1974|Julien Clerc|Ce n'est rien
+1975|Yves Simon|Au pays des merveilles de Juliet
+1976|Véronique Sanson|Amoureuse
+1977|Alain Souchon|Jamais content
+1978|Michel Sardou|Je vole
+1980|Julien Clerc|Mélissa
+1981|Bernard Lavilliers|Stand the ghetto
+1982|Alain Chamfort|Manureva
+1983|Michel Delpech|Que Marianne était jolie
+1984|Jean-Jacques Goldman|Long is the road
+1985|Jean-Jacques Goldman|Compte pas sur moi
+1986|Étienne Daho|Tombé pour la France
+1987|Elsa|T'en va pas
+1988|Mylène Farmer|Ainsi soit je
+1989|Vanessa Paradis|Tandem
+1990|Jean-Jacques Goldman|Il me restera
+1990|Mylène Farmer|Regrets
+1991|Patrick Bruel|J'te l'dis quand même
+1992|Pierre Bachelet|Elle est d'ailleurs
+1992|Mylène Farmer|Je t'aime mélancolie
+1993|Patricia Kaas|Il me dit que je suis belle
+1993|Florent Pagny|Si tu veux m'essayer
+1994|Céline Dion|Je sais pas
+1995|Zazie|Je suis un homme
+1995|Les Innocents|Un homme extraordinaire
+1996|Alain Souchon|C'est déjà ça
+1996|Mylène Farmer|XXL
+1997|Pascal Obispo|Fan
+1997|Patrick Fiori|Elle est
+1998|Zazie|Rue de la paix
+1998|Native|Si tu pars
+1998|Liane Foly|La vie ne m'apprend rien
+1999|Mylène Farmer|L'âme-stram-gram
+1999|Les Enfoirés|Le pouvoir des fleurs
+1999|Tryo|Serre-moi
+1999|Lara Fabian|Je suis malade
+2000|Jean-Louis Aubert|Alter ego
+2000|Calogero|Prendre racine
+2000|Pascal Obispo|Pas besoin de toi
+2001|Natasha St-Pier|Je n'ai que mon âme
+2001|Gérald De Palmas|Tomber
+2002|Indochine|J'ai demandé à la lune
+2002|Patrick Bruel|Mon amant de Saint-Jean
+2003|Indochine|Mao boy
+2003|M|Onde sensuelle
+2003|Calogero|Yalla
+2004|Corneille|Seul au monde
+2004|Indochine|Ladyboy
+2004|M|Qui de nous deux
+2005|Calogero|Pomme C
+2005|Amel Bent|Ne retiens pas tes larmes
+2005|Jenifer|Ma révolution
+2006|Raphaël|Ne partons pas fâchés
+2006|Bénabar|Le fou rire
+2006|Sinik|Une époque formidable
+2007|Renan Luce|Repenti
+2007|Thomas Dutronc|J'aime plus Paris
+2007|Abd al Malik|Gibraltar
+2008|BB Brunes|Dis-moi
+2008|Emily Loizeau|Pend-moi
+2009|Olivia Ruiz|Elle panique
+2009|Mademoiselle K|Jamais la paix
+2009|Indochine|Little Dolls
+2010|Ben Mazué|Vivant
+2010|Grand Corps Malade|Roméo kiffe Juliette
+2011|Christophe Willem|Cool
+2011|Shaka Ponk|My name is Stain
+2012|Mika|Elle me dit
+2012|Sexion d'Assaut|Avant qu'elle parte
+2012|La Fouine|Ma meilleure
+2013|Maître Gims|Zombie
+2013|Christine and the Queens|Saint Claude
+2013|Fauve|Blizzard
+2014|Fréro Delavega|Le chant des sirènes
+2014|Calogero|Un jour au mauvais endroit
+2014|Kendji Girac|Conmigo
+2015|Lilly Wood and the Prick|Prayer in C
+2015|Nekfeu|On verra
+2015|Jain|Come
+2015|M. Pokora|Juste une photo de toi
+2016|Vianney|Pas là
+2016|Matt Pokora|Cette année-là
+2016|Amir|On dirait
+2016|Soprano|Le diable ne s'habille plus en Prada
+2017|Kendji Girac|Tiago
+2017|Claudio Capéo|Ça va ça va
+2017|Bigflo & Oli|Je suis
+2017|Nekfeu|Ecrire
+2018|Jul|On m'appelle l'ovni
+2018|Vianney|Beau-papa
+2018|Angèle|Je veux tes yeux
+2018|Bigflo & Oli|La vraie vie
+2019|Angèle|Flemme
+2019|Clara Luciani|Nue
+2019|Hatik|Angela
+2019|Ninho|Lettre à une femme
+2019|Aya Nakamura|Copines
+2020|Aya Nakamura|Jolie nana
+2020|Dadju|Bob Marley
+2020|Gims|Immortel
+2020|Suzane|SLT
+2020|Wejdene|Anissa
+2021|Lujipeka|Montagnes russes
+2021|Pomme|Je sais pas danser
+2021|Bigflo & Oli|Coup de vieux
+2021|Ninho|Jefe
+2021|Hoshi|Je vous trouve pas très chic
+2022|Ben Mazué|La femme idéale
+2022|Juliette Armanet|Qu'importe
+2022|Gazo|Die
+2022|Angèle|Démons
+2023|Tiakola|Meuda
+2023|Indochine|Nos célébrations
+2023|Zaho de Sagazan|Aspiration
+2023|Pierre de Maere|Roi
+2023|Juliette Armanet|Tu me play
+2024|Ben Mazué|Quand je marche
+2024|Gims|Ciel
+2024|Santa|Eva
+2024|Pierre Garnier|Chaque seconde
+2024|Clara Luciani|Tout pour moi
+2025|Santa|Popcorn salé
+2025|Pierre Garnier|Nous on sait
+2025|Zaho de Sagazan|Ne te regarde pas
+2025|Aya Nakamura|Désarmer
+2025|Gims|Sois pas timide
