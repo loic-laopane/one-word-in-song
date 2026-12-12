@@ -1,0 +1,74 @@
+name: Android APK
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Installer les dépendances
+        run: npm ci
+
+      - name: Vérifier les types et lancer les tests
+        run: |
+          npm run typecheck
+          npm test
+
+      - name: Construire l'app web
+        run: npm run build
+        env:
+          APP_BUILD: ${{ github.run_number }} # version affichée = versionName de l'APK
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Synchroniser Capacitor
+        run: npx cap sync android
+
+      - name: Construire l'APK
+        working-directory: android
+        run: ./gradlew assembleDebug -PversionCode=${{ github.run_number }} --no-daemon
+
+      - name: Renommer l'APK
+        run: |
+          mkdir -p out
+          cp android/app/build/outputs/apk/debug/app-debug.apk "out/one-word-in-song-${{ github.run_number }}.apk"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: one-word-in-song-apk-${{ github.run_number }}
+          path: out/*.apk
+          retention-days: 30
+
+      - name: Publier la version de test (main uniquement)
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release delete android-latest --cleanup-tag --yes || true
+          gh release create android-latest out/*.apk \
+            --target "${{ github.sha }}" \
+            --prerelease \
+            --title "APK de test (build ${{ github.run_number }})" \
+            --notes "APK Android de test, construit depuis ${{ github.sha }}. Sur le téléphone : télécharger le fichier .apk, l'ouvrir et autoriser l'installation d'applications inconnues."
