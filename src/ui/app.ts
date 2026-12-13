@@ -5,6 +5,7 @@ import { Share } from '@capacitor/share';
 import {
   addExtra, createGame, DEFAULT_SETTINGS, leaders, LIMITS, livePoints, nextTeam, resolveCard, sanitizeSettings, startCard, toggleSong,
   type Game, type Outcome, type Settings,
+  NOBODY_POINT,
   type Play,
 } from '../game/engine';
 import { HistoryPile } from '../game/history';
@@ -18,7 +19,7 @@ import { buzz, keepAwake, onBack, onPause, setSilent, setVibrations } from '../n
 import { beep, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound } from './sound';
 import { getLan, type Addr, type FoundGame } from '../net/lan';
 import {
-  allowed, drawerOf, members, newId, nextTeamIndex, roleOf, startProblem,
+  allowed, drawerOfGame, members, newId, nextTeamIndex, roleOf, startProblem,
   type Action, type Lobby, type Role, type Snapshot,
 } from '../net/protocol';
 import { GuestSession, HostSession, type GuestStatus } from '../net/session';
@@ -80,6 +81,8 @@ interface State {
   lan: LanState | null;
   /** Écran « Rejoindre une partie Wi-Fi ». */
   joining: boolean;
+  /** Partie Wi-Fi à créer : chacun pour soi (sinon par équipes). */
+  lanSolo: boolean;
 }
 
 type SavedSettings = Partial<Settings> & { defaultsVersion?: number };
@@ -116,6 +119,7 @@ export function mountApp(root: HTMLElement): void {
     dealing: false,
     lan: null,
     joining: false,
+    lanSolo: false,
   };
   // Historique des cartes vues, conservé entre les parties et les lancements de l'app.
   const pile = new HistoryPile({ load: () => load<string[]>(SEEN_KEY), save: (ids) => save(SEEN_KEY, ids) });
@@ -265,6 +269,7 @@ export function mountApp(root: HTMLElement): void {
   /** Ouvre Classique ou Wi-Fi avec les réglages par défaut (et les dernières équipes). */
   function openMode(v: 'classic' | 'lan') {
     state.settings = sanitizeSettings(JSON.parse(JSON.stringify(state.defaults)) as Settings);
+    if (v === 'lan' && state.lanSolo) state.settings.perTurn = 1; // chacun pour soi : une carte par joueur
     state.picking = null;
     state.view = v;
     render();
@@ -295,7 +300,8 @@ export function mountApp(root: HTMLElement): void {
 
   /** Réglages d'une partie (temps, paquet, niveaux) : partie en cours ou valeurs par défaut. */
   function gameOptions(s: Settings): string {
-    return `${stepper('perTurn', 'Cartes par équipe à chaque tour', String(s.perTurn))}
+    const solo = state.view === 'lan' && state.lanSolo && !state.game;
+    return `${stepper('perTurn', solo ? 'Cartes par joueur à chaque tour' : 'Cartes par équipe à chaque tour', String(s.perTurn))}
         ${stepper('seconds', 'Temps pour trouver des chansons', `${s.seconds} s`, '1 minute par défaut')}
         ${stepper('deckSize', 'Cartes dans la partie', String(s.deckSize), deckNote(s))}
         <div class="field"><span class="label" id="lbl-diff">Cartes à tirer</span>
@@ -349,10 +355,29 @@ export function mountApp(root: HTMLElement): void {
   function renderSetup() {
     const s = state.settings;
     const lanMode = state.view === 'lan';
+    const solo = lanMode && state.lanSolo;
+    const modePanel = lanMode ? `<section class="panel">
+          <h2>${ICON.wifi}Mode de jeu</h2>
+          <div class="seg" role="radiogroup" aria-label="Mode de jeu">
+            <button type="button" role="radio" data-solo="0" aria-checked="${!solo}">Par équipes</button>
+            <button type="button" role="radio" data-solo="1" aria-checked="${solo}">Chacun pour soi</button>
+          </div>
+          <p class="note">${solo
+            ? `De ${LIMITS.players.min} à ${LIMITS.players.max} joueurs, chacun sur son téléphone. À ton tour, tu tires une carte et tu donnes chaque chanson trouvée au joueur qui l’a chantée.`
+            : 'Des équipes d’au moins deux joueurs : celui qui tire voit les chansons, ses coéquipiers les cherchent.'}</p>
+        </section>` : '';
+    const rules = solo
+      ? `<li>À son tour, un joueur tire une carte et dit le mot. Tous les autres cherchent des chansons qui le contiennent.</li>
+          <li>Il valide chaque chanson trouvée et choisit qui l’a trouvée, même hors liste.</li>
+          <li>Première chanson proposée trouvée : 2 points. Chaque chanson de plus : 1 point. Personne ne trouve : ${NOBODY_POINT} point pour celui qui a tiré.</li>`
+      : `<li>Un joueur tire une carte : un mot. Son équipe cite des chansons françaises dont les paroles contiennent ce mot.</li>
+          <li>Lui seul voit les chansons proposées et valide celles qui sont trouvées.</li>
+          <li>Première chanson proposée trouvée : 2 points. Chaque chanson de plus, proposée ou non : 1 point.</li>`;
     view.innerHTML = `${topbar(lanMode ? 'Multijoueur Wi-Fi' : 'Classique', lanMode ? ICON.wifi : ICON.classic)}
     <div class="setup">
       <div class="col">
-        <section class="panel">
+        ${modePanel}
+        <section class="panel"${solo ? ' hidden' : ''}>
           <h2>${ICON.team}Équipes</h2>
           ${lanMode ? '<p class="note">Si tu crées la partie, les autres joueurs choisiront parmi ces équipes.</p>' : ''}
           <div class="field"><span class="label">${lanMode ? 'Au moins deux joueurs par équipe' : 'Équipes de deux joueurs'}</span>
@@ -371,9 +396,8 @@ export function mountApp(root: HTMLElement): void {
           ${gameOptions(s)}
         </section>
         <ul class="rules">
-          <li>Un joueur tire une carte : un mot. Son équipe cite des chansons françaises dont les paroles contiennent ce mot.</li>
-          <li>Lui seul voit les chansons proposées et valide celles qui sont trouvées.</li>
-          <li>Première chanson proposée trouvée : 2 points. Chaque chanson de plus, proposée ou non : 1 point.</li>
+          ${rules}
+          <li>Glisse la carte vers la gauche pour passer à la suivante, même avant la fin du temps.</li>
         </ul>
       </div>
       ${CARDS.length ? `<div class="preview">${renderCard(CARDS[0], teamColor(0, s), { mode: 'reveal' })}</div>` : ''}
@@ -391,6 +415,17 @@ export function mountApp(root: HTMLElement): void {
       persist();
     };
     bindGameOptions(s, () => { /* partie en cours de réglage seulement */ });
+    view.querySelectorAll<HTMLButtonElement>('[data-solo]').forEach((b) => b.addEventListener('click', () => {
+      syncNames();
+      const typed = view.querySelector<HTMLInputElement>('#lan-name')?.value.trim();
+      if (typed) setPlayerName(typed); // le prénom déjà saisi reste après le changement de mode
+      const solo = b.dataset.solo === '1';
+      if (solo === state.lanSolo) return;
+      state.lanSolo = solo;
+      // Chacun pour soi : une carte par joueur, puis au suivant (modifiable).
+      s.perTurn = solo ? 1 : state.defaults.perTurn;
+      rerender();
+    }));
     view.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => {
       b.addEventListener('click', () => {
         syncNames();
@@ -649,7 +684,7 @@ export function mountApp(root: HTMLElement): void {
   }
 
   /** Chanson trouvée par les joueurs mais absente des propositions : on la note pour le rapport. */
-  function askSong(id: string) {
+  function askSong(id: string, then?: () => void) {
     if (root.querySelector('.modal')) return;
     const card = getCard(id);
     const added = noteOf(id)?.add ?? [];
@@ -676,6 +711,7 @@ export function mountApp(root: HTMLElement): void {
       refreshRate(id);
       buzz('tick');
       toast('Chanson notée : elle sera dans le rapport');
+      then?.();
     });
     title.focus();
   }
@@ -786,8 +822,9 @@ export function mountApp(root: HTMLElement): void {
   async function createLan(name: string) {
     const me = playerId();
     const lobby: Lobby = {
-      gid: newId(), hostName: name, teams: [...state.settings.teams], colors: [...state.settings.colors],
+      gid: newId(), hostName: name, teams: state.lanSolo ? [] : [...state.settings.teams], colors: state.lanSolo ? [] : [...state.settings.colors],
       players: [{ id: me, name, team: null, seat: 0, online: true, host: true }], started: false, code: null,
+      ...(state.lanSolo ? { solo: true } : {}),
     };
     await openHost(lobby, me);
   }
@@ -846,9 +883,9 @@ export function mountApp(root: HTMLElement): void {
       const drawn = view.querySelector<HTMLElement>('#drawn');
       switch (a.t) {
         case 'draw': if (g.phase === 'ready' || g.phase === 'result') drawCard(g); break;
-        case 'toggle': if (g.phase === 'card') { toggleSong(g, a.song); afterScoreChange(g, g.found.includes(a.song)); } break;
-        case 'extra': if (g.phase === 'card') { addExtra(g, a.d); afterScoreChange(g, a.d > 0); } break;
-        case 'finish': if (g.phase === 'card') finishCard(g, 'done'); break;
+        case 'toggle': if (g.phase === 'card') { toggleSong(g, a.song, a.by); afterScoreChange(g, g.found.includes(a.song)); } break;
+        case 'extra': if (g.phase === 'card') { addExtra(g, a.d, a.by); afterScoreChange(g, a.d > 0); } break;
+        case 'finish': if (g.phase === 'card') finishCard(g, 'done', a.pass ? drawn : undefined); break;
         case 'timeout': if (g.phase === 'card') finishCard(g, 'timeout'); break;
         case 'next': if (drawn) swipeToNext(drawn); else { state.awaitDraw = true; render(); } break;
         case 'nextTeam':
@@ -1014,8 +1051,15 @@ export function mountApp(root: HTMLElement): void {
       <span class="badge">Partie Wi-Fi</span>
       ${isHost
         ? `<p class="note">Les autres joueurs ouvrent One Word in Song sur le même Wi-Fi, puis <b>Rejoindre une partie</b>.${l.code ? `<br>Code de la partie : <b class="code">${esc(l.code)}</b>` : ''}</p>`
-        : '<p class="note">Choisis ton équipe. Celui qui tire voit la réponse ; son partenaire lit les mots à voix haute.</p>'}
-      <div class="lteams">${l.teams.map((t, i) => {
+        : l.solo
+          ? '<p class="note">Chacun pour soi : à ton tour, tu tires une carte et tu dis le mot ; les autres cherchent les chansons.</p>'
+          : '<p class="note">Choisis ton équipe. Celui qui tire voit la réponse ; son partenaire lit les mots à voix haute.</p>'}
+      ${l.solo ? `<div class="lteam solo-list">
+          <div class="lt-head"><b>Chacun pour soi</b><span>${l.players.filter((p) => p.online).length} / ${LIMITS.players.max} joueurs</span></div>
+          <ul>${l.players.map((p) => `<li class="${p.online ? '' : 'off'}" style="${tint(paletteColor(TEAM_PALETTE[l.players.filter((x) => x.online).indexOf(p)]?.id))}"><i></i>${esc(p.name)}${p.id === lan.me ? ' <em>(toi)</em>' : ''}${p.host ? ' <em>· hôte</em>' : ''}${p.online ? '' : ' <em>· déconnecté</em>'}</li>`).join('')}</ul>
+          <p class="note">On tire les cartes dans cet ordre.</p>
+        </div>` : ''}
+      <div class="lteams"${l.solo ? ' hidden' : ''}>${l.teams.map((t, i) => {
         const list = members(l, i);
         const mine = me?.team === i;
         return `<div class="lteam${mine ? ' mine' : ''}" style="${tint(lanColor(l, i))}">
@@ -1024,7 +1068,7 @@ export function mountApp(root: HTMLElement): void {
           ${mine ? '' : `<button type="button" class="btn ghost" data-team="${i}">Rejoindre ${esc(t)}</button>`}
         </div>`;
       }).join('')}</div>
-      ${waiting.length ? `<p class="note">Sans équipe : ${waiting.map((p) => esc(p.name)).join(', ')}</p>` : ''}
+      ${waiting.length && !l.solo ? `<p class="note">Sans équipe : ${waiting.map((p) => esc(p.name)).join(', ')}</p>` : ''}
       ${isHost
         ? (problem
           // Tant que tout le monde n'est pas prêt : bouton grisé, en attente, avec ce qui manque.
@@ -1047,16 +1091,24 @@ export function mountApp(root: HTMLElement): void {
   function startLan() {
     const lan = state.lan;
     if (!lan?.host || !lan.lobby || startProblem(lan.lobby)) return;
-    const settings = sanitizeSettings({ ...state.settings, teams: lan.lobby.teams, colors: lan.lobby.colors });
-    lan.lobby.started = true;
+    const l = lan.lobby;
+    // Chacun pour soi : les « équipes » de la partie sont les joueurs connectés, dans leur ordre d'arrivée
+    // (un joueur parti du salon n'a pas de tour : la partie l'attendrait).
+    const seated = l.players.filter((p) => p.online);
+    const settings = l.solo
+      ? sanitizeSettings({ ...state.settings, solo: true, teams: seated.map((p) => p.name), colors: TEAM_PALETTE.slice(0, seated.length).map((c) => c.id) })
+      : sanitizeSettings({ ...state.settings, teams: l.teams, colors: l.colors });
+    const game = newGame(settings, true);
+    if (l.solo) game.players = seated.map((p) => p.id);
+    l.started = true;
     lan.host.changed();
-    hostBroadcast({ t: 'start', game: newGame(settings, true) });
+    hostBroadcast({ t: 'start', game });
   }
 
   /* ---------------- Partie ---------------- */
 
   function scoreboard(g: Game) {
-    return `<div class="scores">${g.settings.teams.map((t, i) => `
+    return `<div class="scores${g.settings.teams.length > 4 ? ' many' : ''}">${g.settings.teams.map((t, i) => `
       <div class="sc${i === g.team && g.phase !== 'end' ? ' on' : ''}" style="${tint(teamColor(i))}">
         <span>${esc(t)}</span><b>${g.scores[i]}</b>
       </div>`).join('')}</div>`;
@@ -1076,8 +1128,17 @@ export function mountApp(root: HTMLElement): void {
     return p.outcome === 'timeout' ? 'Temps écoulé' : 'Aucune chanson';
   }
 
-  function outcomeText(p: Play, team: string): string {
+  /** Chacun pour soi : qui gagne combien sur une carte (« Léa +2 · Tom +1 »). */
+  const gainsText = (p: Play, g: Game) => (p.gains ?? []).flatMap((n, i) => (n > 0 ? [`${esc(g.settings.teams[i])} +${n}`] : [])).join(' · ');
+
+  function outcomeText(p: Play, g: Game): string {
+    const team = esc(g.settings.teams[g.team]);
     const songs = p.found.length + p.extra;
+    if (p.gains) {
+      return songs
+        ? `${plural(songs, 'chanson')} : ${gainsText(p, g)}.`
+        : `Personne n’a trouvé : ${plural(NOBODY_POINT, 'point')} pour ${team}.`;
+    }
     if (!p.points) return 'Pas de point sur cette carte. Voici les chansons qu’il fallait trouver.';
     return `${plural(songs, 'chanson')} : ${plural(p.points, 'point')} pour ${team}.`;
   }
@@ -1086,10 +1147,12 @@ export function mountApp(root: HTMLElement): void {
   function turnLog(g: Game): string {
     return `<ul class="log">${g.turn.map((p) => {
       const c = getCard(p.cardId);
-      const titles = p.found.map((id) => c.answers.find((a) => a.song === id)?.title).filter(Boolean) as string[];
-      if (p.extra) titles.push(`${p.extra} hors liste`);
-      const tag = p.points ? `+${p.points} pt${p.points > 1 ? 's' : ''}` : '0 pt';
-      return `<li class="${p.points ? 'found' : 'none'}" data-card="${esc(p.cardId)}"><span><b>${esc(c.word)}</b><small>${titles.length ? esc(titles.join(' · ')) : 'Aucune chanson trouvée'}</small></span><em>${tag}</em>${rateBar(p.cardId)}</li>`;
+      const who = (i: number | undefined) => (p.by && i !== undefined ? ` (${g.settings.teams[i]})` : '');
+      const titles = p.found.map((id, k) => { const t = c.answers.find((a) => a.song === id)?.title; return t ? t + who(p.by?.[k]) : ''; }).filter(Boolean);
+      if (p.extra) titles.push(`${p.extra} hors liste${p.extraBy ? ` (${p.extraBy.map((i) => g.settings.teams[i]).join(', ')})` : ''}`);
+      const pts = p.gains ? p.gains.reduce((a, b) => a + b, 0) : p.points;
+      const tag = p.gains ? (pts ? gainsText(p, g) : '0 pt') : pts ? `+${pts} pt${pts > 1 ? 's' : ''}` : '0 pt';
+      return `<li class="${pts ? 'found' : 'none'}" data-card="${esc(p.cardId)}"><span><b>${esc(c.word)}</b><small>${titles.length ? esc(titles.join(' · ')) : 'Aucune chanson trouvée'}</small></span><em>${tag}</em>${rateBar(p.cardId)}</li>`;
     }).join('')}</ul>`;
   }
 
@@ -1271,11 +1334,21 @@ export function mountApp(root: HTMLElement): void {
    * Carte jouée : on la fait glisser vers la gauche pour passer à la suivante. Il faut l'emmener assez
    * loin ; lâchée avant, elle revient à sa place. Un simple toucher (drapeau) reste un toucher.
    */
-  function setupNextSwipe(g: Game) {
+  function setupNextSwipe(g: Game, mode: 'next' | 'play' | 'outro') {
     const el = view.querySelector<HTMLElement>('#drawn');
     if (!el) return;
-    const canGo = () => state.game === g && g.phase === 'result' && !state.awaitDraw;
+    const canGo = () => state.game === g && (
+      mode === 'next' ? g.phase === 'result' && !state.awaitDraw
+        : mode === 'play' ? g.phase === 'card' && !root.querySelector('.modal')
+          : g.phase === 'summary' && state.outro === 'outcome');
     const go = () => {
+      if (mode === 'outro') { clearTable(g); return; }
+      if (mode === 'play') {
+        if (!state.lan) { finishCard(g, 'done', el); return; }
+        state.passing = true;
+        act({ t: 'finish', pass: true });
+        return;
+      }
       if (state.lan) {
         // Multijoueur : la carte reste là où on l'a lâchée jusqu'à la confirmation de l'hôte.
         state.passing = true;
@@ -1380,10 +1453,15 @@ export function mountApp(root: HTMLElement): void {
 
   /** Une chanson validée (ou retirée) : on met la carte à jour sans tout redessiner (le minuteur tourne). */
   function afterScoreChange(g: Game, added: boolean) {
+    const names = finders(g, g.found, g.foundBy);
     view.querySelectorAll<HTMLButtonElement>('#drawn [data-song]').forEach((b) => {
       const ok = g.found.includes(b.dataset.song!);
       b.classList.toggle('ok', ok);
       b.setAttribute('aria-pressed', String(ok));
+      if (!names) return;
+      b.querySelector('.by')?.remove();
+      const who = names[b.dataset.song!];
+      if (who) b.querySelector('.t')?.insertAdjacentHTML('beforeend', ` <em class="by">${esc(who)}</em>`);
     });
     const live = view.querySelector<HTMLElement>('#live');
     if (live) {
@@ -1403,16 +1481,28 @@ export function mountApp(root: HTMLElement): void {
    * Fin d'une carte (terminée par le joueur qui tire, ou temps écoulé). On montre toutes les chansons ;
    * à la fin du tour, chacun passe au bilan quand il a fini de les lire.
    */
-  function finishCard(g: Game, outcome: Outcome) {
+  function finishCard(g: Game, outcome: Outcome, passed?: HTMLElement | null) {
     stopTimer();
     document.querySelectorAll('.flying').forEach((el) => el.remove()); // carte jouée avant la fin de l'animation
+    root.querySelector('.modal.pick')?.remove();
     state.paused = false;
     state.passing = false;
     state.arriving = false;
     resolveCard(g, outcome);
     const last = g.turn[g.turn.length - 1];
-    if (last.points > 0) { successSound(); buzz('success'); } else { oohSound(); buzz('warning'); }
+    if (last.points > 0) { successSound(); buzz('success'); } else if (passed === undefined) { oohSound(); buzz('warning'); }
     if (g.phase === 'summary') state.outro = 'outcome';
+    // Carte glissée à gauche pendant la recherche : directement la carte suivante, ou le bilan à la fin du tour.
+    if (passed !== undefined) {
+      if (g.phase === 'result') {
+        if (passed) swipeToNext(passed);
+        else { state.awaitDraw = true; render(); }
+        return;
+      }
+      render();
+      clearTable(g);
+      return;
+    }
     render();
   }
 
@@ -1540,6 +1630,56 @@ export function mountApp(root: HTMLElement): void {
     window.setTimeout(showSummary, (cards.length - 1) * STAGGER + DURATION + 60);
   }
 
+  /** Fin de tour : temps laissé pour lire les chansons de la dernière carte avant que la table se vide. */
+  const OUTRO_MS = 5000;
+  function autoClear(g: Game) {
+    outroTimer = null;
+    if (state.game !== g || state.outro !== 'outcome') return;
+    // Une fenêtre ouverte (menu, note) : on attend qu'elle se ferme.
+    if (root.querySelector('.modal') || view.querySelector('#drawn.dragging')) { outroTimer = window.setTimeout(() => autoClear(g), 1000); return; }
+    clearTable(g);
+  }
+
+  /** Chacun pour soi : nom du joueur qui a trouvé chaque chanson validée. */
+  function finders(g: Game, found: readonly string[], by?: readonly number[]): Record<string, string> | undefined {
+    if (!by) return undefined;
+    return Object.fromEntries(found.flatMap((song, k) => (by[k] === undefined ? [] : [[song, g.settings.teams[by[k]]]])));
+  }
+
+  /**
+   * Chacun pour soi : celui qui tire choisit le joueur qui a trouvé la chanson. Avec un seul autre
+   * joueur, pas de question.
+   */
+  function pickFinder(g: Game, title: string, then: (by: number) => void) {
+    const others = g.settings.teams.map((_, i) => i).filter((i) => i !== g.team);
+    if (others.length === 1) { then(others[0]); return; }
+    root.querySelector('.modal.pick')?.remove();
+    root.insertAdjacentHTML('beforeend', `<div class="modal pick" role="dialog" aria-modal="true" aria-labelledby="mp">
+      <div class="box"><h2 id="mp">${esc(title)}</h2>
+        <div class="pickers">${others.map((i) => `<button type="button" class="btn pick-p" data-by="${i}" style="${tint(teamColor(i))}"><i></i><span>${esc(g.settings.teams[i])}</span><b>${g.scores[i]}</b></button>`).join('')}</div>
+        <button type="button" class="btn ghost" id="mp-no">Annuler</button></div></div>`);
+    const modal = root.querySelector<HTMLElement>('.modal.pick')!;
+    modal.querySelector('#mp-no')!.addEventListener('click', () => modal.remove());
+    modal.querySelectorAll<HTMLButtonElement>('[data-by]').forEach((b) => b.addEventListener('click', () => {
+      modal.remove();
+      if (state.game === g && g.phase === 'card') then(Number(b.dataset.by));
+    }));
+    modal.querySelector<HTMLElement>('[data-by]')?.focus();
+  }
+
+  /** Fin de partie : les cartes où des chansons hors liste ont été trouvées, pour les ajouter au jeu. */
+  function offListBox(g: Game): string {
+    const list = g.offList ?? [];
+    if (!list.length) return '';
+    return `<section class="offlist"><h3>Chansons hors liste</h3>
+      <p class="note">Ces mots ont eu des chansons qui n’étaient pas proposées. Ajoute-les pour enrichir le jeu.</p>
+      <ul>${list.map((o) => {
+        const added = noteOf(o.cardId)?.add?.length ?? 0;
+        return `<li><span><b>${esc(getCard(o.cardId).word)}</b><small>${plural(o.n, 'chanson')} hors liste${added ? ` · ${added} ajoutée${added > 1 ? 's' : ''}` : ''}</small></span>
+          <button type="button" class="btn ghost" data-offlist="${esc(o.cardId)}">${added ? 'Encore' : 'Ajouter'}</button></li>`;
+      }).join('')}</ul></section>`;
+  }
+
   /** Icône du menu de partie (trois traits). */
   const MENU_ICON = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
 
@@ -1558,11 +1698,12 @@ export function mountApp(root: HTMLElement): void {
     const lan = state.lan?.lobby ? state.lan : null;
     const role = myRole(g);
     const drawer = !role || role === 'drawer';
-    const drawerName = lan ? esc(drawerOf(lan.lobby!, g.team, g.round)?.name ?? '') : '';
+    const drawerName = lan ? esc(drawerOfGame(lan.lobby!, g)?.name ?? '') : '';
+    const solo = Boolean(s.solo);
     const watch = (inner: string) => `<div class="watch" style="${tint(color)}"><p class="watch-team">${team}</p>${inner}</div>`;
     const table = (inner = '') => `<div class="table">${renderDeck(g.deck.length, color)}${inner}</div>`;
     /** Carte jouée, toutes ses chansons visibles (celles trouvées cochées). */
-    const shown = (p: Play) => table(`<div id="drawn" class="placed">${renderCard(getCard(p.cardId), color, { mode: 'reveal', found: p.found, flags: true, flagged: noteOf(p.cardId)?.wrong })}</div>`);
+    const shown = (p: Play) => table(`<div id="drawn" class="placed">${renderCard(getCard(p.cardId), color, { mode: 'reveal', found: p.found, flags: true, flagged: noteOf(p.cardId)?.wrong, by: finders(g, p.found, p.by) })}</div>`);
     const swipeDeck = `<div class="table">${renderDeck(g.deck.length, color, { swipe: true })}</div>`;
     // Après « Carte suivante », on retrouve le paquet à tirer (le tirage se fait toujours en glissant).
     const toDraw = g.phase === 'ready' || (g.phase === 'result' && state.awaitDraw);
@@ -1574,7 +1715,8 @@ export function mountApp(root: HTMLElement): void {
     if (g.phase === 'end') {
       const top = leaders(g);
       status = `<h2>${top.length > 1 ? 'Égalité !' : `${esc(s.teams[top[0]])} gagne !`}</h2><p>${plural(g.scores[top[0]], 'point')}. Toutes les cartes ont été jouées.</p>`;
-      arena = ranking(g);
+      const off = !lan || lan.host ? offListBox(g) : '';
+      arena = off ? `<div class="end-box">${ranking(g)}${off}</div>` : ranking(g);
       actions = !lan
         ? '<button class="btn ghost big" id="quit">Réglages</button><button class="btn go big" id="again">Rejouer</button>'
         : lan.host
@@ -1582,11 +1724,15 @@ export function mountApp(root: HTMLElement): void {
           : `<button class="btn ghost big" id="quit">Quitter</button>`;
       if (lan && !lan.host) status += `<p>${esc(lan.lobby!.hostName)} peut relancer une partie.</p>`;
     } else if (toDraw && !drawer) {
-      status = `<h2>${role === 'partner' ? `${team}, à vous` : `${team} joue`}</h2><p>${drawerName} tire la carte · ${where}</p>`;
+      status = solo
+        ? `<h2>${team} tire la carte</h2><p>${where}</p>`
+        : `<h2>${role === 'partner' ? `${team}, à vous` : `${team} joue`}</h2><p>${drawerName} tire la carte · ${where}</p>`;
       arena = role === 'partner' ? table() : watch(`<p class="time" id="time">${s.seconds} s</p><p class="watch-note">${drawerName} va tirer une carte</p>`);
       actions = role === 'partner' ? '<p class="swipe-text">Préparez-vous à chanter&nbsp;!</p>' : '';
     } else if (toDraw) {
-      status = `<h2>${team}, à vous</h2><p>${role === 'drawer' ? 'Tu tires les cartes · ' : ''}${where}</p>`;
+      status = solo
+        ? `<h2>À toi de tirer&nbsp;!</h2><p>Dis le mot à voix haute · ${where}</p>`
+        : `<h2>${team}, à vous</h2><p>${role === 'drawer' ? 'Tu tires les cartes · ' : ''}${where}</p>`;
       arena = swipeDeck;
       actions = '<p class="swipe-text">Glisse la carte vers le haut pour la tirer</p>';
     } else if (g.phase === 'card' && g.current && !drawer) {
@@ -1599,7 +1745,7 @@ export function mountApp(root: HTMLElement): void {
       // Celui qui tire : le mot et les chansons proposées ; il coche celles qui sont trouvées.
       const left = state.secondsLeft;
       status = `${timeEl(left)}<p>${state.paused ? 'En pause' : `${team} · ${where}`}</p>`;
-      arena = table(`<div id="drawn" class="placed${state.arriving ? ' arriving' : ''}">${renderCard(getCard(g.current), color, { mode: 'play', timerBar: true, found: g.found })}</div>`);
+      arena = table(`<div id="drawn" class="placed${state.arriving ? ' arriving' : ''}">${renderCard(getCard(g.current), color, { mode: 'play', timerBar: true, found: g.found, by: finders(g, g.found, g.foundBy) })}</div>`);
       actions = state.paused
         ? '<button class="btn go big" id="resume">Reprendre</button>'
         : `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
@@ -1609,35 +1755,44 @@ export function mountApp(root: HTMLElement): void {
             <button class="btn ok big" id="finish">Terminer</button>
           </div>`;
     } else if (g.phase === 'result') {
-      status = `<h2>${outcomeTitle(last)}</h2><p>${outcomeText(last, team)}</p>`;
+      status = `<h2>${outcomeTitle(last)}</h2><p>${outcomeText(last, g)}</p>`;
       arena = shown(last);
       actions = drawer
         ? `<p class="pass-hint next-hint" aria-hidden="true">${NEXT_ARROW}<span>glisse la carte à gauche<br>pour la carte suivante</span></p>${rateBar(last.cardId)}`
         : `<p class="swipe-text">${drawerName} passe à la carte suivante</p>${rateBar(last.cardId)}`;
     } else if (state.outro === 'outcome' || state.outro === 'clearing') {
-      // Fin du tour, premier temps : les chansons de la dernière carte, le temps de les lire.
-      status = `<h2>${outcomeTitle(last)}</h2><p>${outcomeText(last, team)}</p>`;
+      // Fin du tour, premier temps : les chansons de la dernière carte, le temps de les lire. La table se
+      // débarrasse toute seule après quelques secondes, ou tout de suite si on glisse la carte à gauche.
+      status = `<h2>${outcomeTitle(last)}</h2><p>${outcomeText(last, g)}</p>`;
       arena = shown(last);
-      actions = state.outro === 'outcome' ? `${rateBar(last.cardId)}${nextButton('to-summary', 'Bilan du tour')}` : '';
+      actions = state.outro === 'outcome'
+        ? `<p class="pass-hint next-hint" aria-hidden="true">${NEXT_ARROW}<span>glisse la carte à gauche<br>pour le bilan</span></p>${rateBar(last.cardId)}
+          <div class="outro-bar" style="--outro:${OUTRO_MS}ms" aria-hidden="true"><i></i></div>`
+        : '';
     } else {
       // Fin du tour de l'équipe : le bilan.
-      const pts = g.turn.reduce((n, p) => n + p.points, 0);
+      const pts = g.turn.reduce((n, p) => n + (p.gains ? p.gains.reduce((x, y) => x + y, 0) : p.points), 0);
+      // Chacun pour soi : qui a gagné combien pendant ce tour.
+      const won = solo ? g.settings.teams.flatMap((name, i) => {
+        const n = g.turn.reduce((x, p) => x + (p.gains?.[i] ?? 0), 0);
+        return n ? [`${esc(name)} +${n}`] : [];
+      }).join(' · ') : '';
       const empty = g.deck.length === 0;
       const nextName = esc(s.teams[(g.team + 1) % s.teams.length]);
       const after = empty ? 'Le paquet est vide : la partie est finie.' : `Ensuite : <b>${nextName}</b>.`;
       // Écran de bilan : bien signalé, pour ne pas le confondre avec la carte en cours.
-      status = `<span class="badge">Bilan du tour · ${team}</span>
-        <h2>${plural(pts, 'point')}</h2>
+      status = `<span class="badge">${solo ? `Carte de ${team}` : `Bilan du tour · ${team}`}</span>
+        <h2>${won || plural(pts, 'point')}</h2>
         <p>${after}</p>`;
       arena = turnLog(g);
       const nextIdx = nextTeamIndex(g);
       // Multijoueur : seule l'équipe suivante lance son tour.
-      const theirs = !lan || lan.lobby!.players.find((p) => p.id === lan.me)?.team === nextIdx;
+      const theirs = !lan || (solo ? g.players?.[nextIdx] === lan.me : lan.lobby!.players.find((p) => p.id === lan.me)?.team === nextIdx);
       actions = empty
         ? nextButton('next', 'voir le classement')
         : theirs
-          ? nextButton('next', `À l'équipe ${esc(teamColor(nextIdx).team.toLowerCase())} de jouer&nbsp;!`, teamColor(nextIdx))
-          : `<p class="swipe-text">${nextName} lance son tour…</p>`;
+          ? nextButton('next', solo ? 'À toi de tirer&nbsp;!' : `À l'équipe ${esc(teamColor(nextIdx).team.toLowerCase())} de jouer&nbsp;!`, teamColor(nextIdx))
+          : `<p class="swipe-text">${nextName} ${solo ? 'va tirer la carte' : 'lance son tour'}…</p>`;
     }
 
     view.innerHTML = `<div class="game ph-${toDraw ? 'ready' : g.phase}${state.outro === 'enter' ? ' enter' : ''}${toDraw && state.dealing ? ' dealing' : ''}" style="${tint(color)}">
@@ -1654,12 +1809,18 @@ export function mountApp(root: HTMLElement): void {
     view.querySelectorAll<HTMLButtonElement>('#drawn [data-song]').forEach((b) => b.addEventListener('click', () => {
       if (g.phase !== 'card' || state.paused) return;
       const song = b.dataset.song!;
+      if (state.lan && solo && !g.found.includes(song)) {
+        const title = getCard(g.current!).answers.find((a) => a.song === song)?.title ?? '';
+        pickFinder(g, `Qui a trouvé « ${title} » ?`, (by) => act({ t: 'toggle', song, by }));
+        return;
+      }
       if (state.lan) { act({ t: 'toggle', song }); return; }
       toggleSong(g, song);
       afterScoreChange(g, g.found.includes(song));
     }));
     const extra = (d: 1 | -1) => {
       if (g.phase !== 'card' || state.paused) return;
+      if (state.lan && solo && d > 0) { pickFinder(g, 'Qui a trouvé cette chanson hors liste ?', (by) => act({ t: 'extra', d, by })); return; }
       if (state.lan) { act({ t: 'extra', d }); return; }
       addExtra(g, d);
       afterScoreChange(g, d > 0);
@@ -1672,13 +1833,19 @@ export function mountApp(root: HTMLElement): void {
       view.querySelector<HTMLButtonElement>('#finish')!.disabled = true; // en attendant l'hôte
       act({ t: 'finish' });
     });
-    if (g.phase === 'result' && !state.awaitDraw && drawer) setupNextSwipe(g);
+    if (g.phase === 'result' && !state.awaitDraw && drawer) setupNextSwipe(g, 'next');
+    // Pendant la recherche, celui qui tire peut passer la carte en la glissant à gauche.
+    if (g.phase === 'card' && g.current && drawer && !state.paused) setupNextSwipe(g, 'play');
+    if (state.outro === 'outcome') {
+      setupNextSwipe(g, 'outro');
+      if (outroTimer === null) outroTimer = window.setTimeout(() => autoClear(g), OUTRO_MS);
+    }
     on('next', () => {
       if (!state.lan) { leaveSummary(g); return; }
       view.querySelector<HTMLButtonElement>('#next')!.disabled = true;
       act({ t: 'nextTeam' });
     });
-    on('to-summary', () => clearTable(g));
+    view.querySelectorAll<HTMLButtonElement>('[data-offlist]').forEach((b) => b.addEventListener('click', () => askSong(b.dataset.offlist!, render)));
     on('again', () => {
       if (state.lan) { startLan(); return; }
       state.game = newGame(state.settings); state.awaitDraw = false; state.outro = null; state.dealing = false; render();

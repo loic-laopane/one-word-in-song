@@ -4,6 +4,7 @@
  * des actions, le salon et des instantanés.
  */
 import type { Addr, FoundGame, Lan, PeerEvent } from './lan';
+import { LIMITS } from '../game/engine';
 import { joinTeam, type Action, type Down, type Lobby, type Snapshot, type Up } from './protocol';
 
 const PING_MS = 2000;
@@ -84,6 +85,10 @@ export class HostSession {
     let p = this.lobby.players.find((x) => x.id === id);
     if (!p) {
       if (this.lobby.started) { this.send(peer, { t: 'refused', reason: 'La partie a déjà commencé.' }); return; }
+      if (this.lobby.solo && this.lobby.players.filter((x) => x.online).length >= LIMITS.players.max) {
+        this.send(peer, { t: 'refused', reason: `La partie est complète (${LIMITS.players.max} joueurs).` });
+        return;
+      }
       p = { id, name, team: null, seat: 0, online: true };
       this.lobby.players.push(p);
     }

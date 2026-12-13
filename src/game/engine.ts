@@ -18,6 +18,11 @@ export interface Settings {
   colors: string[];
   /** Niveaux de cartes tirées (1 facile, 2 moyen, 3 difficile). Jamais vide. */
   difficulties: number[];
+  /**
+   * Chacun pour soi (multijoueur Wi-Fi) : `teams` contient alors les joueurs. Chacun tire à son tour et
+   * attribue chaque chanson trouvée au joueur qui l'a chantée.
+   */
+  solo?: boolean;
 }
 
 export const LIMITS = {
@@ -25,6 +30,8 @@ export const LIMITS = {
   perTurn: { min: 1, max: 10 },
   seconds: { min: 20, max: 180, step: 5 },
   deckSize: { min: 2, max: 60 },
+  /** Chacun pour soi : nombre de joueurs. */
+  players: { min: 2, max: 8 },
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -51,7 +58,15 @@ export interface Play {
   /** Chansons trouvées hors des propositions. */
   extra: number;
   points: number;
+  /** Chacun pour soi : qui a trouvé chaque chanson de `found`, puis chaque hors liste (index des joueurs). */
+  by?: number[];
+  extraBy?: number[];
+  /** Chacun pour soi : points gagnés par chaque joueur sur cette carte. */
+  gains?: number[];
 }
+
+/** Carte sur laquelle des chansons hors liste ont été trouvées : à ajouter au jeu, peut-être. */
+export interface OffList { cardId: string; n: number }
 
 export interface Game {
   settings: Settings;
@@ -67,6 +82,13 @@ export interface Game {
   found: string[];
   /** Carte en cours : chansons hors propositions. */
   extra: number;
+  /** Chacun pour soi, carte en cours : qui a trouvé chaque chanson de `found`, et chaque hors liste. */
+  foundBy?: number[];
+  extraBy?: number[];
+  /** Chacun pour soi : identifiants des joueurs, dans l'ordre de `settings.teams`. */
+  players?: string[];
+  /** Cartes de la partie avec des chansons hors liste. */
+  offList?: OffList[];
   phase: Phase;
   /** Paquet de la partie : le dessus est en tête de liste. */
   deck: string[];
@@ -80,9 +102,12 @@ const num = (v: unknown, fallback: number) => (Number.isFinite(Number(v)) ? Numb
 /** Ramène des réglages (éventuellement lus depuis le stockage) dans les bornes du jeu. */
 export function sanitizeSettings(input: Partial<Settings> | null | undefined): Settings {
   const s = { ...DEFAULT_SETTINGS, ...(input ?? {}) };
+  const solo = s.solo === true;
+  const range = solo ? LIMITS.players : LIMITS.teams;
+  const unnamed = (i: number) => (solo ? `Joueur ${i + 1}` : `Équipe ${i + 1}`);
   let teams = Array.isArray(s.teams) ? s.teams.map((t) => String(t).trim().slice(0, 24)) : [];
-  teams = teams.map((t, i) => t || `Équipe ${i + 1}`).slice(0, LIMITS.teams.max);
-  while (teams.length < LIMITS.teams.min) teams.push(`Équipe ${teams.length + 1}`);
+  teams = teams.map((t, i) => t || unnamed(i)).slice(0, range.max);
+  while (teams.length < range.min) teams.push(unnamed(teams.length));
   const step = LIMITS.seconds.step;
   return {
     teams,
@@ -91,6 +116,7 @@ export function sanitizeSettings(input: Partial<Settings> | null | undefined): S
     deckSize: clamp(num(s.deckSize, DEFAULT_SETTINGS.deckSize), LIMITS.deckSize.min, LIMITS.deckSize.max),
     colors: sanitizeColors(s.colors, teams.length),
     difficulties: sanitizeDifficulties(s.difficulties),
+    ...(solo ? { solo: true } : {}),
   };
 }
 
@@ -99,6 +125,9 @@ function sanitizeDifficulties(input: unknown): number[] {
   const unique = [...new Set(list)].sort();
   return unique.length ? unique : [...DEFAULT_SETTINGS.difficulties];
 }
+
+/** Chacun pour soi : si personne ne trouve de chanson, celui qui a tiré la carte gagne ce point. */
+export const NOBODY_POINT = 1;
 
 /** Points d'une carte : 2 pour la première proposition trouvée, puis 1 par chanson (proposée ou non). */
 export function cardPoints(found: number, extra: number): number {
@@ -111,9 +140,14 @@ export function createGame(settings: Settings, deck: readonly string[]): Game {
   if (deck.length === 0) throw new Error('Paquet vide');
   return {
     settings: s, scores: s.teams.map(() => 0), round: 1, team: 0, turn: [], current: null, found: [], extra: 0,
-    phase: 'ready', deck: deck.slice(),
+    phase: 'ready', deck: deck.slice(), offList: [],
+    ...(s.solo ? { foundBy: [], extraBy: [] } : {}),
   };
 }
+
+/** Chacun pour soi : peut-on attribuer une chanson à ce joueur (un autre que celui qui tire) ? */
+export const canCredit = (game: Game, by: unknown): by is number =>
+  Number.isInteger(by) && (by as number) >= 0 && (by as number) < game.settings.teams.length && by !== game.team;
 
 /** Tire la carte du dessus du paquet. */
 export function startCard(game: Game): string {
@@ -123,20 +157,56 @@ export function startCard(game: Game): string {
   game.current = id;
   game.found = [];
   game.extra = 0;
+  if (game.settings.solo) { game.foundBy = []; game.extraBy = []; }
   game.phase = 'card';
   return id;
 }
 
-/** Le joueur qui tire valide (ou annule) une chanson proposée. */
-export function toggleSong(game: Game, songId: string): void {
+/**
+ * Le joueur qui tire valide (ou annule) une chanson proposée. Chacun pour soi : `by` est le joueur qui
+ * l'a trouvée (obligatoire pour valider).
+ */
+export function toggleSong(game: Game, songId: string, by?: number): void {
   if (game.phase !== 'card') return;
-  game.found = game.found.includes(songId) ? game.found.filter((s) => s !== songId) : [...game.found, songId];
+  const i = game.found.indexOf(songId);
+  if (!game.settings.solo) {
+    game.found = i >= 0 ? game.found.filter((s) => s !== songId) : [...game.found, songId];
+    return;
+  }
+  const foundBy = game.foundBy ?? [];
+  if (i >= 0) {
+    game.found = game.found.filter((_, k) => k !== i);
+    game.foundBy = foundBy.filter((_, k) => k !== i);
+  } else if (canCredit(game, by)) {
+    game.found = [...game.found, songId];
+    game.foundBy = [...foundBy, by];
+  }
 }
 
-/** Chanson trouvée hors des propositions (+1), ou annulation (−1). */
-export function addExtra(game: Game, delta: 1 | -1): void {
+/** Chanson trouvée hors des propositions (+1), ou annulation de la dernière (−1). Chacun pour soi : `by` pour +1. */
+export function addExtra(game: Game, delta: 1 | -1, by?: number): void {
   if (game.phase !== 'card') return;
-  game.extra = Math.max(0, game.extra + delta);
+  if (!game.settings.solo) {
+    game.extra = Math.max(0, game.extra + delta);
+    return;
+  }
+  const extraBy = game.extraBy ?? [];
+  if (delta > 0 && canCredit(game, by)) game.extraBy = [...extraBy, by];
+  else if (delta < 0) game.extraBy = extraBy.slice(0, -1);
+  game.extra = game.extraBy?.length ?? 0;
+}
+
+/**
+ * Chacun pour soi : points de chaque joueur pour une carte. Même barème qu'en équipes, mais chaque chanson
+ * rapporte à celui qui l'a trouvée (2 points pour la première proposée, 1 pour les autres). Personne n'a
+ * rien trouvé : un point pour celui qui a tiré la carte.
+ */
+export function soloGains(players: number, drawer: number, foundBy: readonly number[], extraBy: readonly number[]): number[] {
+  const gains = Array.from({ length: players }, () => 0);
+  foundBy.forEach((p, k) => { gains[p] += k === 0 ? POINTS.first : POINTS.other; });
+  extraBy.forEach((p) => { gains[p] += POINTS.other; });
+  if (foundBy.length + extraBy.length === 0) gains[drawer] += NOBODY_POINT;
+  return gains;
 }
 
 /** Points de la carte en cours, tels qu'ils seraient comptés maintenant. */
@@ -145,8 +215,19 @@ export const livePoints = (game: Game) => cardPoints(game.found.length, game.ext
 export function resolveCard(game: Game, outcome: Outcome): void {
   if (game.phase !== 'card' || !game.current) return; // double appui ou minuteur en retard : on ignore
   const points = livePoints(game);
-  game.scores[game.team] += points;
-  game.turn.push({ cardId: game.current, outcome, found: game.found, extra: game.extra, points });
+  if (game.settings.solo) {
+    const by = game.foundBy ?? [];
+    const extraBy = game.extraBy ?? [];
+    const gains = soloGains(game.settings.teams.length, game.team, by, extraBy);
+    gains.forEach((n, i) => { game.scores[i] += n; });
+    game.turn.push({ cardId: game.current, outcome, found: game.found, extra: game.extra, points, by, extraBy, gains });
+    game.foundBy = [];
+    game.extraBy = [];
+  } else {
+    game.scores[game.team] += points;
+    game.turn.push({ cardId: game.current, outcome, found: game.found, extra: game.extra, points });
+  }
+  if (game.extra > 0) (game.offList ??= []).push({ cardId: game.current, n: game.extra });
   game.current = null;
   game.found = [];
   game.extra = 0;

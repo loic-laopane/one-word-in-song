@@ -14,6 +14,9 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
   (−1 pour annuler).
 - **Terminer** arrête la carte, sinon elle s'arrête à la fin du temps. Toutes les chansons proposées
   s'affichent alors, celles trouvées cochées. On glisse la carte vers la gauche pour la suivante.
+  On peut aussi la glisser à gauche pendant la recherche : elle se termine et on passe à la suivante.
+- Dernière carte du tour : ses chansons restent affichées 5 secondes, puis la table se vide et le bilan
+  arrive (tout de suite si on glisse la carte à gauche).
 - Après le nombre de cartes réglé (2 par défaut), on passe à l'équipe suivante. La partie se termine
   quand le paquet est vide.
 
@@ -26,6 +29,12 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
   rejoignent et choisissent leur équipe (2 joueurs minimum par équipe). Celui qui tire voit les chansons
   et valide ; tous les autres voient le mot, le temps et les points en cours. Celui qui tire change à
   chaque tour. Les cartes de la partie sont envoyées par l'hôte : tout le monde joue avec son catalogue.
+- Multijoueur Wi-Fi **chacun pour soi** (2 à 8 joueurs) : à son tour, un joueur tire une carte et dit le
+  mot ; tous les autres cherchent. Pour chaque chanson trouvée (proposée ou hors liste), il choisit le
+  joueur qui l'a trouvée. Même barème, au profit de ce joueur ; si personne ne trouve, 1 point pour celui
+  qui a tiré. Puis c'est au joueur suivant de tirer.
+- Fin de partie : l'hôte (ou le téléphone en Classique) voit les mots qui ont eu des chansons hors liste
+  et peut les noter pour les ajouter au jeu (elles vont dans le rapport de notes).
 - Niveau d'une carte : facile si au moins 8 chansons contiennent le mot, moyen à partir de 5, difficile en dessous.
 - Les cartes déjà jouées ne reviennent qu'après toutes les autres, même d'une partie à l'autre.
 
