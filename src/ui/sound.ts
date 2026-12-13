@@ -239,3 +239,56 @@ export function riffleSound(count: number, stagger: number, flight: number): voi
     rustle(a, 0.01 + i * stagger, 0.03, 5600, 4000, 0.07 + Math.random() * 0.05, 'highpass');
   }
 }
+
+/**
+ * Buzzer (sur le téléphone de celui qui buzze) : un « ding-ding » de jeu télévisé, clair et joyeux,
+ * avec un petit « pop » rond dessous pour l'impact.
+ */
+export function buzzerSound(): void {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime + 0.01;
+  const bus = a.createGain();
+  bus.gain.value = 0.26;
+  bus.connect(a.destination);
+  bus.connect(room(a));
+  bell(a, bus, 880, t, 0.8, 0.5);
+  bell(a, bus, 1318.5, t + 0.11, 0.9, 1.1);
+  const o = a.createOscillator();
+  const g = a.createGain();
+  o.type = 'triangle';
+  o.frequency.setValueAtTime(330, t);
+  o.frequency.exponentialRampToValueAtTime(660, t + 0.08);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(0.25, t + 0.01);
+  g.gain.exponentialRampToValueAtTime(0.001, t + 0.16);
+  o.connect(g);
+  g.connect(bus);
+  o.start(t);
+  o.stop(t + 0.18);
+}
+
+/** Mauvaise réponse (sur le téléphone de celui qui s'est trompé) : deux notes douces qui descendent, « bou-bouh ». */
+export function wrongSound(): void {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime + 0.01;
+  const lp = a.createBiquadFilter();
+  lp.type = 'lowpass';
+  lp.frequency.value = 1400;
+  lp.connect(a.destination);
+  ([[311.1, 0, 0.18], [233.1, 0.2, 0.42]] as const).forEach(([f, at, len]) => {
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = 'triangle';
+    o.frequency.setValueAtTime(f, t + at);
+    o.frequency.exponentialRampToValueAtTime(f * 0.94, t + at + len);
+    g.gain.setValueAtTime(0.0001, t + at);
+    g.gain.exponentialRampToValueAtTime(0.3, t + at + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.001, t + at + len);
+    o.connect(g);
+    g.connect(lp);
+    o.start(t + at);
+    o.stop(t + at + len + 0.02);
+  });
+}

@@ -23,6 +23,12 @@ export interface Settings {
    * attribue chaque chanson trouvée au joueur qui l'a chantée.
    */
   solo?: boolean;
+  /**
+   * Multijoueur Wi-Fi : ceux qui cherchent ont un buzzer. Le premier qui buzze fige le chrono et a
+   * `answerSeconds` pour répondre ; celui qui tire valide ou refuse.
+   */
+  buzzer?: boolean;
+  answerSeconds?: number;
 }
 
 export const LIMITS = {
@@ -32,6 +38,8 @@ export const LIMITS = {
   deckSize: { min: 2, max: 60 },
   /** Chacun pour soi : nombre de joueurs. */
   players: { min: 2, max: 8 },
+  /** Buzzer : temps pour donner sa réponse. */
+  answerSeconds: { min: 5, max: 30, step: 5 },
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -65,6 +73,21 @@ export interface Play {
   gains?: number[];
 }
 
+/**
+ * Buzzer : un joueur a buzzé (identifiant du joueur). `answer` : il répond ; `ok` / `wrong` : celui qui
+ * tire a jugé (ou le temps de réponse est passé), le chrono attend d'être relancé.
+ */
+export interface Buzz {
+  by: string;
+  state: 'answer' | 'ok' | 'wrong';
+  /** Bonne réponse : la chanson proposée, ou une chanson hors liste. */
+  song?: string;
+  extra?: boolean;
+  points?: number;
+  /** Mauvaise réponse parce que le temps de réponse est écoulé. */
+  timeout?: boolean;
+}
+
 /** Carte sur laquelle des chansons hors liste ont été trouvées : à ajouter au jeu, peut-être. */
 export interface OffList { cardId: string; n: number }
 
@@ -89,6 +112,10 @@ export interface Game {
   players?: string[];
   /** Cartes de la partie avec des chansons hors liste. */
   offList?: OffList[];
+  /** Buzzer : réponse en cours sur la carte. */
+  buzz?: Buzz | null;
+  /** Buzzer : joueur qui s'est trompé et attend avant de rebuzzer (levé si un autre buzze). */
+  lock?: string | null;
   phase: Phase;
   /** Paquet de la partie : le dessus est en tête de liste. */
   deck: string[];
@@ -117,6 +144,8 @@ export function sanitizeSettings(input: Partial<Settings> | null | undefined): S
     colors: sanitizeColors(s.colors, teams.length),
     difficulties: sanitizeDifficulties(s.difficulties),
     ...(solo ? { solo: true } : {}),
+    buzzer: s.buzzer !== false,
+    answerSeconds: clamp(Math.round(num(s.answerSeconds, 10) / 5) * 5, LIMITS.answerSeconds.min, LIMITS.answerSeconds.max),
   };
 }
 
@@ -158,8 +187,46 @@ export function startCard(game: Game): string {
   game.found = [];
   game.extra = 0;
   if (game.settings.solo) { game.foundBy = []; game.extraBy = []; }
+  game.buzz = null;
+  game.lock = null;
   game.phase = 'card';
   return id;
+}
+
+/**
+ * Un joueur buzze : refusé si quelqu'un répond déjà. La pénalité tombe : un autre a buzzé, ou celui
+ * qui s'était trompé a fini d'attendre (l'hôte refuse son buzz avant).
+ */
+export function startBuzz(game: Game, by: string): boolean {
+  if (game.phase !== 'card' || game.buzz) return false;
+  game.buzz = { by, state: 'answer' };
+  game.lock = null;
+  return true;
+}
+
+/**
+ * Celui qui tire juge la réponse. Bonne : la chanson (proposée ou hors liste) est comptée pour celui
+ * qui a buzzé. Mauvaise : il passe en pénalité.
+ */
+export function judgeBuzz(game: Game, ok: boolean, opts: { song?: string; extra?: boolean; timeout?: boolean } = {}): void {
+  const b = game.buzz;
+  if (game.phase !== 'card' || !b || b.state !== 'answer') return;
+  if (!ok) {
+    game.buzz = { ...b, state: 'wrong', ...(opts.timeout ? { timeout: true } : {}) };
+    game.lock = b.by;
+    return;
+  }
+  const by = game.players ? game.players.indexOf(b.by) : undefined;
+  const before = livePoints(game);
+  if (opts.song && !game.found.includes(opts.song)) toggleSong(game, opts.song, by);
+  else if (opts.extra) addExtra(game, 1, by);
+  else return;
+  game.buzz = { ...b, state: 'ok', points: livePoints(game) - before, ...(opts.song ? { song: opts.song } : { extra: true }) };
+}
+
+/** Le chrono repart : plus de réponse en cours (la pénalité éventuelle reste). */
+export function endBuzz(game: Game): void {
+  if (game.buzz && game.buzz.state !== 'answer') game.buzz = null;
 }
 
 /**
@@ -228,6 +295,8 @@ export function resolveCard(game: Game, outcome: Outcome): void {
     game.turn.push({ cardId: game.current, outcome, found: game.found, extra: game.extra, points });
   }
   if (game.extra > 0) (game.offList ??= []).push({ cardId: game.current, n: game.extra });
+  game.buzz = null;
+  game.lock = null;
   game.current = null;
   game.found = [];
   game.extra = 0;

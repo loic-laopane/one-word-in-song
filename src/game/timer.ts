@@ -48,6 +48,11 @@ export class Countdown {
     this.remainingMs = 0;
   }
 
+  /** En pause : recale le temps restant (sur celui de l'hôte, en multijoueur). */
+  setRemaining(ms: number): void {
+    if (this.handle === null) this.remainingMs = Math.max(0, ms);
+  }
+
   /** Temps restant (ms), que le décompte tourne ou soit en pause. */
   get remaining(): number {
     return this.handle !== null ? Math.max(0, this.endAt - this.now()) : this.remainingMs;
