@@ -1,0 +1,159 @@
+2000|Henri Salvador|Jardin d'hiver
+2000|Lorie|Près de moi
+2000|Hélène Ségara|Elle, tu l'aimes
+2000|Isabelle Boulay|Parle-moi
+2001|Garou|Seul
+2001|Noir Désir|Le vent nous portera
+2001|Tryo|L'hymne de nos campagnes
+2001|Bénabar|Le dîner
+2001|Les Enfoirés|Tout le monde il est beau
+2002|Calogero|Aussi libre que moi
+2002|Corneille|Parce qu'on vient de loin
+2002|Renaud|Manhattan-Kaboul
+2002|Alizée|Moi... Lolita
+2002|Kyo|Le chemin
+2003|Kyo|Dernière danse
+2003|Raphaël|Caravane
+2003|Calogero|Face à la mer
+2003|Corneille|Parce qu'on vient de loin
+2003|Florent Pagny|Ma liberté de penser
+2003|Mickey 3D|Respire
+2004|Grand Corps Malade|Saint-Denis
+2004|Sinsemilia|Tout le bonheur du monde
+2004|Amel Bent|Ma philosophie
+2004|Christophe Maé|On s'attache
+2004|Diam's|La Boulette
+2005|Raphaël|Caravane
+2005|Bénabar|Le dîner
+2005|Calogero|Si seulement je pouvais lui manquer
+2005|Les Fatals Picards|Bernard Lavilliers
+2005|Corneille|Seul au monde
+2006|Diam's|Jeune demoiselle
+2006|Grand Corps Malade|Saint-Denis
+2006|Renan Luce|La lettre
+2006|Olivia Ruiz|J'traîne des pieds
+2006|Vincent Delerm|Fanny Ardant et moi
+2007|Christophe Maé|On s'attache
+2007|Christophe Maé|Il est où le bonheur
+2007|Yael Naim|Toxic
+2007|Camille|Ta douleur
+2008|Grégoire|Toi + moi
+2008|Christophe Maé|Belle demoiselle
+2008|Cali|Elle m'a dit
+2008|Coeur de pirate|Comme des enfants
+2009|Coeur de pirate|Comme des enfants
+2009|Stromae|Alors on danse
+2009|Benjamin Biolay|La superbe
+2009|Shy'm|Femme de couleur
+2010|Zaz|Je veux
+2010|Ben l'Oncle Soul|Soulman
+2010|Christophe Maé|Dingue, dingue, dingue
+2011|Zaz|Les passants
+2011|Tal|Le sens de la vie
+2011|Sexion d'Assaut|Désolé
+2012|Sexion d'Assaut|Ma direction
+2012|Indila|Dernière danse
+2012|Maître Gims|J'me tire
+2013|Stromae|Papaoutai
+2013|Stromae|Formidable
+2013|Stromae|Tous les mêmes
+2013|Maître Gims|Bella
+2013|Indila|Tourner dans le vide
+2013|Zaz|Paris sera toujours Paris
+2014|Indila|Dernière danse
+2014|Kendji Girac|Andalouse
+2014|Christine and the Queens|Christine
+2014|Louane|Jour 1
+2014|Black M|Sur ma route
+2014|Kendji Girac|Color Gitano
+2015|Louane|Avenir
+2015|Vianney|Pas là
+2015|Maître Gims|Est-ce que tu m'aimes ?
+2015|Kendji Girac|Les yeux de la mama
+2015|Julien Doré|Le lac
+2015|Christophe Maé|Il est où le bonheur
+2016|Amir|J'ai cherché
+2016|Soprano|Cosmo
+2016|Claudio Capéo|Un homme debout
+2016|Jain|Makeba
+2016|Vianney|Je m'en vais
+2016|Bigflo & Oli|Dommage
+2016|Jul|Tchikita
+2016|Kendji Girac|Me quemo
+2017|Bigflo & Oli|Dommage
+2017|Angèle|La loi de Murphy
+2017|Soprano|Mon précieux
+2017|Orelsan|Basique
+2017|Orelsan|La pluie
+2017|Gims|Caméléon
+2017|Vianney|Moi aussi
+2017|Calogero|Je joue de la musique
+2017|Louane|On était beau
+2018|Angèle|Balance ton quoi
+2018|Angèle|Tout oublier
+2018|Aya Nakamura|Djadja
+2018|Clara Luciani|La grenade
+2018|Eddy de Pretto|Kid
+2018|Soprano|À nos héros du quotidien
+2018|Dadju|Reine
+2018|Gims|La même
+2018|Lomepal|Yeux disent
+2019|Aya Nakamura|Pookie
+2019|Angèle|Oui ou non
+2019|Clara Luciani|Ma sœur
+2019|Bigflo & Oli|Demain
+2019|Vitaa|Avant toi
+2019|Julien Doré|Coco Câline
+2019|Juliette Armanet|L'amour en solitaire
+2019|Lomepal|Trop beau
+2019|Hoshi|Ta marinière
+2019|Soolking|Dalida
+2019|Patrick Bruel|Tout recommencer
+2020|Vitaa|Avant toi
+2020|Grand Corps Malade|Mais je t'aime
+2020|Kendji Girac|Habibi
+2020|Gims|Reste
+2020|Hoshi|Amour censure
+2020|Vianney|N'attendons pas
+2020|Barbara Pravi|Voilà
+2020|Pomme|Les oiseaux
+2021|Barbara Pravi|Voilà
+2021|Angèle|Bruxelles je t'aime
+2021|Clara Luciani|Le reste
+2021|Orelsan|L'odeur de l'essence
+2021|Juliette Armanet|Le dernier jour du disco
+2021|Stromae|Santé
+2021|Amir|Rétine
+2022|Stromae|L'enfer
+2022|Stromae|Fils de joie
+2022|Stromae|Santé
+2022|Orelsan|La quête
+2022|Slimane|Des milliers de je t'aime
+2022|Pierre de Maere|Un jour je marierai un ange
+2022|Coeur de pirate|Comme des enfants
+2022|Zaho de Sagazan|La symphonie des éclairs
+2023|Zaho de Sagazan|La symphonie des éclairs
+2023|Santa|Popcorn salé
+2023|Slimane|Mon amour
+2023|Aya Nakamura|Doudou
+2023|Louane|Secret
+2023|Indochine|Nos célébrations
+2023|Gims|Thémistocle
+2023|Vianney|Pour de vrai
+2024|Santa|Popcorn salé
+2024|Slimane|Mon amour
+2024|Aya Nakamura|Djadja
+2024|Louane|Si t'étais là
+2024|Pierre Garnier|Ceux qu'on était
+2024|Mentissa|Et bam
+2024|Héléna|Summer Body
+2024|Julien Doré|Coco Câline
+2024|Zaho de Sagazan|Tristesse
+2025|Pierre Garnier|Nous on sait
+2025|Louane|Maman
+2025|Santa|Recommence-moi
+2025|Héléna|Mauvais garçon
+2025|Clara Luciani|Tout pour moi
+2025|Vianney|Valentin
+2025|Marine|Ma folie
+2026|Pierre Garnier|Ceux qu'on était

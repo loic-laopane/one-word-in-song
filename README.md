@@ -31,18 +31,27 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
 
 ## Le catalogue et les corrections
 
-Les cartes sont construites automatiquement à partir de `src/cards/songs.json` : pour chaque chanson,
-une liste de mots des paroles avec un court extrait (8 mots au plus). Chaque mot présent dans au moins
-3 chansons devient une carte.
+Le catalogue (`src/cards/songs.json`) est construit à partir des **vraies paroles** publiées sur
+[LRCLIB](https://lrclib.net) :
 
-**Les paroles ont été écrites de mémoire : certaines sont sûrement inexactes.** Pour les corriger :
+1. `scripts/catalogue/list-*.txt` : les chansons (année|artiste|titre), des années 60 à aujourd'hui.
+2. `python3 scripts/catalogue/fetch.py` : récupère les paroles (cache local `scripts/catalogue/.cache/`,
+   jamais versionné). Une chanson introuvable sur LRCLIB est écartée ; une chanson qui n'est pas en
+   français aussi.
+3. `python3 scripts/catalogue/build.py` : cherche dans les paroles les mots du vocabulaire
+   (`vocab.txt` : noms, adjectifs et verbes, avec leurs pluriels, féminins et conjugaisons) et garde
+   pour chacun un extrait de 8 mots au plus, tel quel. Les mots du titre sont exclus.
 
-- 🏳 à côté d'une chanson (fin de carte, galerie) : extrait faux ou mot absent de la chanson ;
+L'app ne contient que ces courts extraits, jamais les paroles complètes. Un mot devient une carte s'il
+est dans au moins 3 chansons ; une carte propose au plus 12 chansons, prises dans toutes les décennies.
+
+Dans le jeu (fin de carte, galerie) :
+
+- 🏳 à côté d'une chanson : extrait faux ou hors sujet ;
 - ♫ : une chanson trouvée par les joueurs qui manque dans les propositions ;
 - 👍 / 👎 : bonne carte, ou carte à retirer (avec une raison).
 
-Réglages > Cartes : **Envoyer le rapport** (partage du téléphone) ou **Copier**, à renvoyer pour
-corriger le catalogue.
+Réglages > Cartes : **Envoyer le rapport** (partage du téléphone) ou **Copier**.
 
 ## Installer l'APK de test sur Android
 

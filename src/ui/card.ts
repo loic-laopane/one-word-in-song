@@ -59,7 +59,7 @@ export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): str
     ${opts.timerBar ? '<div class="bar"><div data-bar></div></div>' : ''}
     <div class="word" lang="fr">${esc(card.word)}</div>
     <div class="perf" aria-hidden="true"></div>
-    ${mode === 'word' ? '' : `<p class="count">${n} chanson${n > 1 ? 's' : ''} proposée${n > 1 ? 's' : ''}</p>`}
+    ${mode === 'word' ? '' : `<p class="count">${n} chanson${n > 1 ? 's' : ''} proposée${n > 1 ? 's' : ''}${card.total && card.total > n ? ` sur ${card.total} du catalogue` : ''}</p>`}
     ${list}
   </article>`;
 }
