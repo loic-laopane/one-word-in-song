@@ -54,8 +54,10 @@ Le catalogue (`src/cards/songs.json`) est construit à partir des **vraies parol
    jamais versionné). Une chanson introuvable sur LRCLIB est écartée ; une chanson qui n'est pas en
    français aussi.
 3. `python3 scripts/catalogue/build.py` : cherche dans les paroles les mots du vocabulaire
-   (`vocab.txt` : noms communs, adjectifs, verbes à l'infinitif et adverbes, avec leurs pluriels,
-   féminins et conjugaisons) et garde pour chacun un extrait de 8 mots au plus, tel quel. Les mots du
+   (`vocab.txt` : noms communs, adjectifs, verbes à l'infinitif et adverbes). Seules comptent les
+   formes qui se prononcent comme le mot de la carte : singulier ou pluriel pour les noms et adjectifs
+   (le féminin seulement s'il s'entend pareil : « dorée », « cruelle »), l'infinitif seul pour les
+   verbes (« essaie » ne compte pas pour « essayer »). Il garde pour chacun un extrait de 8 mots au plus, tel quel. Les mots du
    titre sont exclus. Le vocabulaire évite les mots d'une syllabe et les plus banals (« fort », « vie »,
    « amour ») et vise des mots de plusieurs syllabes ; un mot n'y entre que s'il est dans au plus 45
    chansons, et ne devient une carte que s'il est dans au moins 3.

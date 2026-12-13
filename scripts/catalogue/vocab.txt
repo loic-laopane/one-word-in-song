@@ -1,5 +1,5 @@
 # Mots des cartes : de plusieurs syllabes, et pas les plus banals (« fort », « vie », « amour » sont trop faciles).
-# n nom, a adjectif, v verbe en -er, v2 verbe en -ir (2e groupe), r adverbe ; formes explicites après « : ».
+# n nom, a adjectif, v verbe (à l'infinitif seulement : « essaie » ne se prononce pas « essayer »), r adverbe.
 n étoile
 n océan
 n nuage
@@ -404,20 +404,20 @@ v consoler
 v caresser
 v raconter
 v regretter
-v2 grandir
-v2 vieillir
-v2 réfléchir
-v2 réussir
-v2 nourrir
-v2 rougir
-v2 fleurir
-v2 guérir
-v2 trahir
-v2 envahir
-v2 applaudir
-v2 ralentir
-v2 frémir
-v2 mûrir
+v grandir
+v vieillir
+v réfléchir
+v réussir
+v nourrir
+v rougir
+v fleurir
+v guérir
+v trahir
+v envahir
+v applaudir
+v ralentir
+v frémir
+v mûrir
 r doucement
 r tendrement
 r lentement
@@ -438,32 +438,32 @@ r franchement
 r autrefois
 r désormais
 r jadis
-v espérer: espère espères espèrent espérons espérez espérais espérait espéré espérer espérant espérerai
-v emmener: emmène emmènes emmènent emmenons emmenez emmenais emmenait emmené emmenée emmener emmènerai emmènera
-v enlever: enlève enlèves enlèvent enlevons enlevez enlevais enlevait enlevé enlevée enlever enlèverai
-v acheter: achète achètes achètent achetons achetez achetais achetait acheté achetée acheter achèterai
-v essayer: essaie essaies essaient essaye essayes essayent essayons essayez essayais essayait essayé essayer essaierai
-v souffrir: souffre souffres souffrent souffrons souffrez souffrais souffrait souffert souffrir souffrirai souffrant
-v mentir: mens ment mentons mentez mentent mentais mentait menti mentir mentirai menteur menteuse
-v découvrir: découvre découvres découvrent découvrons découvrais découvrait découvert découverte découvrir découvrirai
-v offrir: offre offres offrent offrons offrez offrais offrait offert offerte offrir offrirai
-v ouvrir: ouvre ouvres ouvrent ouvrons ouvrez ouvrais ouvrait ouvert ouverte ouverts ouvertes ouvrir ouvrirai
-v disparaître: disparais disparaît disparaissent disparaissons disparaissait disparaissais disparu disparue disparus disparaître disparaîtrai
-v survivre: survis survit survivent survivons survivais survivait survécu survivre survivrai
-v construire: construis construit construite construisent construisons construisais construisait construire construirai
-v détruire: détruis détruit détruite détruisent détruisons détruisais détruisait détruire détruirai
-v séduire: séduis séduit séduite séduisent séduisais séduisait séduire séduirai
-v défendre: défends défend défendent défendons défendais défendait défendu défendre défendrai
-v descendre: descends descend descendent descendons descendais descendait descendu descendue descendre descendrai
-v éteindre: éteins éteint éteinte éteignent éteignons éteignais éteignait éteindre éteindrai
-v atteindre: atteins atteint atteinte atteignent atteignons atteignais atteignait atteindre atteindrai
-v enfuir: enfuis enfuit enfuient enfuyons enfuyais enfuyait enfui enfuie enfuir enfuirai
-v endormir: endors endort endorment endormons endormais endormait endormi endormie endormir endormirai
-v connaître: connais connaît connaissent connaissons connaissez connaissais connaissait connu connue connaître connaîtrai
-v apprendre: apprends apprend apprennent apprenons apprenez apprenais apprenait appris apprise apprendre apprendrai
-v comprendre: comprends comprend comprennent comprenons comprenez comprenais comprenait compris comprise comprendre comprendrai
-v retenir: retiens retient retiennent retenons retenez retenais retenait retenu retenue retenir retiendrai
-v écrire: écris écrit écrivons écrivez écrivent écrivais écrivait écrire écrivant
-v courir: courons courez courent courais courait couru courir courant
-v dormir: dors dort dormons dormez dorment dormais dormait dormi dormir dormant
-v boire: boit buvons buvez boivent buvais buvait bu boire buvant
+v espérer
+v emmener
+v enlever
+v acheter
+v essayer
+v souffrir
+v mentir
+v découvrir
+v offrir
+v ouvrir
+v disparaître
+v survivre
+v construire
+v détruire
+v séduire
+v défendre
+v descendre
+v éteindre
+v atteindre
+v enfuir
+v endormir
+v connaître
+v apprendre
+v comprendre
+v retenir
+v écrire
+v courir
+v dormir
+v boire

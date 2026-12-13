@@ -27,13 +27,8 @@ def core(tok):
     return t
 
 
-ADJ_IRR = {
-    'beau': ['beau', 'beaux', 'bel', 'belle', 'belles'], 'nouveau': ['nouveau', 'nouveaux', 'nouvel', 'nouvelle', 'nouvelles'],
-    'vieux': ['vieux', 'vieil', 'vieille', 'vieilles'], 'fou': ['fou', 'fous', 'fol', 'folle', 'folles'],
-    'doux': ['doux', 'douce', 'douces'], 'blanc': ['blanc', 'blancs', 'blanche', 'blanches'],
-    'long': ['long', 'longs', 'longue', 'longues'], 'jaloux': ['jaloux', 'jalouse', 'jalouses'],
-    'roux': ['roux', 'rousse'], 'faux': ['faux', 'fausse'],
-}
+# Adjectifs dont le pluriel n'est pas un simple -s (le féminin se prononce autrement : pas compté).
+ADJ_IRR = {'beau': ['beau', 'beaux'], 'nouveau': ['nouveau', 'nouveaux'], 'vieux': ['vieux'], 'fou': ['fou', 'fous']}
 
 
 def noun_forms(w):
@@ -46,52 +41,25 @@ def noun_forms(w):
 
 
 def adj_forms(w):
+    """Singulier et pluriel ; le féminin seulement s'il se prononce pareil (fatigué/fatiguée, cruel/cruelle)."""
     n = low(w)
     if n in ADJ_IRR: return set(map(low, ADJ_IRR[n]))
-    if n.endswith('eux'): return {n, n[:-1] + 'se', n[:-1] + 'ses'}
-    if n.endswith('e'): return {n, n + 's'}
-    if n.endswith('er'): fem = n[:-2] + 'ère'
-    elif n.endswith('el'): fem = n + 'le'
-    elif n.endswith('if'): fem = n[:-1] + 've'
-    else: fem = n + 'e'
-    return {n, n + 's', fem, fem + 's'}
-
-
-def verb_forms(w):
-    n = low(w)
-    st = n[:-2]
-    # nager → nageons, nageais ; avancer → avançons, avançait
-    g = st + 'e' if st.endswith('g') else st[:-1] + 'ç' if st.endswith('c') else st
-    ends = ['e', 'es', 'ent', 'ez', 'é', 'ée', 'és', 'ées', 'er', 'erai', 'eras', 'era', 'erons', 'erez', 'eront', 'erais', 'erait', 'eraient']
-    return {st + e for e in ends} | {g + e for e in ['ons', 'ais', 'ait', 'aient', 'ant']}
-
-
-def verb2_forms(w):
-    """Verbes du 2e groupe (rougir, fleurir) : présent, imparfait, participe, futur, conditionnel."""
-    st = low(w)[:-2]
-    ends = ['ir', 'is', 'it', 'issons', 'issez', 'issent', 'issais', 'issait', 'issaient', 'issant', 'i', 'ie', 'ies',
-            'irai', 'iras', 'ira', 'irons', 'irez', 'iront', 'irais', 'irait', 'iraient', 'isse']
-    return {st + e for e in ends}
-
-
-VERBS = set()
+    f = noun_forms(n)
+    if n.endswith('el'): f |= {n + 'le', n + 'les'}
+    elif n.endswith(('é', 'i', 'u', 'al', 'eur')): f |= {n + 'e', n + 'es'}
+    return f
 
 
 def load_vocab():
+    """Formes comptées pour chaque mot : elles doivent se prononcer comme le mot de la carte.
+    n nom, a adjectif : singulier ou pluriel ; v verbe : l'infinitif seul ; r adverbe : tel quel."""
     vocab = {}
     for line in open(os.path.join(D, 'vocab.txt'), encoding='utf-8'):
         line = line.strip()
         if not line or line.startswith('#'): continue
-        kind, rest = line.split(' ', 1)
-        if kind in ('v', 'v2'): VERBS.add(rest.split(':', 1)[0].strip())
-        if ':' in rest:
-            w, forms = rest.split(':', 1)
-            vocab[w.strip()] = {low(x) for x in forms.split()}
-            continue
-        w = rest.strip()
-        # n nom, a adjectif, v verbe en -er, v2 verbe en -ir (2e groupe), r adverbe (invariable)
-        f = (noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else verb2_forms(w) if kind == 'v2'
-             else {low(w)} if kind == 'r' else verb_forms(w))
+        kind, w = line.split(' ', 1)
+        w = w.strip()
+        f = noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else {low(w)}
         vocab[w] = vocab.get(w, set()) | f
     return vocab
 
@@ -122,7 +90,6 @@ def snippet(line_tokens, i):
 
 def main():
     vocab = load_vocab()
-    verbs = VERBS
     form_to_word = collections.defaultdict(set)
     for w, fs in vocab.items():
         for f in fs: form_to_word[f].add(w)
@@ -160,8 +127,6 @@ def main():
         songs.append({'title': s['title'], 'artist': s['artist'], 'year': s['year'], 'words': words})
     songs.sort(key=lambda s: (s['year'], s['title']))
     json.dump(songs, open(OUT, 'w'), ensure_ascii=False, indent=0)
-    # Verbes du vocabulaire : l'app ne coupe -er/-ir/-re que pour eux (« avenir » n'est pas un verbe).
-    json.dump(sorted(verbs), open(os.path.join(os.path.dirname(OUT), 'verbs.json'), 'w'), ensure_ascii=False, indent=0)
     for x in rejected: print('ÉCARTÉE', x)
     by = collections.defaultdict(list)
     for s in songs:

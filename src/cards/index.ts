@@ -1,5 +1,4 @@
 import raw from './songs.json';
-import verbList from './verbs.json';
 import { normalize } from './text';
 
 export type Difficulty = 1 | 2 | 3;
@@ -57,52 +56,27 @@ export const songId = (title: string, artist: string) => `${wordKey(title)}~${wo
 
 export const SONGS: readonly Song[] = (raw as Omit<Song, 'id'>[]).map((s) => ({ ...s, id: songId(s.title, s.artist) }));
 
-/** Formes irrégulières : le mot de base n'en est pas le début (« belle » pour « beau »). */
-const FORMS: Record<string, string[]> = {
-  beau: ['bel', 'belle'], nouveau: ['nouvel', 'nouvelle'], vieux: ['vieil', 'vieille'], fou: ['fol', 'folle'],
-  mou: ['molle'], doux: ['douce'], faux: ['fausse'], roux: ['rousse'], blanc: ['blanche'], franc: ['franche'],
-  sec: ['seche'], frais: ['fraiche'], long: ['longue'], jaloux: ['jalouse'], heureux: ['heureuse'], oeil: ['yeux'],
-  ciel: ['cieux'], aller: ['va', 'vais', 'vont', 'irai', 'ira', 'allons', 'allez', 'allait'],
-  boire: ['boit', 'buv', 'boiv', 'bu'], dormir: ['dor'], courir: ['cour'], mourir: ['meur', 'mour'],
-  partir: ['part'], ecrire: ['ecri'],
-  connaitre: ['connai', 'connu'], comprendre: ['compren', 'compri'], apprendre: ['appren', 'appri'],
-  essayer: ['essai'], disparaitre: ['dispar', 'disparaiss'], ouvrir: ['ouvert'], offrir: ['offert'], decouvrir: ['decouvert'],
-  souffrir: ['souffert'], eteindre: ['etein', 'eteign'], atteindre: ['attein', 'atteign'],
-  endormir: ['endor'], retenir: ['retien'], construire: ['construi'], detruire: ['detrui'], seduire: ['sedui'],
-  survivre: ['surviv', 'survecu'], enfuir: ['enfui', 'enfuy'], mentir: ['mens$'],
-};
-
-/** Verbes du catalogue (scripts/catalogue/build.py) : seuls eux perdent leur -er/-ir/-re (« avenir » reste entier). */
-const VERBS = new Set((verbList as string[]).map(normalize));
-/** Mots du catalogue : pour un mot inconnu (carte ajoutée), on devine encore le verbe à sa terminaison. */
-const KNOWN = new Set((raw as { words: { w: string }[] }[]).flatMap((s) => s.words.map((x) => normalize(x.w))));
+/** Pluriels irréguliers (« yeux » pour « œil »). */
+const PLURALS: Record<string, string[]> = { oeil: ['yeux'], ciel: ['cieux'] };
 
 /**
- * Débuts de mot qui montrent la présence du mot dans les paroles (pluriel, féminin, conjugaison).
- * Une forme qui finit par « $ » est un mot entier (« mens » pour « mentir », pas « mensonge »).
+ * Formes des paroles qui comptent pour le mot d'une carte : celles qui se prononcent pareil.
+ * Singulier ou pluriel (et le féminin muet : fatigué/fatiguée, cruel/cruelle). Un verbe ne compte
+ * qu'à l'infinitif : « essaie » ou « essayons » ne se chantent pas comme « essayer ».
  */
-export function wordStems(word: string): string[] {
+export function wordForms(word: string): string[] {
   const n = normalize(word.trim());
-  const verb = /(er|ir|re)$/.test(n) && (VERBS.has(n) || !KNOWN.has(n));
-  let stem = n;
-  const extra: string[] = [];
-  if (n.length > 4 && verb) {
-    stem = n.slice(0, -2); // verbe : « rêver » → « rêv »
-    if (n.endsWith('ir')) extra.push(`${stem}iss`, `${stem}issai`); // grandir → grandissons, grandissaient
-  } else if (n.length > 3) stem = n.replace(/(e|s|x)$/, '');
-  if (n.endsWith('al')) extra.push(`${n.slice(0, -2)}aux`); // « journal » → « journaux »
-  return [stem, ...(FORMS[n] ?? []), ...extra];
+  const forms = new Set([n, `${n}s`, `${n}x`, ...(PLURALS[n] ?? [])]);
+  if (n.endsWith('al')) forms.add(`${n.slice(0, -2)}aux`); // journal → journaux
+  if (n.endsWith('el')) { forms.add(`${n}le`); forms.add(`${n}les`); }
+  else if (/(e|i|u|al|eur)$/.test(n)) { forms.add(`${n}e`); forms.add(`${n}es`); } // sans accents : « doré » → dore
+  return [...forms];
 }
 
 /** Ce mot des paroles est-il une forme du mot cherché ? (« l'amour » compte pour « amour ») */
 export function isFormOf(token: string, word: string): boolean {
   const t = normalize(token).replace(/^([a-z]{1,3}['’])+/, '');
-  const n = normalize(word.trim());
-  // Mots courts : seulement le pluriel (« vies », pas « vieux » pour « vie »).
-  const max = n.length <= 3 ? n.length + 1 : n.length + 4;
-  const [stem, ...forms] = wordStems(word);
-  return (stem.length >= 2 && t.startsWith(stem) && t.length <= max)
-    || forms.some((f) => (f.endsWith('$') ? t === f.slice(0, -1) : t.startsWith(f) && t.length <= f.length + 4));
+  return wordForms(word).includes(t);
 }
 
 const difficultyOf = (n: number): Difficulty => (n >= 8 ? 1 : n >= 5 ? 2 : 3);

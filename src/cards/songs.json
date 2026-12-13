@@ -59,10 +59,6 @@
 "year": 1960,
 "words": [
 {
-"w": "allumer",
-"x": "J'ai allumé le feu"
-},
-{
 "w": "chagrin",
 "x": "Mes chagrins, mes plaisirs"
 },
@@ -82,10 +78,6 @@
 "year": 1960,
 "words": [
 {
-"w": "accrocher",
-"x": "Accroche un sourire à ta face"
-},
-{
 "w": "bonheur",
 "x": "Qui m'a donné tant de bonheur"
 },
@@ -98,16 +90,8 @@
 "x": "Afin d'y puiser le courage"
 },
 {
-"w": "enlever",
-"x": "Et qui m'enlève tout espoir"
-},
-{
 "w": "espoir",
 "x": "Et qui m'enlève tout espoir"
-},
-{
-"w": "essayer",
-"x": "Essaie de te montrer gentille"
 },
 {
 "w": "montagne",
@@ -120,25 +104,6 @@
 {
 "w": "sourire",
 "x": "Accroche un sourire à ta face"
-}
-]
-},
-{
-"title": "Marieke",
-"artist": "Jacques Brel",
-"year": 1961,
-"words": [
-{
-"w": "couleur",
-"x": "Couleur des tours de Bruges et Gand"
-},
-{
-"w": "ouvrir",
-"x": "M'ouvrent leurs bras de Bruges à Gand"
-},
-{
-"w": "pleurer",
-"x": "Pleure avec moi de Bruges à Gand"
 }
 ]
 },
@@ -160,10 +125,6 @@
 "x": "ton corps, il faut qu'à l'heure des folies"
 },
 {
-"w": "supplier",
-"x": "Je t'en supplie à l'infini, retiens la nuit"
-},
-{
 "w": "tristesse",
 "x": "me demande pas d'où me vient ma tristesse"
 }
@@ -183,35 +144,12 @@
 "x": "Fou de douleur mais crois moi plus fou"
 },
 {
-"w": "embrasser",
-"x": "Tu lui diras en l'embrassant, tu es"
-},
-{
 "w": "garçon",
 "x": "Qu'un garçon doit savoir"
 },
 {
 "w": "tromper",
 "x": "Tu n'peux pas te tromper"
-}
-]
-},
-{
-"title": "L'idole des jeunes",
-"artist": "Johnny Hallyday",
-"year": 1962,
-"words": [
-{
-"w": "éteindre",
-"x": "Quand s'éteignent les projecteurs"
-},
-{
-"w": "rouler",
-"x": "Je ne suis qu'une pierre qui roule toujours"
-},
-{
-"w": "simplement",
-"x": "Pourtant je cherche tout simplement l'amour"
 }
 ]
 },
@@ -225,20 +163,12 @@
 "x": "Et la chanson que la nuit m'apporte"
 },
 {
-"w": "connaître",
-"x": "Mon coeur déjà ne la connaît plus"
-},
-{
 "w": "étrange",
 "x": "Avec des bruits étranges et des pleurs"
 },
 {
 "w": "étranger",
 "x": "Où se retrouvaient des étrangers"
-},
-{
-"w": "ignorer",
-"x": "On ignorait la peur"
 },
 {
 "w": "lendemain",
@@ -260,20 +190,12 @@
 "x": "Font ensemble des projets d'avenir"
 },
 {
-"w": "briller",
-"x": "oh! quand donc pour moi brillera le soleil"
-},
-{
 "w": "heureux",
 "x": "J'aurai le cœur heureux sans peur du lendemain"
 },
 {
 "w": "lendemain",
 "x": "Ils s'en vont amoureux sans peur du lendemain"
-},
-{
-"w": "murmurer",
-"x": "et pleins d'ennuis personne ne murmure \"je t'aime\""
 }
 ]
 },
@@ -282,10 +204,6 @@
 "artist": "Richard Anthony",
 "year": 1963,
 "words": [
-{
-"w": "abandonner",
-"x": "t'imaginer, toute seule, abandonnée sur le quai, dans"
-},
 {
 "w": "courir",
 "x": "J'ai failli courir vers toi, j'ai failli crier"
@@ -318,10 +236,6 @@
 "x": "On la réchauffe de baisers"
 },
 {
-"w": "boire",
-"x": "Qu'ils boivent frais le vin nouveau"
-},
-{
 "w": "chanson",
 "x": "Des chansons tristes des veillées"
 },
@@ -340,14 +254,6 @@
 {
 "w": "oreiller",
 "x": "On lui remonte ses oreillers"
-},
-{
-"w": "quitter",
-"x": "Tu ne nous quitteras"
-},
-{
-"w": "réchauffer",
-"x": "On la réchauffe de baisers"
 },
 {
 "w": "silence",
@@ -377,16 +283,8 @@
 "x": "Et caresse mon épaule"
 },
 {
-"w": "caresser",
-"x": "Et caresse mon épaule"
-},
-{
 "w": "chagrin",
 "x": "Le premier chagrin du jour"
-},
-{
-"w": "éteindre",
-"x": "C'est la lampe qui s'éteint"
 },
 {
 "w": "oiseau",
@@ -412,16 +310,8 @@
 "x": "vaut mieux ne chanter que des chansons d'amour"
 },
 {
-"w": "déchirer",
-"x": "Qui déchiraient la nuit de leurs ongles battants"
-},
-{
 "w": "espoir",
 "x": "Qui n'en finissent pas de distiller l'espoir"
-},
-{
-"w": "essayer",
-"x": "Ils essaient d'oublier, étonnés qu'à leur âge"
 },
 {
 "w": "guitare",
@@ -446,10 +336,6 @@
 {
 "w": "tendre",
 "x": "Votre chair était tendre à leurs chiens policiers"
-},
-{
-"w": "voyager",
-"x": "n'arrivaient pas tous à la fin du voyage"
 }
 ]
 },
@@ -490,20 +376,8 @@
 "x": "Dans le son déchiré d'un accordéon rance"
 },
 {
-"w": "boire",
-"x": "Et qui boivent et reboivent"
-},
-{
 "w": "chaleur",
 "x": "Dans la chaleur épaisse"
-},
-{
-"w": "déchirer",
-"x": "Dans le son déchiré d'un accordéon rance"
-},
-{
-"w": "dormir",
-"x": "Y'a des marins qui dorment"
 },
 {
 "w": "étoile",
@@ -516,10 +390,6 @@
 {
 "w": "marin",
 "x": "Y'a des marins qui chantent"
-},
-{
-"w": "pleurer",
-"x": "Ils pissent comme je pleure"
 },
 {
 "w": "poisson",
@@ -545,10 +415,6 @@
 "x": "Jusqu'au sommet de la colline"
 },
 {
-"w": "courir",
-"x": "Les vignes, elles courent dans la forêt"
-},
-{
 "w": "forêt",
 "x": "Les vignes, elles courent dans la forêt"
 },
@@ -559,10 +425,6 @@
 {
 "w": "mouton",
 "x": "Deux chèvres et puis quelques moutons"
-},
-{
-"w": "quitter",
-"x": "Ils quittent un à un le pays"
 },
 {
 "w": "secret",
@@ -584,32 +446,12 @@
 "x": "Rend mon cœur chagrin"
 },
 {
-"w": "comprendre",
-"x": "J'ai compris qu'il était trop tard"
-},
-{
-"w": "connaître",
-"x": "Voilà, tu la connais l'histoire"
-},
-{
 "w": "couloir",
 "x": "Cette chambre au fond d'un couloir"
 },
 {
-"w": "déchirer",
-"x": "Son cri déchirait le silence"
-},
-{
 "w": "dimanche",
 "x": "Ils portaient l'habit du dimanche"
-},
-{
-"w": "disparaître",
-"x": "Ce vagabond, ce disparu"
-},
-{
-"w": "espérer",
-"x": "Longtemps je l'avais espéré"
 },
 {
 "w": "espoir",
@@ -650,10 +492,6 @@
 {
 "w": "tranquille",
 "x": "Je veux que tranquille il repose"
-},
-{
-"w": "voyager",
-"x": "Pour que je fasse le voyage"
 }
 ]
 },
@@ -679,16 +517,8 @@
 "x": "Les musées, les églises ouvrent en vain leurs"
 },
 {
-"w": "emporter",
-"x": "cherche encore des mots, mais l'ennui les emporte"
-},
-{
 "w": "inutile",
 "x": "Inutile beauté devant nos yeux déçus"
-},
-{
-"w": "ouvrir",
-"x": "musées, les églises ouvrent en vain leurs portes"
 },
 {
 "w": "pleurer",
@@ -726,10 +556,6 @@
 "x": "Un jour d'inventer l'école"
 },
 {
-"w": "fleurir",
-"x": "Longtemps sa barbe fleurie"
-},
-{
 "w": "inventer",
 "x": "Un jour d'inventer l'école"
 }
@@ -741,22 +567,6 @@
 "year": 1965,
 "words": [
 {
-"w": "crier",
-"x": "Et j'ai crié, crié"
-},
-{
-"w": "dessiner",
-"x": "J'avais dessiné Sur le sable"
-},
-{
-"w": "disparaître",
-"x": "Elle a disparu"
-},
-{
-"w": "enfuir",
-"x": "S'était enfuie Je l'ai cherchée"
-},
-{
 "w": "espoir",
 "x": "Et sans un espoir"
 },
@@ -767,10 +577,6 @@
 {
 "w": "orage",
 "x": "Dans cet orage"
-},
-{
-"w": "pleurer",
-"x": "Et j'ai pleuré, pleuré"
 },
 {
 "w": "visage",
@@ -798,18 +604,6 @@
 {
 "w": "heureux",
 "x": "Tu aurais pu rendre un homme heureux"
-},
-{
-"w": "pleurer",
-"x": "Ne pleure pas, ne pleure pas"
-},
-{
-"w": "remplacer",
-"x": "qui fus notre mère, toi qui l'as remplacée"
-},
-{
-"w": "rougir",
-"x": "non, non, ne rougis pas, non, ne rougis"
 }
 ]
 },
@@ -842,10 +636,6 @@
 "year": 1965,
 "words": [
 {
-"w": "accrocher",
-"x": "Accrochait ses lilas jusque sous nos fenêtres"
-},
-{
 "w": "avion",
 "x": "Et nous avions tous du génie"
 },
@@ -855,11 +645,7 @@
 },
 {
 "w": "connaître",
-"x": "là qu'on s'est connu, moi qui criais famine"
-},
-{
-"w": "crier",
-"x": "connu, moi qui criais famine et toi qui"
+"x": "moins de vingt ans ne peuvent pas connaître"
 },
 {
 "w": "escalier",
@@ -915,14 +701,6 @@
 {
 "w": "océan",
 "x": "au fond de moi au bruit de l'océan"
-},
-{
-"w": "profond",
-"x": "crime se prépare et la mer est profonde"
-},
-{
-"w": "souffrir",
-"x": "tireras pas sur qui souffre et se plaint"
 }
 ]
 },
@@ -975,20 +753,8 @@
 "x": "Après les cours, on allait boire un verre"
 },
 {
-"w": "connaître",
-"x": "Et j'en connais qui nous plaisaient beaucoup"
-},
-{
 "w": "consoler",
 "x": "Laurette seule savait nous consoler"
-},
-{
-"w": "disparaître",
-"x": "Disparaissait dans les machines à sous"
-},
-{
-"w": "embrasser",
-"x": "Disparaissaient quand elle nous embrassait"
 },
 {
 "w": "hasard",
@@ -1008,14 +774,6 @@
 {
 "w": "accordéon",
 "x": "C'était Yvette Horner qui jouait de l'accordéon"
-},
-{
-"w": "amuser",
-"x": "le temps, le monde serait bien plus amusant"
-},
-{
-"w": "avancer",
-"x": "je suis en avance de deux ou trois"
 },
 {
 "w": "avion",
@@ -1038,10 +796,6 @@
 "x": "L'autre jour, j'écoute la radio en me réveillant"
 },
 {
-"w": "réveiller",
-"x": "L'autre jour, j'écoute la radio en me réveillant"
-},
-{
 "w": "saison",
 "x": "qu'une question de saison, les vôtres n'ont encore"
 },
@@ -1056,10 +810,6 @@
 "artist": "Johnny Hallyday",
 "year": 1966,
 "words": [
-{
-"w": "crier",
-"x": "Et je te crie oh oh oh oh"
-},
 {
 "w": "espoir",
 "x": "Il me reste l'espoir"
@@ -1084,20 +834,8 @@
 "x": "Moi lorsque j'ai connu Clyde autrefois"
 },
 {
-"w": "connaître",
-"x": "Moi lorsque j'ai connu Clyde autrefois"
-},
-{
-"w": "écrire",
-"x": "c'qu'on a pas écrit sur elle et moi"
-},
-{
 "w": "enfer",
 "x": "Mais plus d'un les a suivis en enfer"
-},
-{
-"w": "essayer",
-"x": "Maint'nant chaque fois qu'on essaie d'se ranger"
 },
 {
 "w": "honnête",
@@ -1110,10 +848,6 @@
 {
 "w": "tranquille",
 "x": "De s'installer tranquille dans un meublé"
-},
-{
-"w": "trembler",
-"x": "Moi Bonnie, je tremble pour Clyde Barrow"
 }
 ]
 },
@@ -1122,10 +856,6 @@
 "artist": "Jacques Brel",
 "year": 1967,
 "words": [
-{
-"w": "boire",
-"x": "Ou tellement qu'il a bu"
-},
 {
 "w": "chapeau",
 "x": "Avec son p'tit chapeau"
@@ -1165,10 +895,6 @@
 {
 "w": "pauvre",
 "x": "À des pauvres gens heureux"
-},
-{
-"w": "raconter",
-"x": "C'que ses pauv' mains racontent"
 }
 ]
 },
@@ -1178,40 +904,12 @@
 "year": 1967,
 "words": [
 {
-"w": "bousculer",
-"x": "Et je te bouscule"
-},
-{
-"w": "cacher",
-"x": "Mes larmes je les cacherai"
-},
-{
 "w": "caresse",
 "x": "Comme d'habitude Ma main caresse tes cheveux"
 },
 {
-"w": "caresser",
-"x": "Comme d'habitude Ma main caresse tes cheveux"
-},
-{
-"w": "embrasser",
-"x": "Comme d'habitude On s'embrassera"
-},
-{
-"w": "habiller",
-"x": "Et puis je m'habille très vite"
-},
-{
 "w": "maison",
 "x": "Sans bruit je quitte la maison"
-},
-{
-"w": "quitter",
-"x": "Sans bruit je quitte la maison"
-},
-{
-"w": "réveiller",
-"x": "Tu ne te réveilles pas"
 },
 {
 "w": "sourire",
@@ -1225,32 +923,16 @@
 "year": 1967,
 "words": [
 {
-"w": "comprendre",
-"x": "Mais nous les comprenons quand même"
-},
-{
 "w": "enfance",
 "x": "Mais les contes de notre enfance"
-},
-{
-"w": "fleurir",
-"x": "Mais l'amour y fleurit quand même"
 },
 {
 "w": "mélancolie",
 "x": "Eux c'est la mélancolie même"
 },
 {
-"w": "pardonner",
-"x": "Et que les autres me pardonnent"
-},
-{
 "w": "sourire",
 "x": "Ils restent là à nous sourire"
-},
-{
-"w": "traîner",
-"x": "Qui se lamentent et qui se traînent"
 }
 ]
 },
@@ -1299,10 +981,6 @@
 "x": "Petit oiseau sans lumière, sans printemps"
 },
 {
-"w": "marcher",
-"x": "Toi qui marches dans le vent"
-},
-{
 "w": "oiseau",
 "x": "Petit oiseau sans lumière, sans printemps"
 },
@@ -1317,44 +995,6 @@
 ]
 },
 {
-"title": "Le téléfon",
-"artist": "Nino Ferrer",
-"year": 1967,
-"words": [
-{
-"w": "cousine",
-"x": "Et sa cousine, elle est divine"
-},
-{
-"w": "cuisine",
-"x": "Léontine fait la cuisine"
-},
-{
-"w": "fumer",
-"x": "Edouard fume le cigare"
-}
-]
-},
-{
-"title": "Comment te dire adieu",
-"artist": "Françoise Hardy",
-"year": 1968,
-"words": [
-{
-"w": "expliquer",
-"x": "Il faut que tu m'expliques"
-},
-{
-"w": "malheureux",
-"x": "Malheureux Il faut que tu m'expliques"
-},
-{
-"w": "résister",
-"x": "Résiste au feu"
-}
-]
-},
-{
 "title": "Il suffirait de presque rien",
 "artist": "Serge Reggiani",
 "year": 1968,
@@ -1364,16 +1004,8 @@
 "x": "Du vieil amant qui rajeunit"
 },
 {
-"w": "chavirer",
-"x": "Qui tourne à l'eau et qui chavire"
-},
-{
 "w": "cinéma",
 "x": "Mais pourquoi faire du cinéma"
-},
-{
-"w": "comprendre",
-"x": "Ne sois pas stupide et comprends"
 },
 {
 "w": "emmener",
@@ -1423,10 +1055,6 @@
 "x": "Lourd comme un cheval mort"
 },
 {
-"w": "dessiner",
-"x": "Dessinent sur ton corps"
-},
-{
 "w": "forêt",
 "x": "Des montagnes, des forêts"
 },
@@ -1462,10 +1090,6 @@
 "x": "Comme dans les livres d'aventures"
 },
 {
-"w": "connaître",
-"x": "Elle est à moi, elle me connaît"
-},
-{
 "w": "fidèle",
 "x": "Monsieur tu n'étais pas fidèle"
 },
@@ -1493,28 +1117,8 @@
 "x": "voir Paris si beau dans cette fin d'automne"
 },
 {
-"w": "brûler",
-"x": "les feuilles mortes, brûlent les feux de bois"
-},
-{
 "w": "chagrin",
 "x": "suis pas de celles qui meurent de chagrin"
-},
-{
-"w": "chavirer",
-"x": "Je tangue, je chavire, comme la rengaine"
-},
-{
-"w": "comprendre",
-"x": "Si tu ne comprends pas qu'il te faut"
-},
-{
-"w": "déchirer",
-"x": "Pour nos cœurs déchirés, c'est le dernier naufrage"
-},
-{
-"w": "enfuir",
-"x": "Le printemps s'est enfui depuis longtemps déjà"
 },
 {
 "w": "jardin",
@@ -1539,14 +1143,6 @@
 {
 "w": "souvenir",
 "x": "ferais de nous deux mes plus beaux souvenirs"
-},
-{
-"w": "traîner",
-"x": "viens, je vire, je tourne, je me traîne"
-},
-{
-"w": "voyager",
-"x": "m'as dit cette fois, c'est le dernier voyage"
 }
 ]
 },
@@ -1557,11 +1153,7 @@
 "words": [
 {
 "w": "boire",
-"x": "bouche qui a bu, qui a embrassé et"
-},
-{
-"w": "embrasser",
-"x": "bu, qui a embrassé et mordu sans jamais"
+"x": "source vive, je viendrai boire tes 20 ans"
 },
 {
 "w": "éternité",
@@ -1617,10 +1209,6 @@
 {
 "w": "orchestre",
 "x": "Un orchestre à 1 000 cordes"
-},
-{
-"w": "ouvrir",
-"x": "Le cœur ouvert à l'inconnu"
 }
 ]
 },
@@ -1638,20 +1226,12 @@
 "x": "Au matin, je reprends confiance"
 },
 {
-"w": "déchirer",
-"x": "Déchire mon cœur"
-},
-{
 "w": "espoir",
 "x": "Nul espoir n'est permis"
 },
 {
 "w": "indifférence",
 "x": "Longtemps d'indifférence, parfois, j'ai envie"
-},
-{
-"w": "lointain",
-"x": "Pourtant, votre lointaine froideur"
 },
 {
 "w": "pauvre",
@@ -1672,37 +1252,10 @@
 ]
 },
 {
-"title": "Mon crédo",
-"artist": "Mireille Mathieu",
-"year": 1969,
-"words": [
-{
-"w": "inventer",
-"x": "les mots d'amour que tu inventes pour moi"
-},
-{
-"w": "lumière",
-"x": "vrai que tes yeux sont ma seule lumière"
-},
-{
-"w": "ouvrir",
-"x": "crois chaque fois que tu m'ouvres tes bras"
-},
-{
-"w": "vérité",
-"x": "crois à chaque vérité qui me viendra de"
-}
-]
-},
-{
 "title": "L'Amérique",
 "artist": "Joe Dassin",
 "year": 1970,
 "words": [
-{
-"w": "abandonner",
-"x": "L'Amérique J'abandonne sur mon chemin"
-},
 {
 "w": "bateau",
 "x": "sifflets de trains, toutes les sirènes de bateaux"
@@ -1735,20 +1288,8 @@
 "x": "Dans ton petit jardin de banlieue"
 },
 {
-"w": "briller",
-"x": "Où toi aussi tu brilles un peu"
-},
-{
-"w": "descendre",
-"x": "Descends vers nous, tu verras mieux"
-},
-{
 "w": "écrire",
 "x": "Tu peux écrire tout ce que tu veux"
-},
-{
-"w": "endormir",
-"x": "Il s'endort et tu le regardes"
 },
 {
 "w": "étoile",
@@ -1767,10 +1308,6 @@
 "x": "Dans ton petit jardin de banlieue"
 },
 {
-"w": "offrir",
-"x": "Je t'offre un titre formidable"
-},
-{
 "w": "oiseau",
 "x": "Comme un oiseau qui fait ce qu'il veut"
 }
@@ -1781,10 +1318,6 @@
 "artist": "Mike Brant",
 "year": 1970,
 "words": [
-{
-"w": "grandir",
-"x": "La feuille qui grandit a besoin de lumière"
-},
 {
 "w": "hirondelle",
 "x": "Une hirondelle fait mon printemps"
@@ -1816,10 +1349,6 @@
 {
 "w": "rivière",
 "x": "le poisson meurt sans l'eau de la rivière"
-},
-{
-"w": "voyager",
-"x": "toi le plus long, le plus beau voyage"
 }
 ]
 },
@@ -1935,24 +1464,12 @@
 "x": "Je n'ai pu fermer ma blessure"
 },
 {
-"w": "caresser",
-"x": "J'ai caressé leur front"
-},
-{
 "w": "certitude",
 "x": "Bien sûr, j'ai d'autres certitudes"
 },
 {
 "w": "habitude",
 "x": "J'ai d'autres habitudes"
-},
-{
-"w": "murmurer",
-"x": "Bien sûr j'ai murmuré leurs noms"
-},
-{
-"w": "partager",
-"x": "Et j'ai partagé leurs frissons"
 },
 {
 "w": "tendre",
@@ -1974,32 +1491,12 @@
 "x": "Allons, courage Ce n'est qu'un mauvais moment"
 },
 {
-"w": "écrire",
-"x": "N'écris pas trop souvent"
-},
-{
-"w": "embrasser",
-"x": "Viens là, que je t'embrasse"
-},
-{
 "w": "fillette",
 "x": "Tu m'as perdu, fillette"
 },
 {
 "w": "parfait",
 "x": "Personne n'est parfait"
-},
-{
-"w": "pleurer",
-"x": "Est-ce que moi, j'ai pleuré"
-},
-{
-"w": "quitter",
-"x": "Un homme que tu quittes"
-},
-{
-"w": "voyager",
-"x": "Fais bon voyage"
 }
 ]
 },
@@ -2019,10 +1516,6 @@
 {
 "w": "chanson",
 "x": "des fanfares, nos succès des chansons à boire"
-},
-{
-"w": "défendre",
-"x": "c'est certain que les Français se défendent bien"
 },
 {
 "w": "godasse",
@@ -2054,10 +1547,6 @@
 {
 "w": "automne",
 "x": "L'automne L'enfance"
-},
-{
-"w": "disparaître",
-"x": "Les arbres ont disparu mais ça sent l'hydrogène"
 },
 {
 "w": "enfance",
@@ -2122,20 +1611,12 @@
 "x": "Et la cuisine"
 },
 {
-"w": "dormir",
-"x": "Je me couche mais ne dors pas"
-},
-{
 "w": "garçon",
 "x": "dérisoires À ce garçon beau comme un dieu"
 },
 {
 "w": "malheureux",
 "x": "Comme un pauvre clown malheureux"
-},
-{
-"w": "marcher",
-"x": "Marchent et ondulent"
 },
 {
 "w": "mémoire",
@@ -2177,10 +1658,6 @@
 "x": "Ça paraît bizarre mais"
 },
 {
-"w": "cacher",
-"x": "Bien caché dans ma cabane"
-},
-{
 "w": "chocolat",
 "x": "Et les gars en chocolat"
 },
@@ -2195,14 +1672,6 @@
 {
 "w": "géant",
 "x": "Dans des montgolfières, des géants"
-},
-{
-"w": "rigoler",
-"x": "Moi je rigole, cerf-volant"
-},
-{
-"w": "voler",
-"x": "Je rêve, je vole"
 }
 ]
 },
@@ -2214,10 +1683,6 @@
 {
 "w": "crier",
 "x": "Elle fait crier dans l'ombre"
-},
-{
-"w": "guérir",
-"x": "C'est quand on en guérit"
 },
 {
 "w": "innocent",
@@ -2238,10 +1703,6 @@
 {
 "w": "souffrir",
 "x": "Elle fait parfois souffrir"
-},
-{
-"w": "voler",
-"x": "Ce parfum qui volait"
 }
 ]
 },
@@ -2250,14 +1711,6 @@
 "artist": "Claude François",
 "year": 1972,
 "words": [
-{
-"w": "allumer",
-"x": "Sont tous allumés"
-},
-{
-"w": "emporter",
-"x": "Un taxi t'emporte"
-},
 {
 "w": "forêt",
 "x": "Pour marcher dans la forêt"
@@ -2298,10 +1751,6 @@
 "x": "Vous, mes amis, essayez de comprendre"
 },
 {
-"w": "essayer",
-"x": "raison de vivre, essayez de me le dire"
-},
-{
 "w": "triste",
 "x": "Que d'ici peu, je ne serai plus triste"
 }
@@ -2319,10 +1768,6 @@
 {
 "w": "copain",
 "x": "nous, tes p'tits copains, ça s'rait super pratique"
-},
-{
-"w": "couler",
-"x": "Au bord des fontaines, coulerait de l'orangeade"
 },
 {
 "w": "garçon",
@@ -2356,24 +1801,12 @@
 "year": 1973,
 "words": [
 {
-"w": "brûler",
-"x": "Gabrielle, tu brûles mon esprit"
-},
-{
 "w": "douceur",
 "x": "C'est une illusion de douceur"
 },
 {
-"w": "enchaîner",
-"x": "J'ai refusé, mourir d'amour enchaîné"
-},
-{
 "w": "enfer",
 "x": "Et l'enfer, devient comme un espoir"
-},
-{
-"w": "enfuir",
-"x": "mais tu tournes le dos et tu t'enfuis"
 },
 {
 "w": "esclave",
@@ -2415,10 +1848,6 @@
 "x": "Il avait vu au cinéma"
 },
 {
-"w": "découvrir",
-"x": "J'ai découvert émerveillée"
-},
-{
 "w": "évidemment",
 "x": "C'était l'été évidemment"
 },
@@ -2458,10 +1887,6 @@
 "year": 1973,
 "words": [
 {
-"w": "accrocher",
-"x": "Je suis accroché à toi"
-},
-{
 "w": "bateau",
 "x": "Et tous les bateaux portent ton drapeau"
 },
@@ -2474,20 +1899,12 @@
 "x": "Et qu'elle me laissait seul avec mon désespoir"
 },
 {
-"w": "dormir",
-"x": "Quand toi tu dors"
-},
-{
 "w": "drapeau",
 "x": "Et tous les bateaux portent ton drapeau"
 },
 {
 "w": "fatigué",
 "x": "Je suis fatigué"
-},
-{
-"w": "fumer",
-"x": "Je ne fume plus"
 },
 {
 "w": "heureux",
@@ -2500,10 +1917,6 @@
 {
 "w": "radio",
 "x": "Près de ma radio"
-},
-{
-"w": "transformer",
-"x": "Se transforme en quai de gare"
 }
 ]
 },
@@ -2525,24 +1938,8 @@
 "x": "Caresses photographiées sur ma peau sensible"
 },
 {
-"w": "caresser",
-"x": "Caresses photographiées sur ma peau sensible"
-},
-{
-"w": "couler",
-"x": "Bouh, bouh, ça coule sur ta joue"
-},
-{
 "w": "courir",
 "x": "ma vie, c'est courir après des choses qui"
-},
-{
-"w": "dormir",
-"x": "J'ai dormi, un enfant est venu dans la"
-},
-{
-"w": "expliquer",
-"x": "On s'quitte et y a rien qu'on explique"
 },
 {
 "w": "hirondelle",
@@ -2555,10 +1952,6 @@
 {
 "w": "photo",
 "x": "tout jeter, les instants, les photos, c'est libre"
-},
-{
-"w": "quitter",
-"x": "On s'quitte et y a rien qu'on explique"
 },
 {
 "w": "sensible",
@@ -2610,10 +2003,6 @@
 {
 "w": "silence",
 "x": "J'aime le silence immobile"
-},
-{
-"w": "voler",
-"x": "Sont comme les baisers que l'on vole"
 }
 ]
 },
@@ -2650,14 +2039,6 @@
 "x": "On va descendre ensemble si tu veux"
 },
 {
-"w": "dormir",
-"x": "Au fond de vos bouquins dormez en paix"
-},
-{
-"w": "quitter",
-"x": "On s'est aimé comme on se quitte"
-},
-{
 "w": "quotidien",
 "x": "Quand l'amour fait place au quotidien"
 },
@@ -2679,18 +2060,6 @@
 {
 "w": "bateau",
 "x": "Elles s'en vont comme les bateaux et soudain"
-},
-{
-"w": "couler",
-"x": "Qui coulent et c'est très bien"
-},
-{
-"w": "éloigner",
-"x": "Qui s'éloigne à tire-d'ailes"
-},
-{
-"w": "emporter",
-"x": "En emportant le duvet qui était ton lit"
 },
 {
 "w": "océan",
@@ -2747,10 +2116,6 @@
 "x": "même un chat, une tortue, des poissons rouges"
 },
 {
-"w": "rouler",
-"x": "plein d'enfants qui se roulent sur la pelouse"
-},
-{
 "w": "sûrement",
 "x": "Et la vie sûrement"
 },
@@ -2771,7 +2136,7 @@
 },
 {
 "w": "boire",
-"x": "Quand j'ai bu plus que d'habitude"
+"x": "Envie de boire toutes leurs larmes"
 },
 {
 "w": "disparaître",
@@ -2790,24 +2155,12 @@
 "x": "Et de disparaître en fumée"
 },
 {
-"w": "fumer",
-"x": "Et de disparaître en fumée"
-},
-{
 "w": "habitude",
 "x": "Quand j'ai bu plus que d'habitude"
 },
 {
 "w": "héros",
 "x": "Tous les héros se sont pollués"
-},
-{
-"w": "protéger",
-"x": "Moi, le passant bien protégé"
-},
-{
-"w": "réveiller",
-"x": "D'avoir réveillé les voisins"
 },
 {
 "w": "voisin",
@@ -2860,24 +2213,12 @@
 "x": "Pour lui apprendre à s'révolter"
 },
 {
-"w": "crier",
-"x": "Les Francais criaient vive Pétain"
-},
-{
 "w": "découvrir",
 "x": "De pas se découvrir d'un fil"
 },
 {
-"w": "embrasser",
-"x": "Ils s'embrassent au mois de janvier"
-},
-{
 "w": "éternité",
 "x": "Mais depuis des éternités"
-},
-{
-"w": "étouffer",
-"x": "Étouffés de dinde aux marrons"
 },
 {
 "w": "étranger",
@@ -2908,16 +2249,8 @@
 "x": "Finies les vendanges en octobre"
 },
 {
-"w": "ouvrir",
-"x": "Bras ouverts il est accueilli"
-},
-{
 "w": "paysage",
 "x": "Abîmer tous les paysages"
-},
-{
-"w": "pleurer",
-"x": "Ils crient ils pleurent et ils s'indignent"
 },
 {
 "w": "populaire",
@@ -3006,10 +2339,6 @@
 "year": 1975,
 "words": [
 {
-"w": "avancer",
-"x": "Et la lune s'avance"
-},
-{
 "w": "avenir",
 "x": "L'avenir est au hasard"
 },
@@ -3020,14 +2349,6 @@
 {
 "w": "cocotier",
 "x": "Et passent des cocotiers"
-},
-{
-"w": "déchirer",
-"x": "Et la mer se déchire"
-},
-{
-"w": "écrire",
-"x": "Qui écrivent des chants d'amour"
 },
 {
 "w": "hasard",
@@ -3061,14 +2382,6 @@
 "year": 1975,
 "words": [
 {
-"w": "accrocher",
-"x": "Accrochée à ma mémoire"
-},
-{
-"w": "allumer",
-"x": "Quand San Francisco s'allume"
-},
-{
 "w": "brouillard",
 "x": "Nageant dans le brouillard"
 },
@@ -3099,14 +2412,6 @@
 {
 "w": "musique",
 "x": "De grands lits et de musique"
-},
-{
-"w": "nager",
-"x": "Psylvia, attendez-moi Nageant dans le brouillard"
-},
-{
-"w": "rouler",
-"x": "Enlacés, roulant dans l'herbe"
 }
 ]
 },
@@ -3132,16 +2437,8 @@
 "x": "Au cinéma C'est des trucs pour la toux"
 },
 {
-"w": "emmener",
-"x": "Elle m'emmène dans l'parking"
-},
-{
 "w": "fenêtre",
 "x": "Ma fenêtre est bien haute pour"
-},
-{
-"w": "marcher",
-"x": "Elle marche parmi les détritus"
 },
 {
 "w": "parking",
@@ -3150,10 +2447,6 @@
 {
 "w": "quartier",
 "x": "Que j'traîne dans l'quartier"
-},
-{
-"w": "traîner",
-"x": "Des traînées d'kérozène"
 }
 ]
 },
@@ -3167,28 +2460,8 @@
 "x": "Il rentrait chez lui, là-haut, vers le brouillard"
 },
 {
-"w": "cacher",
-"x": "Ils se sont cachés dans un grand champ"
-},
-{
-"w": "courir",
-"x": "Se laissant porter par le courant"
-},
-{
-"w": "descendre",
-"x": "Elle descendait dans le Midi, le Midi"
-},
-{
 "w": "lendemain",
 "x": "Alors pourquoi penser aux lendemains"
-},
-{
-"w": "quitter",
-"x": "Ils se sont quittés au bord du matin"
-},
-{
-"w": "raconter",
-"x": "Se sont racontés leurs vies qui commençaient"
 },
 {
 "w": "vacances",
@@ -3224,14 +2497,6 @@
 {
 "w": "fumée",
 "x": "J'traine fumée, j'me retrouve avec mal au cœur"
-},
-{
-"w": "fumer",
-"x": "J'traine fumée, j'me retrouve avec mal au cœur"
-},
-{
-"w": "marcher",
-"x": "J'marche tout seul le long d'la ligne de"
 }
 ]
 },
@@ -3255,14 +2520,6 @@
 {
 "w": "diable",
 "x": "Je prie pour que le diable m'emporte"
-},
-{
-"w": "emporter",
-"x": "Je prie pour que le diable m'emporte"
-},
-{
-"w": "endormir",
-"x": "Une nuit je m'endors avec lui"
 },
 {
 "w": "lendemain",
@@ -3370,10 +2627,6 @@
 "x": "Capable de croiser mille ans"
 },
 {
-"w": "emporter",
-"x": "J'emportais des milliers d'amants"
-},
-{
 "w": "géant",
 "x": "J'étais un géant, j'étais presque"
 },
@@ -3397,18 +2650,6 @@
 "x": "Elles portent un blouson noir"
 },
 {
-"w": "courir",
-"x": "Elles courent dans le néant"
-},
-{
-"w": "embrasser",
-"x": "Qu'on embrasse et puis qui se pâment"
-},
-{
-"w": "fumer",
-"x": "Elles fument le cigare"
-},
-{
 "w": "hasard",
 "x": "Par hasard Et dès que vient le soir"
 },
@@ -3427,10 +2668,6 @@
 {
 "w": "plaisir",
 "x": "Vers des plaisirs provisoires"
-},
-{
-"w": "traîner",
-"x": "Aux yeux qui traînent et qui flânent"
 }
 ]
 },
@@ -3456,10 +2693,6 @@
 "x": "Fait naufrager les papillons de ma jeunesse"
 },
 {
-"w": "retenir",
-"x": "te mangerai crue si tu me retiens pas"
-},
-{
 "w": "sirène",
 "x": "Les sirènes du port d'Alexandrie"
 }
@@ -3470,10 +2703,6 @@
 "artist": "Alain Souchon",
 "year": 1977,
 "words": [
-{
-"w": "accrocher",
-"x": "Accroché à un champignon"
-},
 {
 "w": "avion",
 "x": "Pas beau, l'avion"
@@ -3501,10 +2730,6 @@
 {
 "w": "mélancolie",
 "x": "J'ai chopé la mélancolie"
-},
-{
-"w": "pleurer",
-"x": "Elle dit que j' pleure tout le temps"
 }
 ]
 },
@@ -3513,14 +2738,6 @@
 "artist": "Daniel Balavoine",
 "year": 1977,
 "words": [
-{
-"w": "admirer",
-"x": "Qu'elles m'admirent, qu'elles me tuent"
-},
-{
-"w": "brûler",
-"x": "Brûleront mon auréole"
-},
 {
 "w": "chanson",
 "x": "J'veux écrire une chanson dans le vent"
@@ -3554,39 +2771,12 @@
 "x": "Je ferai pleurer mes yeux"
 },
 {
-"w": "recommencer",
-"x": "Je recommencerai Je me prostituerai"
-},
-{
 "w": "regretter",
 "x": "Pour ne rien regretter"
 },
 {
 "w": "réussir",
 "x": "J'voudrais bien réussir ma vie, être aimé"
-},
-{
-"w": "tromper",
-"x": "Elles trompent leurs maris"
-}
-]
-},
-{
-"title": "Petite Marie",
-"artist": "Francis Cabrel",
-"year": 1977,
-"words": [
-{
-"w": "étoile",
-"x": "viens du ciel et les étoiles entre elles"
-},
-{
-"w": "musicien",
-"x": "D'un musicien qui fait jouer ses mains"
-},
-{
-"w": "pleurer",
-"x": "Et mes yeux pleurent de froid"
 }
 ]
 },
@@ -3596,20 +2786,12 @@
 "year": 1977,
 "words": [
 {
-"w": "avancer",
-"x": "Le genre rétrograde avancé"
-},
-{
 "w": "avocat",
 "x": "Un jeune avocat africain"
 },
 {
 "w": "gentil",
 "x": "peut pas être gentil tout l'temps, on peut"
-},
-{
-"w": "habiller",
-"x": "jeunes assis par terre, habillés comme des traîne-misère"
 },
 {
 "w": "journal",
@@ -3635,20 +2817,12 @@
 "x": "café de ma banlieue t'as vu la bande"
 },
 {
-"w": "cacher",
-"x": "un single des Stones caché sous ses fringues"
-},
-{
 "w": "cheval",
 "x": "plissée, queue de cheval, à la sortie du"
 },
 {
 "w": "cirque",
 "x": "rêve pour faire le cirque dans le quartier"
-},
-{
-"w": "dormir",
-"x": "Et Saint-Malo dormait et Saint-Malo dormait"
 },
 {
 "w": "échapper",
@@ -3675,14 +2849,6 @@
 "x": "Et les radios chantaient et les radios chantaient"
 },
 {
-"w": "rigoler",
-"x": "Betty a rigolé devant ma boule à zéro"
-},
-{
-"w": "rouler",
-"x": "frime pas mal, ça roule autour du baby"
-},
-{
 "w": "vacances",
 "x": "tous dans le cœur des vacances à Saint-Malo"
 }
@@ -3700,10 +2866,6 @@
 {
 "w": "avenir",
 "x": "À l'avenir et au présent surtout"
-},
-{
-"w": "cacher",
-"x": "Aux défauts que je t'ai cachés"
 },
 {
 "w": "colère",
@@ -3757,44 +2919,20 @@
 "x": "C'est bizarre, cette espèce de cage"
 },
 {
-"w": "déchirer",
-"x": "En moins déchirant"
-},
-{
 "w": "doucement",
 "x": "Et je traverse doucement l'appartement endormi"
 },
 {
 "w": "éloigner",
-"x": "Qui s'éloigne un peu plus"
-},
-{
-"w": "endormir",
-"x": "Et je traverse doucement l'appartement endormi"
-},
-{
-"w": "enfuir",
-"x": "Je n'm'enfuis pas, je vole"
+"x": "S'éloigner un peu plus"
 },
 {
 "w": "fumée",
 "x": "Sans fumée, sans alcool"
 },
 {
-"w": "fumer",
-"x": "Sans fumée, sans alcool"
-},
-{
-"w": "marcher",
-"x": "Et je marche sur la pointe des pieds"
-},
-{
 "w": "minuit",
 "x": "Comme les soirs où je rentrait après minuit"
-},
-{
-"w": "ouvrir",
-"x": "J'ouvre la porte d'entrée en retenant mon souffle"
 },
 {
 "w": "pleurer",
@@ -3803,14 +2941,6 @@
 {
 "w": "respirer",
 "x": "Ça m'empêche presque de respirer"
-},
-{
-"w": "réveiller",
-"x": "Pour ne pas qu'ils se réveillent"
-},
-{
-"w": "traverser",
-"x": "Et je traverse doucement l'appartement endormi"
 },
 {
 "w": "valise",
@@ -3914,10 +3044,6 @@
 "year": 1978,
 "words": [
 {
-"w": "amuser",
-"x": "Où les manchots s'amusent dès le soleil levant"
-},
-{
 "w": "combat",
 "x": "Et des combats de sang"
 },
@@ -3939,10 +3065,6 @@
 },
 {
 "w": "fumée",
-"x": "Y'a tant de vagues et de fumée"
-},
-{
-"w": "fumer",
 "x": "Y'a tant de vagues et de fumée"
 },
 {
@@ -3977,24 +3099,12 @@
 "year": 1978,
 "words": [
 {
-"w": "crier",
-"x": "Pourquoi je crie, pourquoi je pleure"
-},
-{
-"w": "dessiner",
-"x": "Avec les bandes dessinées"
-},
-{
 "w": "métro",
 "x": "Métro, boulot, dodo"
 },
 {
 "w": "oiseau",
 "x": "J'aimerais mieux être un oiseau"
-},
-{
-"w": "pleurer",
-"x": "Pourquoi je ris, pourquoi je pleure"
 },
 {
 "w": "univers",
@@ -4022,10 +3132,6 @@
 {
 "w": "folie",
 "x": "ta santé, à tes amours, à ta folie"
-},
-{
-"w": "voyager",
-"x": "En voyage d'amour"
 }
 ]
 },
@@ -4035,16 +3141,12 @@
 "year": 1978,
 "words": [
 {
-"w": "boire",
-"x": "bouffé sa langue en buvant dans mon whisky"
-},
-{
 "w": "couleur",
 "x": "En quatre couleurs"
 },
 {
 "w": "dormir",
-"x": "Quant à moi, peu dormi, vidé, brimé"
+"x": "J'ai dû dormir dans la gouttière"
 },
 {
 "w": "indien",
@@ -4094,14 +3196,6 @@
 "x": "Que ce soit côté jardin"
 },
 {
-"w": "ouvrir",
-"x": "Qui m'attend les bras ouverts"
-},
-{
-"w": "quitter",
-"x": "Qu'au matin elle m'ait quitté"
-},
-{
 "w": "révolution",
 "x": "On fait sa révolution"
 },
@@ -4117,10 +3211,6 @@
 "year": 1979,
 "words": [
 {
-"w": "abandonner",
-"x": "Et qui abandonne son clebs au mois d'août"
-},
-{
 "w": "allumette",
 "x": "belle comme un pétard qu'attend plus qu'une allumette"
 },
@@ -4135,14 +3225,6 @@
 {
 "w": "frémir",
 "x": "Ça fait frémir, faut savoir dire \"stop\""
-},
-{
-"w": "fumer",
-"x": "Un requin qui fumait plus a rallumé son"
-},
-{
-"w": "rigoler",
-"x": "J'ai du bol, j'en vois un qui rigole"
 },
 {
 "w": "sirène",
@@ -4162,18 +3244,6 @@
 {
 "w": "bizarre",
 "x": "Et pour quelles raisons bizarres"
-},
-{
-"w": "comprendre",
-"x": "Il voulait être lui, vous comprenez"
-},
-{
-"w": "déranger",
-"x": "Ça nous dérange"
-},
-{
-"w": "essayer",
-"x": "Ça veut dire \"Essaie de vivre"
 },
 {
 "w": "étrange",
@@ -4196,10 +3266,6 @@
 "x": "n'y a qu'pour sa musique qu'il était patriote"
 },
 {
-"w": "pleurer",
-"x": "Lui et son piano, ils pleuraient quelques fois"
-},
-{
 "w": "simplement",
 "x": "Simplement sur ses deux pieds"
 },
@@ -4214,14 +3280,6 @@
 "artist": "Francis Cabrel",
 "year": 1979,
 "words": [
-{
-"w": "cacher",
-"x": "Cachée sous les toits"
-},
-{
-"w": "dessiner",
-"x": "Des forêts qu'elle dessine"
-},
 {
 "w": "détruire",
 "x": "Vous pouvez détruire"
@@ -4265,10 +3323,6 @@
 {
 "w": "sommeil",
 "x": "Du sommeil de ses nuits"
-},
-{
-"w": "traverser",
-"x": "Et nous les traversons"
 }
 ]
 },
@@ -4280,18 +3334,6 @@
 {
 "w": "amoureux",
 "x": "sûrement pas un amoureux de Dizzy"
-},
-{
-"w": "avancer",
-"x": "J'avance doucement et je rase"
-},
-{
-"w": "connaître",
-"x": "Hé gus tu connais Charlie Mingus"
-},
-{
-"w": "descendre",
-"x": "j'descends dans la boîte de Jazz"
 },
 {
 "w": "doucement",
@@ -4313,10 +3355,6 @@
 "year": 1979,
 "words": [
 {
-"w": "connaître",
-"x": "C'est pas comme une que je connais"
-},
-{
 "w": "couteau",
 "x": "Pour vous planter mieux qu'un couteau"
 },
@@ -4327,10 +3365,6 @@
 {
 "w": "galère",
 "x": "De galères en galères"
-},
-{
-"w": "pleurer",
-"x": "Quand j'avais mal, même qu'elle pleurait"
 },
 {
 "w": "sombre",
@@ -4366,29 +3400,6 @@
 ]
 },
 {
-"title": "On the road again",
-"artist": "Bernard Lavilliers",
-"year": 1979,
-"words": [
-{
-"w": "quitter",
-"x": "Au petit jour on quittait l'Irlande"
-},
-{
-"w": "rivage",
-"x": "La mer revient toujours au rivage"
-},
-{
-"w": "sauvage",
-"x": "les blés mûrs y a des fleurs sauvages"
-},
-{
-"w": "voyager",
-"x": "Voyagent mal de nos jours"
-}
-]
-},
-{
 "title": "Quand t'es dans le désert",
 "artist": "Jean-Patrick Capdevielle",
 "year": 1979,
@@ -4406,20 +3417,8 @@
 "x": "trône dans un cimetière de vielles pelles mécaniques"
 },
 {
-"w": "comprendre",
-"x": "J'ai compris que je pourrais bientôt regagner la"
-},
-{
-"w": "espérer",
-"x": "J'me souviens qu'il espérait d'tenir jusqu'à quarante"
-},
-{
 "w": "fantôme",
 "x": "Les fantômes du syndicat des marchands de certitude"
-},
-{
-"w": "glisser",
-"x": "Se sont glissés jusqu'à ma lune, reprochant mon"
 },
 {
 "w": "mirage",
@@ -4450,10 +3449,6 @@
 "x": "des neiges me suit tapant sur son tambour"
 },
 {
-"w": "traîner",
-"x": "Moi, je traîne dans le désert depuis plus"
-},
-{
 "w": "tranquille",
 "x": "son message, il m'a dit d'un air tranquille"
 },
@@ -4473,14 +3468,6 @@
 "x": "La chanson qui couvrait"
 },
 {
-"w": "marcher",
-"x": "Elle marchait comme un chat"
-},
-{
-"w": "mépriser",
-"x": "Qui méprise sa proie"
-},
-{
 "w": "pauvre",
 "x": "l'agressivité Sur le pauvre juke-box, ta la lala"
 },
@@ -4495,10 +3482,6 @@
 "artist": "Daniel Balavoine",
 "year": 1980,
 "words": [
-{
-"w": "accrocher",
-"x": "S'accrochent à mes larmes, je sais"
-},
 {
 "w": "chagrin",
 "x": "c'est pour m'aider à porter tous mes chagrins"
@@ -4518,25 +3501,6 @@
 {
 "w": "journal",
 "x": "Faut pas croire ce que disent les journaux"
-}
-]
-},
-{
-"title": "Mélissa",
-"artist": "Julien Clerc",
-"year": 1980,
-"words": [
-{
-"w": "crier",
-"x": "Elle crie mais bien entendu personne ne descend"
-},
-{
-"w": "défendre",
-"x": "\"Descendez ça c'est défendu, oh c'est indécent\""
-},
-{
-"w": "descendre",
-"x": "Elle crie mais bien entendu personne ne descend"
 }
 ]
 },
@@ -4566,10 +3530,6 @@
 "x": "Pour l'emmener vers demain"
 },
 {
-"w": "étouffer",
-"x": "Sécher ses larmes en étouffant de joie"
-},
-{
 "w": "malheur",
 "x": "Pour soulager ses malheurs"
 },
@@ -4580,52 +3540,6 @@
 {
 "w": "refrain",
 "x": "Et lui chanter des refrains"
-}
-]
-},
-{
-"title": "Rame",
-"artist": "Alain Souchon",
-"year": 1980,
-"words": [
-{
-"w": "avancer",
-"x": "On avance à rien dans c'canoë"
-},
-{
-"w": "bateau",
-"x": "Là-haut, on t'mène en bateau"
-},
-{
-"w": "mentir",
-"x": "Tu m'as menti"
-},
-{
-"w": "quitter",
-"x": "Tu pourras jamais tout quitter, t'en aller"
-}
-]
-},
-{
-"title": "Un autre monde",
-"artist": "Téléphone",
-"year": 1980,
-"words": [
-{
-"w": "dormir",
-"x": "Je dormais à poing fermé"
-},
-{
-"w": "marcher",
-"x": "Je marchais les yeux fermés"
-},
-{
-"w": "mystère",
-"x": "Qui resterait un mystère"
-},
-{
-"w": "pardonner",
-"x": "Ma réalité m'a pardonné"
 }
 ]
 },
@@ -4667,10 +3581,6 @@
 "x": "et gardienne de prison, chanteuse d'orchestre et franc-maçon"
 },
 {
-"w": "réussir",
-"x": "Ayant réussi l'amalgame de l'autorité et du charme"
-},
-{
 "w": "rouler",
 "x": "et au steward rouler des pelles être une"
 },
@@ -4685,10 +3595,6 @@
 {
 "w": "usine",
 "x": "Une maîtresse Messaline et contremaîtresse à l'usine"
-},
-{
-"w": "voyager",
-"x": "Dans un voyage en absurdie"
 }
 ]
 },
@@ -4697,10 +3603,6 @@
 "artist": "Renaud",
 "year": 1981,
 "words": [
-{
-"w": "allumer",
-"x": "Elle allume tout l'quartier"
-},
 {
 "w": "construire",
 "x": "Pour construire un moment"
@@ -4712,10 +3614,6 @@
 {
 "w": "cuisine",
 "x": "Sa femme sort pas d'la cuisine"
-},
-{
-"w": "écrire",
-"x": "Ils écrivent à Libé'"
 },
 {
 "w": "enfer",
@@ -4742,16 +3640,8 @@
 "x": "De la cave au parking"
 },
 {
-"w": "profond",
-"x": "La différence profonde"
-},
-{
 "w": "quartier",
 "x": "Elle allume tout l'quartier"
-},
-{
-"w": "quitter",
-"x": "On s'quitte en y croyant"
 },
 {
 "w": "télé",
@@ -4772,29 +3662,6 @@
 ]
 },
 {
-"title": "Femmes, je vous aime",
-"artist": "Julien Clerc",
-"year": 1981,
-"words": [
-{
-"w": "blessure",
-"x": "Que chaque blessure"
-},
-{
-"w": "connaître",
-"x": "Je n'en connais pas de faciles"
-},
-{
-"w": "déchirer",
-"x": "Si parfois ces mots se déchirent"
-},
-{
-"w": "fragile",
-"x": "Je n'en connais que de fragiles"
-}
-]
-},
-{
 "title": "Il suffira d'un signe",
 "artist": "Jean-Jacques Goldman",
 "year": 1981,
@@ -4804,16 +3671,8 @@
 "x": "Nos blessures inutiles Nos blessures inutiles"
 },
 {
-"w": "briller",
-"x": "J'aurai tout ce qui brille dans mes mains"
-},
-{
 "w": "déchirer",
 "x": "Déchirer nos guenilles Déchirer nos guenilles"
-},
-{
-"w": "écrire",
-"x": "C'est écrit dans nos livres en latin"
 },
 {
 "w": "inutile",
@@ -4869,10 +3728,6 @@
 {
 "w": "vallée",
 "x": "Égaré dans la vallée infernale"
-},
-{
-"w": "voler",
-"x": "On a volé le collier de Civa"
 }
 ]
 },
@@ -4884,10 +3739,6 @@
 {
 "w": "boire",
 "x": "Et de quoi boire trois jours et deux"
-},
-{
-"w": "brûler",
-"x": "Terre brûlée au vent"
 },
 {
 "w": "cheval",
@@ -4949,14 +3800,6 @@
 "x": "Tous les bateaux touchés coulés"
 },
 {
-"w": "cacher",
-"x": "Qui nous cachaient la vérité"
-},
-{
-"w": "couler",
-"x": "Tous les bateaux touchés coulés"
-},
-{
 "w": "hasard",
 "x": "En laissant faire le hasard"
 },
@@ -4979,10 +3822,6 @@
 {
 "w": "pardonner",
 "x": "Tous les vents et ça me fait pardonner"
-},
-{
-"w": "recommencer",
-"x": "jours et des nuits où la vie recommence"
 },
 {
 "w": "silence",
@@ -5031,10 +3870,6 @@
 "year": 1982,
 "words": [
 {
-"w": "écrire",
-"x": "J'lui écrivais des lettres dix par jour"
-},
-{
 "w": "famille",
 "x": "Amour avec famille patrie"
 },
@@ -5057,10 +3892,6 @@
 {
 "w": "quartier",
 "x": "Dans le quartier d'la mauvaise graine"
-},
-{
-"w": "traîner",
-"x": "Je jouais les durs, les méchants qui traînent"
 }
 ]
 },
@@ -5072,10 +3903,6 @@
 {
 "w": "bateau",
 "x": "Bateau fantôme, toi qui rêvas"
-},
-{
-"w": "disparaître",
-"x": "Portée disparue Manureva"
 },
 {
 "w": "fantôme",
@@ -5133,10 +3960,6 @@
 "x": "On va jeter les clés d'la maison"
 },
 {
-"w": "marcher",
-"x": "On va s'aimer, aux marches des églises"
-},
-{
 "w": "murmurer",
 "x": "Se murmurer toutes ces bêtises"
 },
@@ -5176,20 +3999,12 @@
 "x": "J'ai plus qu'un clou, une étincelle"
 },
 {
-"w": "guider",
-"x": "guide mes pas Quand elle guide mes pas"
-},
-{
 "w": "mémoire",
 "x": "Des champs d'coton dans ma mémoire"
 },
 {
 "w": "usine",
 "x": "C'est pas l'usine, c'est pas la mine"
-},
-{
-"w": "voyager",
-"x": "Et quand j'me casse, j'voyage toujours en fraude"
 }
 ]
 },
@@ -5242,16 +4057,8 @@
 "year": 1983,
 "words": [
 {
-"w": "apprendre",
-"x": "J'apprenais mes leçons, la joue contre son bras"
-},
-{
 "w": "campagne",
 "x": "D'en haut je voyais la campagne"
-},
-{
-"w": "comprendre",
-"x": "C'est avec eux que j'ai compris"
 },
 {
 "w": "enfance",
@@ -5264,10 +4071,6 @@
 {
 "w": "généreux",
 "x": "Il était généreux comme ceux du pays"
-},
-{
-"w": "heureux",
-"x": "Et c'était mon enfance, et elle était heureuse"
 },
 {
 "w": "horizon",
@@ -5324,10 +4127,6 @@
 "year": 1983,
 "words": [
 {
-"w": "acheter",
-"x": "Tu veux qu'je t'achète un ami Pierrot"
-},
-{
 "w": "bébé",
 "x": "Eh les bébés ça se trouve pas dans"
 },
@@ -5348,10 +4147,6 @@
 "x": "Je draguais leurs mères avant d'connaître la tienne"
 },
 {
-"w": "dessiner",
-"x": "m'font comme une bande dessinée sur la peau"
-},
-{
 "w": "docteur",
 "x": "Jouer au docteur non conventionné"
 },
@@ -5362,14 +4157,6 @@
 {
 "w": "école",
 "x": "Quand t'iras à l'école, si jamais t'y vas"
-},
-{
-"w": "écrire",
-"x": "J'ai écrit ton nom avec des clous dorés"
-},
-{
-"w": "embarquer",
-"x": "viens avec moi, je t'embarque dans ma galère"
 },
 {
 "w": "fantôme",
@@ -5386,49 +4173,6 @@
 {
 "w": "malheureux",
 "x": "Sous les cris des enfants qui sont malheureux"
-},
-{
-"w": "raconter",
-"x": "Qu'est-ce que tu m'racontes, tu veux un p'tit"
-},
-{
-"w": "trembler",
-"x": "pas ce bruit, c'est le monde qui tremble"
-}
-]
-},
-{
-"title": "Que Marianne était jolie",
-"artist": "Michel Delpech",
-"year": 1983,
-"words": [
-{
-"w": "briller",
-"x": "connu des printemps qui brillaient sous son soleil"
-},
-{
-"w": "connaître",
-"x": "Et j'ai connu des printemps qui brillaient sous"
-},
-{
-"w": "crier",
-"x": "En criant dessus les toits"
-},
-{
-"w": "embrasser",
-"x": "Quand elle embrassait le cœur de Paris"
-},
-{
-"w": "jardin",
-"x": "rose épanouie au jardin des fleurs de lys"
-},
-{
-"w": "marcher",
-"x": "Quand elle marchait dans les rues de Paris"
-},
-{
-"w": "printemps",
-"x": "j'ai connu des printemps qui brillaient sous son"
 }
 ]
 },
@@ -5437,10 +4181,6 @@
 "artist": "Jeanne Mas",
 "year": 1983,
 "words": [
-{
-"w": "cacher",
-"x": "Se cache dans son rêve"
-},
 {
 "w": "combat",
 "x": "Sans cesse continue le combat"
@@ -5456,10 +4196,6 @@
 {
 "w": "crier",
 "x": "Un refrain qui voudrait crier"
-},
-{
-"w": "déchirer",
-"x": "Ont déchiré L'étrange pâleur d'un secret"
 },
 {
 "w": "étrange",
@@ -5529,10 +4265,6 @@
 "x": "Sans les phrases inutiles d'un vieux roman photo"
 },
 {
-"w": "pleurer",
-"x": "Pleure chagrin Et repasse le film humide"
-},
-{
 "w": "poème",
 "x": "Sans poème Sans blesser tous ceux qu'il aime"
 },
@@ -5556,10 +4288,6 @@
 "x": "reste que du brouillard sur les chaînes de"
 },
 {
-"w": "dormir",
-"x": "Nos voitures dorment en bas comme des bébés"
-},
-{
 "w": "lumière",
 "x": "Débranche Coupe la lumière et coupe le son"
 },
@@ -5574,10 +4302,6 @@
 {
 "w": "télé",
 "x": "que du brouillard sur les chaînes de télé"
-},
-{
-"w": "traîner",
-"x": "Et la soul musique traîne"
 },
 {
 "w": "voiture",
@@ -5622,20 +4346,8 @@
 "year": 1984,
 "words": [
 {
-"w": "briller",
-"x": "Qui brille dans mes nuits"
-},
-{
-"w": "brûler",
-"x": "T'es le feu qui brûle"
-},
-{
 "w": "couleur",
 "x": "On sera si beaux en couleur en couleur"
-},
-{
-"w": "dormir",
-"x": "Et je dors, dans ton corps"
 },
 {
 "w": "douceur",
@@ -5664,25 +4376,6 @@
 ]
 },
 {
-"title": "Je te donne",
-"artist": "Jean-Jacques Goldman",
-"year": 1984,
-"words": [
-{
-"w": "emporter",
-"x": "ta voix les emporte à ton propre tempo"
-},
-{
-"w": "espoir",
-"x": "raisons qui me portent et ce stupide espoir"
-},
-{
-"w": "fragile",
-"x": "Une épaule fragile et solide à la fois"
-}
-]
-},
-{
 "title": "L'Aziza",
 "artist": "Daniel Balavoine",
 "year": 1984,
@@ -5698,14 +4391,6 @@
 {
 "w": "glisser",
 "x": "Laisse glisser les mauvais regards"
-},
-{
-"w": "marcher",
-"x": "Et quand tu marches le soir"
-},
-{
-"w": "trembler",
-"x": "Ne tremble pas"
 }
 ]
 },
@@ -5714,14 +4399,6 @@
 "artist": "Gold",
 "year": 1984,
 "words": [
-{
-"w": "briller",
-"x": "Le soleil, le soleil brille encore"
-},
-{
-"w": "brûler",
-"x": "Ils ont brûlé leurs dragons de papier"
-},
 {
 "w": "colère",
 "x": "À l'abri des colères du vent"
@@ -5751,20 +4428,12 @@
 "x": "Ils ont brûlé leurs dragons de papier"
 },
 {
-"w": "quitter",
-"x": "Ils ont quitté leurs terres"
-},
-{
 "w": "rivage",
 "x": "Pour oublier les rivages brûlants"
 },
 {
 "w": "sourire",
 "x": "À l'ombre du sourire"
-},
-{
-"w": "traverser",
-"x": "Traversé les rizières"
 },
 {
 "w": "vieillir",
@@ -5817,10 +4486,6 @@
 "x": "Les garçons au féminin"
 },
 {
-"w": "habiller",
-"x": "Habillé comme ma fiancée"
-},
-{
 "w": "sorcière",
 "x": "C'est bientôt la chasse aux sorcières"
 },
@@ -5838,14 +4503,6 @@
 {
 "w": "embarquer",
 "x": "Tu peux toujours t'embarquer"
-},
-{
-"w": "emporter",
-"x": "Le vent les a emportés"
-},
-{
-"w": "enlever",
-"x": "Mais si la tempête t'enlève"
 },
 {
 "w": "liberté",
@@ -5874,10 +4531,6 @@
 {
 "w": "tempête",
 "x": "Mais si la tempête t'enlève"
-},
-{
-"w": "traverser",
-"x": "Sonnez, sonnez la dernière traversée"
 }
 ]
 },
@@ -5887,15 +4540,7 @@
 "year": 1985,
 "words": [
 {
-"w": "amuser",
-"x": "Ils nous sauvent peut-être pendant qu'on s'amuse"
-},
-{
 "w": "caresse",
-"x": "Me baisser pour quelques caresses autorisées"
-},
-{
-"w": "caresser",
 "x": "Me baisser pour quelques caresses autorisées"
 },
 {
@@ -5926,28 +4571,8 @@
 "year": 1985,
 "words": [
 {
-"w": "abandonner",
-"x": "Quand l'envie m'abandonne, je marche seul"
-},
-{
-"w": "acheter",
-"x": "riche de ça, mais ça ne s'achète pas"
-},
-{
 "w": "bateau",
 "x": "Comme un bateau dérive"
-},
-{
-"w": "enfuir",
-"x": "J'm'enfuis, j'oublie Je m'offre une parenthèse, un sursis"
-},
-{
-"w": "offrir",
-"x": "J'm'enfuis, j'oublie Je m'offre une parenthèse, un sursis"
-},
-{
-"w": "pardonner",
-"x": "Et la nuit me pardonne, je marche seul"
 },
 {
 "w": "séduire",
@@ -5956,10 +4581,6 @@
 {
 "w": "témoin",
 "x": "Sans témoin, sans personne"
-},
-{
-"w": "traîner",
-"x": "Juste des yeux qui traînent"
 }
 ]
 },
@@ -5969,32 +4590,12 @@
 "year": 1985,
 "words": [
 {
-"w": "apprendre",
-"x": "C'est nue que j'apprends la vertu"
-},
-{
 "w": "baiser",
 "x": "Fendre la lune, baisers d'épine et de plume"
 },
 {
 "w": "bébé",
 "x": "Je m'évapore Bébé, tu dors et moi, j'attends"
-},
-{
-"w": "brûler",
-"x": "par le vent, je brûle et je m'enrhume"
-},
-{
-"w": "dormir",
-"x": "m'évapore Bébé, tu dors et moi, j'attends l'aurore"
-},
-{
-"w": "endormir",
-"x": "Quand sur mon corps, tu t'endors"
-},
-{
-"w": "enlever",
-"x": "Quand de mes lèvres, tu t'enlèves"
 },
 {
 "w": "fragile",
@@ -6032,10 +4633,6 @@
 "x": "Pas une femme n'est assez minable"
 },
 {
-"w": "offrir",
-"x": "Je m'offrirai Madame Thatcher"
-},
-{
 "w": "pauvre",
 "x": "Ces pauvres tarés qui se cognent"
 },
@@ -6061,10 +4658,6 @@
 {
 "w": "blessure",
 "x": "Qui sait surtout guérir mes blessures"
-},
-{
-"w": "emporter",
-"x": "le temps est assassin et emporte avec lui"
 },
 {
 "w": "flaque",
@@ -6122,32 +4715,12 @@
 "x": "Je dessine à l'encre vide un désert"
 },
 {
-"w": "dessiner",
-"x": "Je dessine à l'encre vide un désert"
-},
-{
-"w": "disparaître",
-"x": "Et dans un dernier espoir disparaissent"
-},
-{
-"w": "écrire",
-"x": "S.O.S. écrit avec de l'air"
-},
-{
-"w": "espérer",
-"x": "Des bouteilles vides et puis espère"
-},
-{
 "w": "espoir",
 "x": "Et dans un dernier espoir disparaissent"
 },
 {
 "w": "étoile",
 "x": "En pierres d'étoiles sur les rochers"
-},
-{
-"w": "étouffer",
-"x": "Étouffent un peu plus les cris d'amour"
 },
 {
 "w": "héros",
@@ -6161,16 +4734,8 @@
 "year": 1986,
 "words": [
 {
-"w": "dormir",
-"x": "Sous l'eau qui dort"
-},
-{
 "w": "forêt",
 "x": "Mais dans té forêt de roseaux"
-},
-{
-"w": "nager",
-"x": "Tu nages au ciel de son ruisseau"
 },
 {
 "w": "sirène",
@@ -6188,20 +4753,12 @@
 "year": 1986,
 "words": [
 {
-"w": "amuser",
-"x": "Et elles dansaient, s'amusaient comme elles voulaient"
-},
-{
 "w": "bizarre",
 "x": "puis derrière, elles se faisaient des choses bizarres"
 },
 {
 "w": "déranger",
 "x": "Et rien de plus qui pouvait les déranger"
-},
-{
-"w": "embrasser",
-"x": "Des filles qui s'aimaient et s'embrassaient, armées"
 },
 {
 "w": "fantôme",
@@ -6235,16 +4792,8 @@
 "year": 1986,
 "words": [
 {
-"w": "avancer",
-"x": "T'avances comme dans des couloirs"
-},
-{
 "w": "couloir",
 "x": "T'avances comme dans des couloirs"
-},
-{
-"w": "déchirer",
-"x": "Comme un bout de tissu qui se déchire"
 },
 {
 "w": "étoile",
@@ -6265,10 +4814,6 @@
 {
 "w": "parfum",
 "x": "Un peu de son parfum sur ta veste"
-},
-{
-"w": "respirer",
-"x": "T'entends à chaque fois que tu respires"
 }
 ]
 },
@@ -6277,10 +4822,6 @@
 "artist": "Jean-Jacques Goldman",
 "year": 1986,
 "words": [
-{
-"w": "avancer",
-"x": "Ici tout est joué d'avance"
-},
 {
 "w": "bonheur",
 "x": "Tant de bonheur à venir"
@@ -6292,10 +4833,6 @@
 {
 "w": "diable",
 "x": "Le feu, les diables et les mirages"
-},
-{
-"w": "échapper",
-"x": "Tu m'échappes déjà là-bas"
 },
 {
 "w": "fierté",
@@ -6351,10 +4888,6 @@
 {
 "w": "photo",
 "x": "J'ai gardé cette photo sur moi, ce photomaton"
-},
-{
-"w": "raconter",
-"x": "Je te raconterai n'importe quoi, ce sera bien"
 }
 ]
 },
@@ -6366,10 +4899,6 @@
 {
 "w": "éternellement",
 "x": "Voyage, voyage Éternellement"
-},
-{
-"w": "glisser",
-"x": "Glissent des ailes sous le tapis du vent"
 },
 {
 "w": "indien",
@@ -6386,10 +4915,6 @@
 {
 "w": "volcan",
 "x": "Au-dessus des vieux volcans"
-},
-{
-"w": "voler",
-"x": "Voyage, voyage Vole dans les hauteurs"
 }
 ]
 },
@@ -6407,10 +4932,6 @@
 "x": "Je veux pas t'abandonner, mon bébé"
 },
 {
-"w": "consoler",
-"x": "Quand le serpent chaloupe et console"
-},
-{
 "w": "enfuir",
 "x": "Ni que je veuille m'enfuir"
 },
@@ -6425,29 +4946,6 @@
 ]
 },
 {
-"title": "Joe le taxi",
-"artist": "Vanessa Paradis",
-"year": 1987,
-"words": [
-{
-"w": "briller",
-"x": "Et ses ponts qui brillent"
-},
-{
-"w": "connaître",
-"x": "Connaît toutes les rues par cœur"
-},
-{
-"w": "marcher",
-"x": "Il marche pas au soda"
-},
-{
-"w": "musique",
-"x": "La musique à Joe"
-}
-]
-},
-{
 "title": "Mademoiselle chante le blues",
 "artist": "Patricia Kaas",
 "year": 1987,
@@ -6457,20 +4955,8 @@
 "x": "a qui se font bonne sœur, avocat, pharmacienne"
 },
 {
-"w": "boire",
-"x": "Mademoiselle boit du rouge"
-},
-{
 "w": "cinéma",
 "x": "Qui font du cinéma, qu'on appelle Marilyn"
-},
-{
-"w": "jaloux",
-"x": "Soyez pas trop jalouses"
-},
-{
-"w": "rouler",
-"x": "Y'en a qui roulent leur bosse du Brésil"
 },
 {
 "w": "vitrine",
@@ -6484,10 +4970,6 @@
 "year": 1987,
 "words": [
 {
-"w": "comprendre",
-"x": "Pourquoi, pourquoi tu comprends pas"
-},
-{
 "w": "couler",
 "x": "T'es en train d'te couler"
 },
@@ -6496,27 +4978,7 @@
 "x": "À te voir courir dans tes délires"
 },
 {
-"w": "essayer",
-"x": "Pourquoi t'essaies pas"
-},
-{
-"w": "marcher",
-"x": "Tu marches pas, tu nages"
-},
-{
-"w": "nager",
-"x": "Tu marches pas, tu nages"
-},
-{
 "w": "navire",
-"x": "Tu t'es trompée d'navire"
-},
-{
-"w": "pleurer",
-"x": "Et pourquoi tu pleures"
-},
-{
-"w": "tromper",
 "x": "Tu t'es trompée d'navire"
 }
 ]
@@ -6543,20 +5005,12 @@
 "x": "qu'il est des douleurs qui ne pleurent qu'à"
 },
 {
-"w": "essayer",
-"x": "Dans ton exil essaie d'apprendre à revenir"
-},
-{
 "w": "horizon",
 "x": "Aujourd'hui c'est l'horizon"
 },
 {
 "w": "maison",
 "x": "Puisque ta maison"
-},
-{
-"w": "marcher",
-"x": "vents plus hautes que les marches de l'oubli"
 },
 {
 "w": "mémoire",
@@ -6575,10 +5029,6 @@
 "x": "Pauvres et dérisoires armes"
 },
 {
-"w": "pleurer",
-"x": "est des douleurs qui ne pleurent qu'à l'intérieur"
-},
-{
 "w": "quitter",
 "x": "Tout quitter sur un simple geste puisque tu"
 },
@@ -6589,10 +5039,6 @@
 {
 "w": "silence",
 "x": "Que nous t'envions en silence"
-},
-{
-"w": "trahir",
-"x": "Si tu te trahissais nous t'aurions tout à"
 }
 ]
 },
@@ -6649,10 +5095,6 @@
 "x": "Je veux mon hiver"
 },
 {
-"w": "mentir",
-"x": "Je sais bien que je mens"
-},
-{
 "w": "solitude",
 "x": "De nos destins naît que solitude"
 }
@@ -6668,10 +5110,6 @@
 "x": "Et les chansons qui viennent"
 },
 {
-"w": "couler",
-"x": "Doucement les rêves qui coulent"
-},
-{
 "w": "couleur",
 "x": "La couleur de l'amour"
 },
@@ -6684,24 +5122,12 @@
 "x": "Doucement les rêves qui coulent"
 },
 {
-"w": "espérer",
-"x": "Et des vieux qui espèrent"
-},
-{
 "w": "journal",
 "x": "Et les journaux qui traînent"
 },
 {
 "w": "minuit",
 "x": "Pour les sourires d'après minuit"
-},
-{
-"w": "réveiller",
-"x": "Quand je m'réveille la nuit"
-},
-{
-"w": "rouler",
-"x": "Et les larmes qui roulent"
 },
 {
 "w": "sourire",
@@ -6714,10 +5140,6 @@
 {
 "w": "télé",
 "x": "À la télé chaque jour"
-},
-{
-"w": "traîner",
-"x": "Comme je traîne mon ennui"
 }
 ]
 },
@@ -6737,10 +5159,6 @@
 {
 "w": "douleur",
 "x": "C'est aussi la douleur et le sang"
-},
-{
-"w": "endormir",
-"x": "A l'heure o? leurs amants s'endorment"
 },
 {
 "w": "incendie",
@@ -6809,14 +5227,6 @@
 "year": 1988,
 "words": [
 {
-"w": "briller",
-"x": "Mais qu'est-ce qui brille sur nos regards"
-},
-{
-"w": "crier",
-"x": "Mais tu cries dans l'eau même en hiver"
-},
-{
 "w": "garçon",
 "x": "Tu ressembles à un garçon"
 },
@@ -6852,10 +5262,6 @@
 "x": "À la mémoire de nos frères"
 },
 {
-"w": "nager",
-"x": "Certains nageaient sous les lignes de flottaison intimes"
-},
-{
 "w": "océan",
 "x": "Qui ont sû traverser les océans du vide"
 },
@@ -6879,20 +5285,12 @@
 "x": "C'est comme les bonbons menthe"
 },
 {
-"w": "briller",
-"x": "Et quand elles brillent dans ses yeux"
-},
-{
 "w": "chanson",
 "x": "Les chansons qu'il me chante"
 },
 {
 "w": "cinéma",
 "x": "C'est rien qu'du cinéma"
-},
-{
-"w": "raconter",
-"x": "Je m'raconte des histoires"
 },
 {
 "w": "voiture",
@@ -6905,10 +5303,6 @@
 "artist": "Patrick Bruel",
 "year": 1989,
 "words": [
-{
-"w": "connaître",
-"x": "J'ai connu des marées hautes et des marées"
-},
 {
 "w": "copain",
 "x": "Et ben c'est formidable les copains"
@@ -6926,16 +5320,8 @@
 "x": "D'être heureux dans la vie"
 },
 {
-"w": "marcher",
-"x": "Sur les marches de la place des grands"
-},
-{
 "w": "miroir",
 "x": "J'ai un peu peur de traverser l' miroir"
-},
-{
-"w": "nager",
-"x": "J'ai pas nagé le vent dans le dos"
 },
 {
 "w": "printemps",
@@ -6944,10 +5330,6 @@
 {
 "w": "quartier",
 "x": "Je fais des détours dans le quartier"
-},
-{
-"w": "réussir",
-"x": "As-tu réussi ton pari"
 },
 {
 "w": "simplement",
@@ -6966,10 +5348,6 @@
 "x": "J'ai un peu peur de traverser l' miroir"
 },
 {
-"w": "tromper",
-"x": "allais pas, j' me serais trompé d'un soir"
-},
-{
 "w": "trottoir",
 "x": "Trottoirs usés par les regards baissés"
 },
@@ -6980,70 +5358,16 @@
 ]
 },
 {
-"title": "Sarbacane",
-"artist": "Francis Cabrel",
-"year": 1989,
-"words": [
-{
-"w": "bouteille",
-"x": "Lourdes comme des bouteilles de butane"
-},
-{
-"w": "éloigner",
-"x": "Pourvu que jamais tu ne t'éloignes"
-},
-{
-"w": "ouvrir",
-"x": "Le ciel s'est ouvert par endroits"
-}
-]
-},
-{
-"title": "Tandem",
-"artist": "Vanessa Paradis",
-"year": 1989,
-"words": [
-{
-"w": "briller",
-"x": "Autant d'M Parfois ça brille comme un diadème"
-},
-{
-"w": "éloigner",
-"x": "Mille et une nuits m'éloignent de moi"
-},
-{
-"w": "fragile",
-"x": "Je m'exile Trop fragile"
-}
-]
-},
-{
 "title": "Alors regarde",
 "artist": "Patrick Bruel",
 "year": 1990,
 "words": [
 {
-"w": "avancer",
-"x": "que le monde avance, tu trouves pas bien"
-},
-{
-"w": "bousculer",
-"x": "Des appels au secours, des enfants qu'on bouscule"
-},
-{
 "w": "conscience",
 "x": "Perdue dans tes nuances, la conscience au repos"
 },
 {
-"w": "courir",
-"x": "des hommes qui courent, une terre qui recule"
-},
-{
 "w": "écran",
-"x": "Sur la télé, la neige a envahi l'écran"
-},
-{
-"w": "envahir",
 "x": "Sur la télé, la neige a envahi l'écran"
 },
 {
@@ -7149,10 +5473,6 @@
 "x": "le coeur à marrée basse, des envies d'océan"
 },
 {
-"w": "offrir",
-"x": "M'offrent toujours une jolie chambre"
-},
-{
 "w": "sourire",
 "x": "Ont des sourires qui sont un peu"
 },
@@ -7176,24 +5496,12 @@
 "x": "Sur les ruines d'un champ de bataille"
 },
 {
-"w": "cacher",
-"x": "Caché derrière nos apparences"
-},
-{
 "w": "conscience",
 "x": "Aurais-je été de ces improbables consciences"
 },
 {
 "w": "mouton",
 "x": "qui résistent ou bien les moutons d'un troupeau"
-},
-{
-"w": "nourrir",
-"x": "Nourri de rêves de revanches"
-},
-{
-"w": "résister",
-"x": "de ceux qui résistent ou bien les moutons"
 }
 ]
 },
@@ -7207,20 +5515,8 @@
 "x": "Et l'automne pour l'éternité n'ont pu s'aimer"
 },
 {
-"w": "cacher",
-"x": "L'amour cachait son vrai visage"
-},
-{
 "w": "confiance",
 "x": "Fais-moi confiance et penses à tous viens t'asseoir"
-},
-{
-"w": "dormir",
-"x": "Là où dorment ceux qui s'aiment"
-},
-{
-"w": "emmener",
-"x": "Je me fous des saisons, vient, je t'emmène"
 },
 {
 "w": "éternel",
@@ -7247,14 +5543,6 @@
 "x": "Gardons l'innocence et l'insouciance"
 },
 {
-"w": "offrir",
-"x": "S'offrent des noces clandestines"
-},
-{
-"w": "ouvrir",
-"x": "N'ouvre pas la porte, tu sais le piège"
-},
-{
 "w": "promesse",
 "x": "Fais la promesse, tu sais que l'hiver d'être"
 },
@@ -7269,10 +5557,6 @@
 {
 "w": "visage",
 "x": "L'amour cachait son vrai visage"
-},
-{
-"w": "voyager",
-"x": "J'ai fait ce long, ce doux voyage"
 }
 ]
 },
@@ -7284,10 +5568,6 @@
 {
 "w": "automne",
 "x": "Vivement l'automne Je me sens tout aigri"
-},
-{
-"w": "avancer",
-"x": "sous les bras, j'avance dans la rue, j'pense"
 },
 {
 "w": "bonheur",
@@ -7310,10 +5590,6 @@
 "x": "devient purulent dans ses souliers, le passager abruti"
 },
 {
-"w": "transformer",
-"x": "d'argent, le tout Paris se transforme en phobie"
-},
-{
 "w": "voisin",
 "x": "violemment ya plus d'amis, les voisins sont partis"
 }
@@ -7324,10 +5600,6 @@
 "artist": "MC Solaar",
 "year": 1991,
 "words": [
-{
-"w": "acheter",
-"x": "dit \"Arwah, arwah, j't'achète tes raps en dinars\""
-},
 {
 "w": "boulevard",
 "x": "J'continue mon trajet, j'arrive sur le boulevard Barbès"
@@ -7355,14 +5627,6 @@
 {
 "w": "métro",
 "x": "tard, dans le métro y a un charclo"
-},
-{
-"w": "raconter",
-"x": "Il me raconte toute sa vie, il me"
-},
-{
-"w": "traîner",
-"x": "le métro y a un charclo qui traîne"
 }
 ]
 },
@@ -7398,25 +5662,6 @@
 {
 "w": "tendre",
 "x": "Du presque rien à qui tendre la main"
-}
-]
-},
-{
-"title": "J'te l'dis quand même",
-"artist": "Patrick Bruel",
-"year": 1991,
-"words": [
-{
-"w": "quitter",
-"x": "Alors on va s'quitter"
-},
-{
-"w": "refrain",
-"x": "Mais j'trouve pas d'refrain à notre histoire"
-},
-{
-"w": "rigoler",
-"x": "Pas dit Certains rigolent déjà"
 }
 ]
 },
@@ -7457,10 +5702,6 @@
 "x": "À tous mes bateaux manqués, mes mauvais sommeils"
 },
 {
-"w": "croiser",
-"x": "Visages et dentelles croisés, justes frôlés"
-},
-{
 "w": "désespoir",
 "x": "À nos faiblesses, à nos oublis, nos désespoirs"
 },
@@ -7477,20 +5718,12 @@
 "x": "Aux peurs impossibles à échanger, impossible, oh"
 },
 {
-"w": "inventer",
-"x": "notes, aux solos que je n'ai pas inventés"
-},
-{
 "w": "mensonge",
 "x": "Aux malentendus, aux mensonges, à nos silences"
 },
 {
 "w": "partager",
 "x": "À tous ces moments que j'avais cru partager"
-},
-{
-"w": "regretter",
-"x": "Aux trahisons que j'ai pas vraiment regrettées"
 },
 {
 "w": "silence",
@@ -7518,10 +5751,6 @@
 {
 "w": "amoureux",
 "x": "Qui rendent aveugle ou amoureux"
-},
-{
-"w": "lointain",
-"x": "Mais si lointaine dans son cœur"
 },
 {
 "w": "lumière",
@@ -7563,20 +5792,12 @@
 "year": 1992,
 "words": [
 {
-"w": "chavirer",
-"x": "J'ai l'âme humide aussi, tout mon être chavire"
-},
-{
 "w": "désir",
 "x": "du pire, de mon désir, je t'aime mélancolie"
 },
 {
 "w": "éternité",
 "x": "Je savoure la nuit l'idée d'éternité"
-},
-{
-"w": "ignorer",
-"x": "our plaire aux jaloux il faut être ignorée"
 },
 {
 "w": "ivresse",
@@ -7591,10 +5812,6 @@
 "x": "je dis qu'une sauvage née vaut bien d'être"
 },
 {
-"w": "souffrir",
-"x": "Je souffre en douce"
-},
-{
 "w": "triste",
 "x": "Comme une idée triste mais qui ne meurt"
 }
@@ -7606,10 +5823,6 @@
 "year": 1992,
 "words": [
 {
-"w": "apprendre",
-"x": "J'y apprendrai à me taire"
-},
-{
 "w": "argile",
 "x": "Que nos liens c'est l'argile des promesses faciles"
 },
@@ -7620,10 +5833,6 @@
 {
 "w": "cruel",
 "x": "Trouverais-tu cruel que le doigt sur la bouche"
-},
-{
-"w": "emmener",
-"x": "Je t'emmène, hors des villes en un fort"
 },
 {
 "w": "emporter",
@@ -7693,7 +5902,7 @@
 },
 {
 "w": "apprendre",
-"x": "On apprend à se résigner"
+"x": "Apprendre à tourner les yeux"
 },
 {
 "w": "boulevard",
@@ -7701,10 +5910,6 @@
 },
 {
 "w": "caresse",
-"x": "Il parle comme on caresse"
-},
-{
-"w": "caresser",
 "x": "Il parle comme on caresse"
 },
 {
@@ -7720,16 +5925,8 @@
 "x": "Mais les nuits sont mes églises"
 },
 {
-"w": "embrasser",
-"x": "Ceux qui s'embrassent à perdre haleine"
-},
-{
 "w": "inventer",
 "x": "Restent nos rêves à inventer"
-},
-{
-"w": "marcher",
-"x": "Éviter tous ceux qui marchent à deux"
 },
 {
 "w": "mensonge",
@@ -7758,10 +5955,6 @@
 "artist": "Zazie",
 "year": 1993,
 "words": [
-{
-"w": "atteindre",
-"x": "Ça ne m'atteint pas"
-},
 {
 "w": "courir",
 "x": "ces bruits que tu fais courir sur moi"
@@ -7810,10 +6003,6 @@
 "x": "J'aurais dû, j'aurais pu, certainement"
 },
 {
-"w": "écrire",
-"x": "Vous me l'avez écrit mais je n'm'en souviens"
-},
-{
 "w": "éternel",
 "x": "Cette angoisse éternelle du déclin qui rend fou"
 },
@@ -7828,10 +6017,6 @@
 {
 "w": "horizon",
 "x": "Des horizons bouchés"
-},
-{
-"w": "marcher",
-"x": "un bac G, un bac à bon marché"
 }
 ]
 },
@@ -7894,14 +6079,6 @@
 {
 "w": "caresse",
 "x": "Mes mots, mes caresses"
-},
-{
-"w": "caresser",
-"x": "Mes mots, mes caresses"
-},
-{
-"w": "construire",
-"x": "Pour t'impressionner Je nous construirai des moments"
 },
 {
 "w": "défendre",
@@ -7991,11 +6168,7 @@
 "words": [
 {
 "w": "amuser",
-"x": "J'entends qu'on s'amuse et qu'on chante"
-},
-{
-"w": "apprendre",
-"x": "J'ai jamais appris à me battre"
+"x": "S'amuser autour d'une tombe"
 },
 {
 "w": "cactus",
@@ -8053,18 +6226,6 @@
 "year": 1994,
 "words": [
 {
-"w": "avancer",
-"x": "Ma locomotive Avance au mépris des sémaphores"
-},
-{
-"w": "connaître",
-"x": "Connaît pas la crise"
-},
-{
-"w": "couler",
-"x": "L'Asie coule à mes oreilles"
-},
-{
 "w": "doré",
 "x": "Dorés à souhait"
 },
@@ -8091,84 +6252,10 @@
 ]
 },
 {
-"title": "Qui a le droit",
-"artist": "Patrick Bruel",
-"year": 1994,
-"words": [
-{
-"w": "angoisse",
-"x": "Avec nos peurs, nos angoisses et nos doutes"
-},
-{
-"w": "briller",
-"x": "mais, l'soleil il brille ou bien il brûle"
-},
-{
-"w": "brûler",
-"x": "mais, l'soleil il brille ou bien il brûle"
-},
-{
-"w": "comprendre",
-"x": "Maman m'a dit \"t'es trop p'tit pour comprendre\""
-},
-{
-"w": "grandir",
-"x": "Et j'ai grandi avec une place à prendre"
-},
-{
-"w": "mentir",
-"x": "Pour des enfants à qui l'on ment"
-}
-]
-},
-{
-"title": "Sur un prélude de Bach",
-"artist": "Maurane",
-"year": 1994,
-"words": [
-{
-"w": "chagrin",
-"x": "Et les chagrins lourds, les peines qu'on bricole"
-},
-{
-"w": "courir",
-"x": "Toi qui courais dans les flaques"
-},
-{
-"w": "flaque",
-"x": "Toi qui courais dans les flaques"
-},
-{
-"w": "sauter",
-"x": "Et mes sautes de boussole"
-},
-{
-"w": "traîner",
-"x": "Et moi, moi je traîne ma casserole"
-}
-]
-},
-{
 "title": "Je suis un homme",
 "artist": "Zazie",
 "year": 1995,
 "words": [
-{
-"w": "abandonner",
-"x": "La terre des hommes que les hommes abandonnent"
-},
-{
-"w": "avancer",
-"x": "J'avance, avance à reculons"
-},
-{
-"w": "brûler",
-"x": "Une terre brûlée"
-},
-{
-"w": "couler",
-"x": "Coulé dans l'or et le béton"
-},
 {
 "w": "illusion",
 "x": "Je suis le roi de l'illusion"
@@ -8176,10 +6263,6 @@
 {
 "w": "maison",
 "x": "Belle voiture et belle maison"
-},
-{
-"w": "pardonner",
-"x": "Au fond, qu'on me pardonne"
 },
 {
 "w": "poisson",
@@ -8217,10 +6300,6 @@
 "x": "La chaleur dans les mouvements d'épaules"
 },
 {
-"w": "emmener",
-"x": "C'est la mort qui t'a emmenée"
-},
-{
 "w": "immense",
 "x": "Est immense quand tu souris"
 },
@@ -8229,16 +6308,8 @@
 "x": "mort c'est comme une chose impossible pour toi"
 },
 {
-"w": "inventer",
-"x": "Et l'a inventée"
-},
-{
 "w": "sirène",
 "x": "La sirène en mal d'amour"
-},
-{
-"w": "transformer",
-"x": "La voir danser me transforme"
 },
 {
 "w": "visage",
@@ -8256,24 +6327,12 @@
 "x": "Je ferai nos bagages"
 },
 {
-"w": "comprendre",
-"x": "J'ai bien compris, merci"
-},
-{
 "w": "désir",
 "x": "Si tel est ton désir"
 },
 {
-"w": "emporter",
-"x": "Si tu l'emportes ailleurs"
-},
-{
 "w": "étincelle",
 "x": "Pour une autre étincelle"
-},
-{
-"w": "inventer",
-"x": "Je m'inventerai reine"
 },
 {
 "w": "magique",
@@ -8346,12 +6405,8 @@
 "year": 1996,
 "words": [
 {
-"w": "couler",
-"x": "Coule Et je rêve"
-},
-{
 "w": "marcher",
-"x": "Je marche tout bas"
+"x": "Marcher dans une ville d'Europe"
 },
 {
 "w": "musique",
@@ -8369,32 +6424,12 @@
 "year": 1996,
 "words": [
 {
-"w": "brûler",
-"x": "Qui brûle au fond de moi"
-},
-{
-"w": "connaître",
-"x": "J'en ai connu des fantomes"
-},
-{
-"w": "couler",
-"x": "Des larmes coulaient sur mon visage"
-},
-{
 "w": "courage",
 "x": "Où trouver en moi le courage"
 },
 {
-"w": "courir",
-"x": "Ceux qui, en un courant d'air"
-},
-{
 "w": "fantôme",
 "x": "Fantômes de l'amour"
-},
-{
-"w": "guider",
-"x": "Cette force qui guide mes pas"
 },
 {
 "w": "lumière",
@@ -8413,10 +6448,6 @@
 "x": "Dieu a exaucé mes prières"
 },
 {
-"w": "souffrir",
-"x": "assez, je n'en peux plus, j'ai trop souffert"
-},
-{
 "w": "visage",
 "x": "Des larmes coulaient sur mon visage"
 }
@@ -8428,16 +6459,8 @@
 "year": 1996,
 "words": [
 {
-"w": "amuser",
-"x": "quoi qu'on en dise, nous on s'amusait beaucoup"
-},
-{
 "w": "bonheur",
 "x": "ce soir pour une soirée de bonheur musical"
-},
-{
-"w": "briller",
-"x": "soir les bagues brilleront pour danser le MIA"
 },
 {
 "w": "chaussure",
@@ -8450,18 +6473,6 @@
 {
 "w": "cousine",
 "x": "\"Oh cousine, tu danses ou je t'explose?\""
-},
-{
-"w": "crier",
-"x": "assurait, tout le monde criait \"ah oui minot\""
-},
-{
-"w": "écrire",
-"x": "Dédé et Valérie écrit en gros, sur mon"
-},
-{
-"w": "effacer",
-"x": "Les différents s'effaçaient et des rires éclataient"
 },
 {
 "w": "enchaîner",
@@ -8480,10 +6491,6 @@
 "x": "Foutaises, c'étaient les ragots des jaloux"
 },
 {
-"w": "ouvrir",
-"x": "Chemise ouverte, chaîne en or qui brille"
-},
-{
 "w": "parking",
 "x": "au ballet des Renault 12 sur le parking"
 },
@@ -8500,10 +6507,6 @@
 "x": "En direct sur Radio Chacal, en duplex live"
 },
 {
-"w": "rouler",
-"x": "le trois-quart en cuir roulé autour du bras"
-},
-{
 "w": "samedi",
 "x": "Le samedi d'après on revenait tellement qu'on s'emmerdait"
 },
@@ -8514,14 +6517,6 @@
 {
 "w": "voiture",
 "x": "Comme les voitures c'était le défi"
-},
-{
-"w": "voler",
-"x": "La main sur le volant avec la moquette"
-},
-{
-"w": "voyager",
-"x": "te propose un voyage dans le temps, via"
 }
 ]
 },
@@ -8555,10 +6550,6 @@
 "x": "l'on pouvait changer les choses et tout recommencer"
 },
 {
-"w": "réussir",
-"x": "comment font ces autres à qui tout réussit"
-},
-{
 "w": "visage",
 "x": "Je rêve son visage, je décline son corps"
 }
@@ -8570,16 +6561,8 @@
 "year": 1997,
 "words": [
 {
-"w": "construire",
-"x": "Qui s'est construit un empire"
-},
-{
 "w": "étoile",
 "x": "A regarder les étoiles"
-},
-{
-"w": "marcher",
-"x": "leur vie comme on marche sur un miroir"
 },
 {
 "w": "mémoire",
@@ -8600,10 +6583,6 @@
 {
 "w": "triste",
 "x": "Ils sont tristes à la fête"
-},
-{
-"w": "voler",
-"x": "Qui a volé leur histoire"
 }
 ]
 },
@@ -8619,10 +6598,6 @@
 {
 "w": "habitude",
 "x": "Le poids de l'habitude"
-},
-{
-"w": "partager",
-"x": "Le temps partage"
 },
 {
 "w": "silence",
@@ -8641,7 +6616,7 @@
 },
 {
 "w": "connaître",
-"x": "J'en ai connu des hôtels"
+"x": "À me croire le seul à connaître"
 },
 {
 "w": "écrire",
@@ -8658,10 +6633,6 @@
 {
 "w": "hôtel",
 "x": "J'en ai connu des hôtels"
-},
-{
-"w": "inventer",
-"x": "MaryLou J'inventais des lettres à France"
 },
 {
 "w": "retenir",
@@ -8715,10 +6686,6 @@
 "x": "volé ce sang qu'on aurait pas dû partager"
 },
 {
-"w": "protéger",
-"x": "comme une mère, tu me bordais, me protégeais"
-},
-{
 "w": "quitter",
 "x": "D'accord, il existait d'autres façons de se quitter"
 },
@@ -8737,10 +6704,6 @@
 {
 "w": "sourire",
 "x": "t'ai confié tous mes sourires, tous mes secrets"
-},
-{
-"w": "voler",
-"x": "Je t'ai volé ce sang qu'on aurait pas"
 }
 ]
 },
@@ -8766,16 +6729,8 @@
 "x": "des modes, la violence à l'école existait déjà"
 },
 {
-"w": "étouffer",
-"x": "A étouffé les vibrations des tam-tam de l'Afrique"
-},
-{
 "w": "flingue",
 "x": "Petit frère s'assure, flingue à la ceinture"
-},
-{
-"w": "fumer",
-"x": "âge, petit frère fume pour paraître plus grand"
 },
 {
 "w": "gamin",
@@ -8794,16 +6749,8 @@
 "x": "en parler au journal tous les soirs ça"
 },
 {
-"w": "marcher",
-"x": "Il marche à peine et veut des bottes"
-},
-{
 "w": "mépriser",
 "x": "à certains des raisons de mépriser son cadet"
-},
-{
-"w": "ouvrir",
-"x": "facilement que ses tournevis ouvrent celle des voitures"
 },
 {
 "w": "revolver",
@@ -8824,10 +6771,6 @@
 {
 "w": "voiture",
 "x": "frère fume des spliffs et casse des voitures"
-},
-{
-"w": "voler",
-"x": "dur, pour tout ça il volerait la lune"
 }
 ]
 },
@@ -8855,10 +6798,6 @@
 {
 "w": "miroir",
 "x": "Qui ternissent les miroirs"
-},
-{
-"w": "murmurer",
-"x": "En silence, sans murmure"
 },
 {
 "w": "plaisir",
@@ -8916,10 +6855,6 @@
 "x": "Glisser mes doigts dans les cheveux d'Esmeralda"
 },
 {
-"w": "inventer",
-"x": "C'est un mot qu'on dirait inventé pour elle"
-},
-{
 "w": "jardin",
 "x": "Pousser la porte du jardin d'Esmeralda"
 },
@@ -8947,20 +6882,12 @@
 "x": "Fallait-il continuer ce combat déjà perdu"
 },
 {
-"w": "comprendre",
-"x": "Les guerriers repartaient, je ne comprenais pas"
-},
-{
 "w": "couler",
 "x": "joues se sont mises à couler des larmes"
 },
 {
 "w": "courage",
 "x": "Pour le courage, pour pas qu'il y ait"
-},
-{
-"w": "courir",
-"x": "tribu, le glaive en main courait vers l'ennemi"
 },
 {
 "w": "croiser",
@@ -8973,10 +6900,6 @@
 {
 "w": "enfer",
 "x": "Avait-il compris qu'on lutterait même en enfer"
-},
-{
-"w": "espérer",
-"x": "Et j'espère être digne de la tribu de"
 },
 {
 "w": "fierté",
@@ -8999,10 +6922,6 @@
 "x": "Après cette prière avec mes frères sans faire"
 },
 {
-"w": "traîner",
-"x": "ces jours de peine où l'homme se traîne"
-},
-{
 "w": "vallée",
 "x": "Dans la vallée oh oh de Dana lalilala"
 }
@@ -9018,16 +6937,12 @@
 "x": "J'aimerais tellement m'accrocher, prendre un chemin, prendre un"
 },
 {
-"w": "acheter",
-"x": "Ils croient peut-être que la liberté s'achète"
+"w": "apprendre",
+"x": "Qui ose dire qu'il peut m'apprendre les sentiments"
 },
 {
 "w": "bataille",
 "x": "leurs prêcheurs sont à l'abri de la bataille"
-},
-{
-"w": "endormir",
-"x": "qui croient que mon argent endort ma tête"
 },
 {
 "w": "honnête",
@@ -9069,16 +6984,8 @@
 "x": "Pour ce bonheur en prime"
 },
 {
-"w": "caresser",
-"x": "Des regards qui caressent"
-},
-{
 "w": "château",
 "x": "Et je vois mon château"
-},
-{
-"w": "léger",
-"x": "Quelques notes légères"
 },
 {
 "w": "saison",
@@ -9091,14 +6998,6 @@
 "artist": "Zazie",
 "year": 1998,
 "words": [
-{
-"w": "acheter",
-"x": "J'achète un château en Espagne"
-},
-{
-"w": "avancer",
-"x": "De toucher une avance si c'est pour rendre"
-},
 {
 "w": "bonheur",
 "x": "Ne fait pas mon bonheur"
@@ -9126,14 +7025,6 @@
 {
 "w": "prison",
 "x": "Et rester quelques tours en prison"
-},
-{
-"w": "quitter",
-"x": "Je passe à l'action quitte à monopoliser l'attention"
-},
-{
-"w": "rouler",
-"x": "vends mon auto puisque je roule trop vite"
 },
 {
 "w": "usine",
@@ -9174,20 +7065,8 @@
 "year": 1998,
 "words": [
 {
-"w": "allumer",
-"x": "Attendent qu'on allume un méchant boucan"
-},
-{
 "w": "colère",
 "x": "ce que la colère a fait de meilleur"
-},
-{
-"w": "crier",
-"x": "les entend qui crient \"allez, pas de manières\""
-},
-{
-"w": "envahir",
-"x": "Ont envahi la scène, ont envahi la salle"
 },
 {
 "w": "famille",
@@ -9210,10 +7089,6 @@
 "x": "les enfants de mon quartier et même d'ailleurs"
 },
 {
-"w": "sauter",
-"x": "Ont mis le feu en sautant à l'envers"
-},
-{
 "w": "sommeil",
 "x": "vous dire ce soir qu'on a pas sommeil"
 },
@@ -9229,20 +7104,8 @@
 "year": 1998,
 "words": [
 {
-"w": "comprendre",
-"x": "rien à cirer, parle, pleure et je comprendrai"
-},
-{
 "w": "déchirer",
 "x": "n'a rien vu passer, rien vu se déchirer"
-},
-{
-"w": "détruire",
-"x": "ce qui nous détruit au corps est à"
-},
-{
-"w": "écrire",
-"x": "Tous ces moments incompris, ces instants indécis s'écrivent"
 },
 {
 "w": "espérer",
@@ -9255,10 +7118,6 @@
 {
 "w": "liberté",
 "x": "n'avait rien à gâcher, sauf, sauf notre liberté"
-},
-{
-"w": "pleurer",
-"x": "rien à cirer, parle, pleure et je comprendrai"
 },
 {
 "w": "regret",
@@ -9298,10 +7157,6 @@
 {
 "w": "seconde",
 "x": "apesanteur Pourvu que les secondes soient des heures"
-},
-{
-"w": "voyager",
-"x": "Pourvu que rien n'arrête le voyage"
 }
 ]
 },
@@ -9337,10 +7192,6 @@
 {
 "w": "léger",
 "x": "Tu me sembles si léger, même transparent"
-},
-{
-"w": "mentir",
-"x": "J'me force à espérer mais je me mens"
 }
 ]
 },
@@ -9373,10 +7224,6 @@
 "year": 1999,
 "words": [
 {
-"w": "accrocher",
-"x": "Je suis accrochée à toi"
-},
-{
 "w": "bateau",
 "x": "Et tous les bateaux portent ton drapeau"
 },
@@ -9389,10 +7236,6 @@
 "x": "Mon désespoir Je suis malade"
 },
 {
-"w": "dormir",
-"x": "Quand toi tu dors"
-},
-{
 "w": "drapeau",
 "x": "Et tous les bateaux portent ton drapeau"
 },
@@ -9401,62 +7244,12 @@
 "x": "Je suis fatiguée, je suis épuisée"
 },
 {
-"w": "fumer",
-"x": "Je ne rêve plus, je ne fume plus"
-},
-{
-"w": "heureux",
-"x": "faire semblant d'être heureuse quand ils sont là"
-},
-{
 "w": "oiseau",
 "x": "Et je suis comme un oiseau mort"
 },
 {
 "w": "radio",
 "x": "Près de ma radio, comme un gosse idiot"
-},
-{
-"w": "transformer",
-"x": "Se transforme en quai de gare"
-}
-]
-},
-{
-"title": "L'envie d'aimer",
-"artist": "Daniel Lévi",
-"year": 1999,
-"words": [
-{
-"w": "courir",
-"x": "Que de courir après le temps"
-},
-{
-"w": "fragile",
-"x": "Tellement fragile, aussi"
-},
-{
-"w": "partager",
-"x": "Faire que l'amour qu'on aura partagé"
-}
-]
-},
-{
-"title": "L'âme-stram-gram",
-"artist": "Mylène Farmer",
-"year": 1999,
-"words": [
-{
-"w": "glisser",
-"x": "Immisce et glisse l'abdomen"
-},
-{
-"w": "ivresse",
-"x": "Et l'essaim scande l'ivresse"
-},
-{
-"w": "partager",
-"x": "Partager mon ennui le plus Abyssal"
 }
 ]
 },
@@ -9525,10 +7318,6 @@
 "x": "Et commence pas à te cacher pour moi"
 },
 {
-"w": "connaître",
-"x": "Oh non, j'te connais trop bien pour ça"
-},
-{
 "w": "désir",
 "x": "Tes désirs, ces endroits de ton corps"
 },
@@ -9562,10 +7351,6 @@
 {
 "w": "amant",
 "x": "La sueur, le sang rendons-nous amants"
-},
-{
-"w": "brûler",
-"x": "Ou ceux qui brûlent leur voile"
 },
 {
 "w": "embrasser",
@@ -9625,35 +7410,12 @@
 ]
 },
 {
-"title": "Alter ego",
-"artist": "Jean-Louis Aubert",
-"year": 2000,
-"words": [
-{
-"w": "cacher",
-"x": "Où tu te caches"
-},
-{
-"w": "comprendre",
-"x": "Il manque un temps, j'ai compris"
-},
-{
-"w": "sûrement",
-"x": "Sûrement là-bas Sûrement là-bas"
-}
-]
-},
-{
 "title": "Elle, tu l'aimes",
 "artist": "Hélène Ségara",
 "year": 2000,
 "words": [
 {
 "w": "absence",
-"x": "Plus ma peine grandit en ton absence"
-},
-{
-"w": "grandir",
 "x": "Plus ma peine grandit en ton absence"
 },
 {
@@ -9672,10 +7434,6 @@
 "year": 2000,
 "words": [
 {
-"w": "courir",
-"x": "Mes mains qui courent"
-},
-{
 "w": "embrasser",
 "x": "T'embrasser les yeux ouverts"
 },
@@ -9686,10 +7444,6 @@
 {
 "w": "novembre",
 "x": "Sous la pluie de novembre"
-},
-{
-"w": "ouvrir",
-"x": "T'embrasser les yeux ouverts"
 },
 {
 "w": "photo",
@@ -9779,29 +7533,6 @@
 ]
 },
 {
-"title": "Je n'ai que mon âme",
-"artist": "Natasha St-Pier",
-"year": 2001,
-"words": [
-{
-"w": "autrefois",
-"x": "Puisque ton cœur ne brûle plus comme autrefois"
-},
-{
-"w": "brûler",
-"x": "Puisque ton cœur ne brûle plus comme autrefois"
-},
-{
-"w": "éteindre",
-"x": "Et s'éteint cette flamme qui brûle pour toi"
-},
-{
-"w": "fragile",
-"x": "Si fragiles flammes au bout de mes doigts"
-}
-]
-},
-{
 "title": "L'hymne de nos campagnes",
 "artist": "Tryo",
 "year": 2001,
@@ -9811,16 +7542,8 @@
 "x": "Mais si le béton est ton avenir"
 },
 {
-"w": "couler",
-"x": "Que le liquide qui coule dans tes mains"
-},
-{
 "w": "éphémère",
 "x": "Et que ça, ça n'a rien d'éphémère"
-},
-{
-"w": "espérer",
-"x": "En espérant qu'au fond de tes yeux ternes"
 },
 {
 "w": "forêt",
@@ -9851,14 +7574,6 @@
 "x": "Et sois le premier à chanter ce refrain"
 },
 {
-"w": "respirer",
-"x": "c'est la forêt qui fait que tu respires"
-},
-{
-"w": "retenir",
-"x": "Va voir ailleur, rien ne te retient"
-},
-{
 "w": "rivière",
 "x": "De nos rivières, de nos montagnes"
 }
@@ -9874,20 +7589,8 @@
 "x": "La caresse et la mitraille"
 },
 {
-"w": "caresser",
-"x": "La caresse et la mitraille"
-},
-{
 "w": "destin",
 "x": "Infinité de destins"
-},
-{
-"w": "emmener",
-"x": "J'emmène au creux de mon ombre"
-},
-{
-"w": "emporter",
-"x": "Le vent l'emportera"
 },
 {
 "w": "parfum",
@@ -9898,39 +7601,8 @@
 "x": "Des poussières de toi"
 },
 {
-"w": "retenir",
-"x": "en pose un et qu'est-ce qu'on en retient"
-},
-{
 "w": "taxi",
 "x": "Des taxis pour les galaxies"
-},
-{
-"w": "voler",
-"x": "Et mon tapis volant, dis"
-}
-]
-},
-{
-"title": "Aussi libre que moi",
-"artist": "Calogero",
-"year": 2002,
-"words": [
-{
-"w": "accrocher",
-"x": "À mon anneau t'accrocher"
-},
-{
-"w": "résister",
-"x": "Ne résiste pas à cette envie"
-},
-{
-"w": "simplement",
-"x": "Peut simplement te garder"
-},
-{
-"w": "voyager",
-"x": "Si le voyage à mes côtés"
 }
 ]
 },
@@ -9942,10 +7614,6 @@
 {
 "w": "aventure",
 "x": "Que c'était juste une aventure"
-},
-{
-"w": "guérir",
-"x": "Et que je ne guérissais pas"
 },
 {
 "w": "habitude",
@@ -9984,10 +7652,6 @@
 },
 {
 "w": "silence",
-"x": "On a souffert en silence"
-},
-{
-"w": "souffrir",
 "x": "On a souffert en silence"
 }
 ]
@@ -10065,10 +7729,6 @@
 "x": "Elle était folle de croire au bonheur"
 },
 {
-"w": "mentir",
-"x": "Beau parleur chaque fois qu'il mentait"
-},
-{
 "w": "réfléchir",
 "x": "Sans plus réfléchir, elle lui donnait"
 }
@@ -10080,20 +7740,8 @@
 "year": 2003,
 "words": [
 {
-"w": "apprendre",
-"x": "Et j'ai appris par cœur la pureté de"
-},
-{
 "w": "bonheur",
 "x": "Le bonheur ancré dans mon âme"
-},
-{
-"w": "connaître",
-"x": "Mais je connais l'histoire, il est déjà trop"
-},
-{
-"w": "dessiner",
-"x": "Parfois je les dessine encore"
 },
 {
 "w": "douleur",
@@ -10108,16 +7756,8 @@
 "x": "Avant l'ombre et l'indifférence"
 },
 {
-"w": "respirer",
-"x": "Il fallait seulement qu'elle respire"
-},
-{
 "w": "silence",
 "x": "Un vertige puis le silence"
-},
-{
-"w": "traverser",
-"x": "La flèche a traversé ma peau"
 },
 {
 "w": "vertige",
@@ -10126,10 +7766,6 @@
 {
 "w": "visage",
 "x": "Effleuré cent fois son visage"
-},
-{
-"w": "voyager",
-"x": "Au long voyage"
 }
 ]
 },
@@ -10139,16 +7775,8 @@
 "year": 2003,
 "words": [
 {
-"w": "boire",
-"x": "J'ai bu beaucoup de baratin et ça m'a"
-},
-{
 "w": "château",
 "x": "d'une vie de château quand on vit le"
-},
-{
-"w": "connaître",
-"x": "T'as pas connu ça, toi, l'envie d'empocher les"
 },
 {
 "w": "couleur",
@@ -10157,10 +7785,6 @@
 {
 "w": "déchirer",
 "x": "Sortir d'en bas, rêver de déchirer ce tableau"
-},
-{
-"w": "étouffer",
-"x": "de cette plume qui s'étouffe dans le goudron"
 },
 {
 "w": "galère",
@@ -10181,14 +7805,6 @@
 {
 "w": "pleurer",
 "x": "Tristesse dans des yeux qui n'peuvent pleurer"
-},
-{
-"w": "résister",
-"x": "c'est toi qui résistes c'est toi qui résiste"
-},
-{
-"w": "réveiller",
-"x": "beaucoup de rêves lointains, j'me suis tant réveillé"
 },
 {
 "w": "tristesse",
@@ -10214,10 +7830,6 @@
 "x": "vous donne bonne conscience, mais vous n'aurez pas"
 },
 {
-"w": "découvrir",
-"x": "ma vie privée de toute façon à découvert"
-},
-{
 "w": "diable",
 "x": "Je peux bien vendre mon âme au Diable"
 },
@@ -10226,16 +7838,8 @@
 "x": "mon lit, les disques d'or, ma bonne humeur"
 },
 {
-"w": "emporter",
-"x": "J'emporterai rien en Enfer"
-},
-{
 "w": "enfer",
 "x": "J'emporterai rien en Enfer"
-},
-{
-"w": "offrir",
-"x": "Si l'paradis vous est offert"
 },
 {
 "w": "orange",
@@ -10244,10 +7848,6 @@
 {
 "w": "paradis",
 "x": "Si l'paradis vous est offert"
-},
-{
-"w": "quitter",
-"x": "rien à faire, quitte à tout prendre, n'oubliez"
 },
 {
 "w": "revolver",
@@ -10268,10 +7868,6 @@
 "artist": "Indochine",
 "year": 2003,
 "words": [
-{
-"w": "apprendre",
-"x": "Tu m'a appris"
-},
 {
 "w": "découvrir",
 "x": "De tout ce que tu vas découvrir"
@@ -10302,10 +7898,6 @@
 {
 "w": "magique",
 "x": "M'ont troublé, onde magique"
-},
-{
-"w": "voler",
-"x": "Les plumes volent encerclées par tes ondes"
 }
 ]
 },
@@ -10354,14 +7946,6 @@
 "year": 2003,
 "words": [
 {
-"w": "avancer",
-"x": "La nature avançait, y avait pas de chemin"
-},
-{
-"w": "connaître",
-"x": "pas joli joli, et j'connais pas la fin"
-},
-{
 "w": "coupable",
 "x": "De regarder les arbres sans se sentir coupable"
 },
@@ -10388,10 +7972,6 @@
 {
 "w": "gamin",
 "x": "Approche-toi petit, écoute-moi gamin"
-},
-{
-"w": "marcher",
-"x": "pas demain la veille qu'on fera marche arrière"
 },
 {
 "w": "oiseau",
@@ -10421,10 +8001,6 @@
 "year": 2003,
 "words": [
 {
-"w": "allumer",
-"x": "D'une bougie qui s'allume"
-},
-{
 "w": "avancer",
 "x": "Avancer, avance puisque tout s'en va"
 },
@@ -10433,20 +8009,12 @@
 "x": "D'une bougie qui s'allume"
 },
 {
-"w": "emmener",
-"x": "Elle m'emmène avec elle"
-},
-{
 "w": "guider",
 "x": "Tu peux guider tes pas"
 },
 {
 "w": "léger",
 "x": "Quand plus léger qu'une plume"
-},
-{
-"w": "retenir",
-"x": "Yalla on ne retient pas l'écume"
 },
 {
 "w": "réveiller",
@@ -10480,36 +8048,12 @@
 "x": "comme un goût d'église dans l'inceste et dans"
 },
 {
-"w": "embarquer",
-"x": "J'ai que le rap mais je l'embarque"
-},
-{
-"w": "embrasser",
-"x": "Car je l'embrasse"
-},
-{
 "w": "enfance",
 "x": "un goût d'église dans l'inceste et dans l'enfance"
 },
 {
 "w": "mairie",
 "x": "J'suis pas la mairie, j'suis qu'une artiste en"
-},
-{
-"w": "marcher",
-"x": "de haine quand je marche dans ma ville"
-},
-{
-"w": "raconter",
-"x": "ouais, j'me la raconte, ouais, ouais, je déconne"
-},
-{
-"w": "respirer",
-"x": "un goût de beuh dans l'oxygène qu'on respire"
-},
-{
-"w": "sauter",
-"x": "fouleck, de boulette qui saute dans la foule"
 },
 {
 "w": "vitrine",
@@ -10533,10 +8077,6 @@
 {
 "w": "secret",
 "x": "À nos secrets, à nos trésors"
-},
-{
-"w": "voler",
-"x": "À nos coeurs volés"
 }
 ]
 },
@@ -10545,14 +8085,6 @@
 "artist": "Amel Bent",
 "year": 2004,
 "words": [
-{
-"w": "apprendre",
-"x": "J'y ai appris à être fière"
-},
-{
-"w": "avancer",
-"x": "J'avance le coeur léger"
-},
 {
 "w": "avenir",
 "x": "Le poing levé vers l'avenir"
@@ -10580,25 +8112,6 @@
 {
 "w": "sourire",
 "x": "Avec la force et le sourire"
-}
-]
-},
-{
-"title": "Qui de nous deux",
-"artist": "M",
-"year": 2004,
-"words": [
-{
-"w": "chavirer",
-"x": "Des amplis chavirent"
-},
-{
-"w": "élégant",
-"x": "Élégante compagne Qui de nous deux qui de"
-},
-{
-"w": "magnifique",
-"x": "Stridence magnifique Aux instants oniriques"
 }
 ]
 },
@@ -10632,10 +8145,6 @@
 "x": "Je suis jaloux de vous les chanceux"
 },
 {
-"w": "marcher",
-"x": "Je marche droit pour ne pas plier"
-},
-{
 "w": "pauvre",
 "x": "Pour les pauvres et fiers solitaires comme moi"
 },
@@ -10655,10 +8164,6 @@
 "x": "Puisque l'avenir vous appartient"
 },
 {
-"w": "briller",
-"x": "Qu'il brille d'amour au quotidien"
-},
-{
 "w": "confiance",
 "x": "reste, je me dois de vous faire confiance"
 },
@@ -10669,10 +8174,6 @@
 {
 "w": "destin",
 "x": "Puisqu'on ne contrôle pas votre destin"
-},
-{
-"w": "emmener",
-"x": "Et où celle-ci vous emmènera"
 },
 {
 "w": "espérer",
@@ -10692,7 +8193,7 @@
 },
 {
 "w": "offrir",
-"x": "Toute une vie s'offre devant vous"
+"x": "Comme tout ce qu'on a à vous offrir"
 },
 {
 "w": "quotidien",
@@ -10710,24 +8211,12 @@
 "year": 2005,
 "words": [
 {
-"w": "brûler",
-"x": "seront pas malheureux, quand leurs maisons elles brûleront"
-},
-{
 "w": "chanson",
 "x": "trouve pas, il nous jouera une petite chanson"
 },
 {
 "w": "chanteur",
 "x": "Maintenant tu es chanteur, et tu gagnes pas"
-},
-{
-"w": "connaître",
-"x": "Lavilliers T'as même connu MacGyver à l'époque ou"
-},
-{
-"w": "écrire",
-"x": "main, de l'autre il a écrit des poèmes"
 },
 {
 "w": "gardien",
@@ -10755,7 +8244,7 @@
 },
 {
 "w": "raconter",
-"x": "peut-être nous on raconte mal ou peut-être c'est"
+"x": "Ça fait une anecdote super marrante à raconter"
 },
 {
 "w": "réveiller",
@@ -10764,25 +8253,6 @@
 {
 "w": "volcan",
 "x": "va pouvoir faire, un volcan vient d'se réveiller"
-}
-]
-},
-{
-"title": "Caravane",
-"artist": "Raphaël",
-"year": 2005,
-"words": [
-{
-"w": "chemise",
-"x": "Est-ce que je n'ai plus de chemise"
-},
-{
-"w": "trembler",
-"x": "Moi aussi je tremble un peu"
-},
-{
-"w": "vertige",
-"x": "Est-ce que ce monde a le vertige"
 }
 ]
 },
@@ -10812,10 +8282,6 @@
 "x": "Moi qui suis malheureux et triste"
 },
 {
-"w": "souffrir",
-"x": "Je crois qu'je suis souffrant"
-},
-{
 "w": "télé",
 "x": "Toi, la télé et moi"
 },
@@ -10830,14 +8296,6 @@
 "artist": "Jenifer",
 "year": 2005,
 "words": [
-{
-"w": "crier",
-"x": "ton nom, j'ai crié sur les toits ma"
-},
-{
-"w": "espérer",
-"x": "Je suis exactement la femme que j'espérais"
-},
 {
 "w": "éternité",
 "x": "Au moins l'éternité, que ta vie me parcoure"
@@ -10874,10 +8332,6 @@
 "x": "Cette absence qui fait si mal"
 },
 {
-"w": "accrocher",
-"x": "Tu t'accroches à ton passé"
-},
-{
 "w": "chagrin",
 "x": "Laisse aller ton chagrin ton chagrin"
 },
@@ -10909,20 +8363,8 @@
 "x": "Ou bien abandonner"
 },
 {
-"w": "allumer",
-"x": "Pomme, qui m'allume et qui me quitte"
-},
-{
 "w": "écran",
 "x": "Mais mon écran"
-},
-{
-"w": "écrire",
-"x": "Elle m'écrit Mais mon écran"
-},
-{
-"w": "quitter",
-"x": "Pomme, qui m'allume et qui me quitte"
 },
 {
 "w": "visage",
@@ -10938,14 +8380,6 @@
 {
 "w": "absence",
 "x": "Son absence, tous les jours"
-},
-{
-"w": "accrocher",
-"x": "Je m'accroche, tous les jours"
-},
-{
-"w": "apprendre",
-"x": "J'apprends tout seul à faire mes armes"
 },
 {
 "w": "certainement",
@@ -10974,25 +8408,6 @@
 ]
 },
 {
-"title": "Fanny Ardant et moi",
-"artist": "Vincent Delerm",
-"year": 2006,
-"words": [
-{
-"w": "dimanche",
-"x": "Elle ne dit plus Vivement Dimanche"
-},
-{
-"w": "évidemment",
-"x": "Évidemment Fanny Ardant"
-},
-{
-"w": "traîner",
-"x": "Depuis que je la traîne chez mes parents"
-}
-]
-},
-{
 "title": "J'traîne des pieds",
 "artist": "Olivia Ruiz",
 "year": 2006,
@@ -11007,10 +8422,6 @@
 },
 {
 "w": "fumée",
-"x": "La fumée du boeuf bourguignon"
-},
-{
-"w": "fumer",
 "x": "La fumée du boeuf bourguignon"
 },
 {
@@ -11039,22 +8450,6 @@
 {
 "w": "casino",
 "x": "Mon mec regarde Scarface, les Affranchis et Casino"
-},
-{
-"w": "connaître",
-"x": "Non, mon mec connaît les femmes et sait"
-},
-{
-"w": "écrire",
-"x": "Quand il m'écrit des lettres il a la"
-},
-{
-"w": "emmener",
-"x": "Dans mes rêves mon mec m'enlève et m'emmène"
-},
-{
-"w": "enlever",
-"x": "Dans mes rêves mon mec m'enlève et m'emmène"
 },
 {
 "w": "famille",
@@ -11104,14 +8499,6 @@
 "x": "Elle écrit que dimanche"
 },
 {
-"w": "écrire",
-"x": "Amoureux Elle écrit que dimanche"
-},
-{
-"w": "léger",
-"x": "Une légère dyslexie"
-},
-{
 "w": "ouvrir",
 "x": "Ne pas l'ouvrir peut-être"
 },
@@ -11127,10 +8514,6 @@
 "year": 2006,
 "words": [
 {
-"w": "cacher",
-"x": "Si on cachait nos visages dans nos mains"
-},
-{
 "w": "chagrin",
 "x": "N'étaient plus des larmes de chagrin"
 },
@@ -11145,18 +8528,6 @@
 {
 "w": "désormais",
 "x": "Désormais qu'est-ce qu'on va dev'nir"
-},
-{
-"w": "disparaître",
-"x": "Notre cher disparu"
-},
-{
-"w": "étouffer",
-"x": "On poussait des petits cris étouffés"
-},
-{
-"w": "glisser",
-"x": "Glissaient à la corde le cercueil"
 },
 {
 "w": "inutile",
@@ -11179,10 +8550,6 @@
 "x": "Des allées des chants d'oiseaux"
 },
 {
-"w": "pleurer",
-"x": "J'ai pleuré à ton enterrement"
-},
-{
 "w": "pudeur",
 "x": "Et c'était pas par pudeur"
 },
@@ -11197,10 +8564,6 @@
 {
 "w": "silence",
 "x": "En silence en mouchoirs"
-},
-{
-"w": "traîner",
-"x": "Comme une traînée de poudre"
 },
 {
 "w": "triste",
@@ -11222,10 +8585,6 @@
 "year": 2006,
 "words": [
 {
-"w": "emmener",
-"x": "Bien sûr, je t'emmènerai à la mer"
-},
-{
 "w": "misère",
 "x": "Bien sûr, la vie nous fait misère"
 },
@@ -11243,7 +8602,7 @@
 },
 {
 "w": "sauter",
-"x": "Et les enfants sautent sur les mines"
+"x": "J'ai vraiment envie de te sauter"
 },
 {
 "w": "traîner",
@@ -11265,10 +8624,6 @@
 "x": "tu peux même acheter de la choucroute Hallal"
 },
 {
-"w": "apprendre",
-"x": "de zouk, je t'apprendrai la danse. Des après-midis"
-},
-{
 "w": "banlieue",
 "x": "slam pour cette banlieue nord de Paname qu'on"
 },
@@ -11277,16 +8632,12 @@
 "x": "pour discuter, pour boire, ou jouer aux dames"
 },
 {
-"w": "bousculer",
-"x": "t'aimes pas être bousculé tu devras rester zen"
-},
-{
 "w": "cinéma",
 "x": "A part le cinéma du Stade, où les"
 },
 {
 "w": "connaître",
-"x": "une grande dame que j'connais depuis tout petit"
+"x": "de te faire connaître cette agglomération. Et t'as"
 },
 {
 "w": "découvrir",
@@ -11297,28 +8648,12 @@
 "x": "J'veux écrire une belle page, ville aux cent"
 },
 {
-"w": "emmener",
-"x": "et des Roms, et puis j't'emmènerai à Lisbonne"
-},
-{
-"w": "espérer",
-"x": "fier d'être Dionysiens, j'espère que j't'ai convaincu. Et"
-},
-{
 "w": "galère",
 "x": "danse. Des après-midis de galère tu connaîtras l'errance"
 },
 {
-"w": "grandir",
-"x": "pour une vieille femme dans laquelle j'ai grandi"
-},
-{
 "w": "lundi",
 "x": "voit ma vieille canne du lundi au samedi"
-},
-{
-"w": "marcher",
-"x": "et va au marché. En une heure, tu"
 },
 {
 "w": "métro",
@@ -11329,20 +8664,12 @@
 "x": "les tympans et des odeurs plein le zen"
 },
 {
-"w": "ouvrir",
-"x": "à faire, y a pas grand chose d'ouvert"
-},
-{
 "w": "patience",
 "x": "on va à la Poste j't'enseignerai la patience"
 },
 {
 "w": "samedi",
 "x": "voit ma vieille canne du lundi au samedi"
-},
-{
-"w": "traverser",
-"x": "En une heure, tu traverseras Alger et Tanger"
 },
 {
 "w": "vendredi",
@@ -11355,10 +8682,6 @@
 {
 "w": "visage",
 "x": "ville aux cent mille visages, Saint-Denis-Centre, mon village"
-},
-{
-"w": "vivant",
-"x": "c'est une ville vivante. Il s'passe toujours quelque"
 },
 {
 "w": "voyager",
@@ -11376,16 +8699,8 @@
 "x": "j'commence à rentrer tard pour admirer les tours"
 },
 {
-"w": "apprendre",
-"x": "son mais quand j'rentrais j'apprenais pas mes leçons"
-},
-{
 "w": "bougie",
 "x": "Et j'ai soufflé mes 18 bougies au D4"
-},
-{
-"w": "cacher",
-"x": "encore un homme caché dans le corps d'un"
 },
 {
 "w": "colère",
@@ -11396,28 +8711,12 @@
 "x": "ce putain de collège, des profs et des"
 },
 {
-"w": "comprendre",
-"x": "Et puis j'ai compris que c'était mal et"
-},
-{
-"w": "dormir",
-"x": "mal, j'me sens mal, j'vis mal, j'dors mal"
-},
-{
 "w": "doucement",
 "x": "Ça s'dégrade, doucement mais sûrement, et tard le"
 },
 {
 "w": "école",
 "x": "Encore trop jeune pour travailler, plus d'école"
-},
-{
-"w": "écrire",
-"x": "À 13 ans j'écrivais des p'tits bouts d'phrase"
-},
-{
-"w": "endormir",
-"x": "me calcule pas, j'm'endors de plus en plus"
 },
 {
 "w": "enfer",
@@ -11440,20 +8739,8 @@
 "x": "J'en suis marqué j'ai débarqué un soir d'hiver"
 },
 {
-"w": "ignorer",
-"x": "À cet instant, j'ignore encore que les mâtons"
-},
-{
 "w": "mentir",
 "x": "Anéanti car mes parents n'ont jamais su mentir"
-},
-{
-"w": "offrir",
-"x": "sur terre mais seul l'enfer me sera offert"
-},
-{
-"w": "ouvrir",
-"x": "les coups quand j'ouvre ma gueule ou j'ai"
 },
 {
 "w": "quitter",
@@ -11468,10 +8755,6 @@
 "x": "vu des jeunes rouler des joins dans l'coin"
 },
 {
-"w": "sauter",
-"x": "les keufs te sautent pour te faire déraper"
-},
-{
 "w": "simplement",
 "x": "Que tu comprennes mon histoire tout simplement"
 },
@@ -11482,10 +8765,6 @@
 {
 "w": "sûrement",
 "x": "s'dégrade, doucement mais sûrement, et tard le soir"
-},
-{
-"w": "traîner",
-"x": "Alors on traîne et on déconne, ici c'est"
 }
 ]
 },
@@ -11497,14 +8776,6 @@
 {
 "w": "bateau",
 "x": "Et embarque sur le bateau"
-},
-{
-"w": "boire",
-"x": "Gibraltar, y a un jeune noir qui boit"
-},
-{
-"w": "bousculer",
-"x": "les espoirs se bousculent, une simple cannette de"
 },
 {
 "w": "collier",
@@ -11519,20 +8790,12 @@
 "x": "Il appelle au courage celles et ceux qui"
 },
 {
-"w": "crier",
-"x": "Qui crie comme les braves"
-},
-{
 "w": "déchirer",
 "x": "Et déchirer à leur tour cette peur qui"
 },
 {
 "w": "désormais",
 "x": "Désormais l'Amour seul, sur lui a des droits"
-},
-{
-"w": "embarquer",
-"x": "Et embarque sur le bateau"
 },
 {
 "w": "esclave",
@@ -11559,10 +8822,6 @@
 "x": "pianiste et le piano est sur les genoux"
 },
 {
-"w": "pleurer",
-"x": "lui, et ça pleure au fond de lui"
-},
-{
 "w": "valise",
 "x": "de Gibraltar, un jeune noir prend ses valises"
 }
@@ -11576,14 +8835,6 @@
 {
 "w": "boire",
 "x": "J'irais bien boire une bière"
-},
-{
-"w": "endormir",
-"x": "Il est cinq heures, paris s'endort"
-},
-{
-"w": "étouffer",
-"x": "Je sens qu'j'étouffe"
 },
 {
 "w": "lumière",
@@ -11609,10 +8860,6 @@
 "year": 2007,
 "words": [
 {
-"w": "abandonner",
-"x": "Mais rien n'empêche que l'on s'abandonne, non"
-},
-{
 "w": "costard",
 "x": "Mais c'est pas pour moi le costard uniforme"
 },
@@ -11636,10 +8883,6 @@
 "x": "Dans la banlieue nord de Dijon"
 },
 {
-"w": "cacher",
-"x": "Ça fait 20 ans que je me cache"
-},
-{
 "w": "étrange",
 "x": "C'est étrange comme ils poussent mieux"
 },
@@ -11652,24 +8895,12 @@
 "x": "Qui m'a évité la prison"
 },
 {
-"w": "raconter",
-"x": "Quand je raconte les tours de verre"
-},
-{
-"w": "rigoler",
-"x": "Et on rigole on me salit"
-},
-{
 "w": "témoin",
 "x": "La protection d'un témoin"
 },
 {
 "w": "tomate",
 "x": "Des spaghettis d'la sauce tomate"
-},
-{
-"w": "trahir",
-"x": "Repenti J'ai trahi"
 },
 {
 "w": "voisin",
@@ -11717,14 +8948,6 @@
 {
 "w": "remplacer",
 "x": "Laisse moi te remplacer"
-},
-{
-"w": "résister",
-"x": "Mais ne résistera pas"
-},
-{
-"w": "réveiller",
-"x": "Comme on réveille la pluie"
 }
 ]
 },
@@ -11733,18 +8956,6 @@
 "artist": "Christophe Maé",
 "year": 2008,
 "words": [
-{
-"w": "bousculer",
-"x": "Ça s'bouscule dans ma tête"
-},
-{
-"w": "disparaître",
-"x": "Disparaît dans l'allée"
-},
-{
-"w": "éloigner",
-"x": "S'éloigne sans un bruit"
-},
 {
 "w": "fidèle",
 "x": "Pour être fidèle à cet aveu"
@@ -11772,60 +8983,6 @@
 ]
 },
 {
-"title": "Comme des enfants",
-"artist": "Coeur de pirate",
-"year": 2008,
-"words": [
-{
-"w": "abandonner",
-"x": "Avant de perdre prise et d'abandonner"
-},
-{
-"w": "bonheur",
-"x": "Le bonheur aux lèvres, un peu naïvement"
-},
-{
-"w": "crier",
-"x": "Ton rire me crie de te lâcher"
-},
-{
-"w": "marcher",
-"x": "Et on marche ensemble d'un pas décidé"
-}
-]
-},
-{
-"title": "Dis-moi",
-"artist": "BB Brunes",
-"year": 2008,
-"words": [
-{
-"w": "atteindre",
-"x": "ferai point l'enfant tout ça ne m'atteint pas"
-},
-{
-"w": "cacher",
-"x": "je pense qu'une part de vrai se cache"
-},
-{
-"w": "déranger",
-"x": "Quand tu me mords où ça dérange"
-},
-{
-"w": "embrasser",
-"x": "violente envie de descente lorsque t'embrasse ces gars"
-},
-{
-"w": "léger",
-"x": "Une légère envie de violence quand elle relace"
-},
-{
-"w": "violence",
-"x": "légère envie de violence quand elle relace ses"
-}
-]
-},
-{
 "title": "Elle m'a dit",
 "artist": "Cali",
 "year": 2008,
@@ -11833,10 +8990,6 @@
 {
 "w": "courage",
 "x": "Je n'ai pas trouvé le courage"
-},
-{
-"w": "éteindre",
-"x": "La-la-la, la-la-la-la-la-la Alors j'ai éteint la télé"
 },
 {
 "w": "fenêtre",
@@ -11853,10 +9006,6 @@
 {
 "w": "papier",
 "x": "Ta peau est du papier de verre"
-},
-{
-"w": "pleurer",
-"x": "Sans raison, je pleure"
 },
 {
 "w": "revolver",
@@ -11916,25 +9065,6 @@
 ]
 },
 {
-"title": "Alors on danse",
-"artist": "Stromae",
-"year": 2009,
-"words": [
-{
-"w": "crier",
-"x": "Et là tu cries encore plus fort"
-},
-{
-"w": "musique",
-"x": "Les problèmes ou bien la musique"
-},
-{
-"w": "réveil",
-"x": "Et qui dit fatigue dit réveil"
-}
-]
-},
-{
 "title": "Elle panique",
 "artist": "Olivia Ruiz",
 "year": 2009,
@@ -11961,10 +9091,6 @@
 {
 "w": "bonheur",
 "x": "De simples mots pour parler de bonheur"
-},
-{
-"w": "briller",
-"x": "Je viens de là où le soleil brille"
 },
 {
 "w": "connaître",
@@ -12001,10 +9127,6 @@
 {
 "w": "parfum",
 "x": "Le parfum de la liberté"
-},
-{
-"w": "réchauffer",
-"x": "Le sable chaud qui réchauffe les cœurs"
 },
 {
 "w": "sourire",
@@ -12089,14 +9211,6 @@
 "x": "D'une douleur endormie, d'un chaste spleen un soir"
 },
 {
-"w": "endormir",
-"x": "D'une douleur endormie, d'un chaste spleen un soir"
-},
-{
-"w": "enfuir",
-"x": "Le soleil s'enfuit comme un savon soudain qui"
-},
-{
 "w": "étincelle",
 "x": "reste, Dieu merci, à la merci d'une étincelle"
 },
@@ -12105,20 +9219,12 @@
 "x": "la prochaine vie, jurer de se rester fidèle"
 },
 {
-"w": "glisser",
-"x": "soleil s'enfuit comme un savon soudain qui glisse"
-},
-{
 "w": "hiver",
 "x": "douleur endormie, d'un chaste spleen un soir d'hiver"
 },
 {
 "w": "hôtel",
 "x": "Paris, au fin fond du bar d'un hôtel"
-},
-{
-"w": "nager",
-"x": "petit quand on le regagne à la nage"
 },
 {
 "w": "silence",
@@ -12136,20 +9242,8 @@
 "year": 2009,
 "words": [
 {
-"w": "effacer",
-"x": "On l'a vidé avant que tu m'effaces"
-},
-{
-"w": "embrasser",
-"x": "J'attends que tu m'embrasses"
-},
-{
 "w": "enfuir",
 "x": "Laisse moi m'enfuir"
-},
-{
-"w": "mentir",
-"x": "Même si tu mens tu sauras"
 },
 {
 "w": "réveil",
@@ -12202,10 +9296,6 @@
 "x": "Un amour, du courage et deux enfants hors"
 },
 {
-"w": "embrasser",
-"x": "Ils s'embrassent comme des fous sans peur du"
-},
-{
 "w": "famille",
 "x": "mentent à leurs familles, ils s'organisent comme des"
 },
@@ -12214,16 +9304,8 @@
 "x": "Roméo galère dans le hall du bâtiment trois"
 },
 {
-"w": "grandir",
-"x": "Grandit dans leur regard une envie d'partage"
-},
-{
 "w": "horizon",
 "x": "l'amour a ses horizons que les poisons ignorent"
-},
-{
-"w": "ignorer",
-"x": "l'amour a ses saisons que la raison ignore"
 },
 {
 "w": "internet",
@@ -12234,10 +9316,6 @@
 "x": "l'amour a ses maisons que les darons ignorent"
 },
 {
-"w": "mentir",
-"x": "Alors ils mentent à leurs familles, ils s'organisent"
-},
-{
 "w": "métro",
 "x": "s'aiment au cinéma, chez des amis, dans l'métro"
 },
@@ -12246,20 +9324,8 @@
 "x": "Un amour dans l'orage, celui des dieux, celui"
 },
 {
-"w": "partager",
-"x": "Grandit dans leur regard une envie d'partage"
-},
-{
 "w": "prison",
 "x": "l'amour a ses prisons que la raison déshonore"
-},
-{
-"w": "résister",
-"x": "Roméo argumente et résiste au coup de pression"
-},
-{
-"w": "retenir",
-"x": "est tout prêt mais retenue sous son toit"
 },
 {
 "w": "saison",
@@ -12279,10 +9345,6 @@
 {
 "w": "courage",
 "x": "Ni le courage de Mandela"
-},
-{
-"w": "essayer",
-"x": "J'ai bien essayé"
 },
 {
 "w": "magazine",
@@ -12308,28 +9370,12 @@
 "x": "Je n'pallierai pas l'absence"
 },
 {
-"w": "avancer",
-"x": "J'me dis que j'ai pas trop avancé"
-},
-{
 "w": "colère",
 "x": "Après l'déni vient la colère"
 },
 {
-"w": "écrire",
-"x": "Vivant Je t'écris du 23e etage"
-},
-{
 "w": "élégance",
 "x": "De rappeler ton élégance"
-},
-{
-"w": "essayer",
-"x": "J'essaie pas d'faire autrement"
-},
-{
-"w": "grandir",
-"x": "ma malle, Milan grandit, ça c'est normal, et"
 },
 {
 "w": "mirage",
@@ -12340,43 +9386,12 @@
 "x": "Depuis le mois d'novembre"
 },
 {
-"w": "raconter",
-"x": "J'te raconterai l'ardente épopée"
-},
-{
 "w": "regret",
 "x": "J'me dis qu'la mort mène d'un regret"
 },
 {
-"w": "trembler",
-"x": "Je t'écris les main qui tremblent"
-},
-{
 "w": "visage",
 "x": "Y aura ton visage"
-}
-]
-},
-{
-"title": "Cool",
-"artist": "Christophe Willem",
-"year": 2011,
-"words": [
-{
-"w": "atteindre",
-"x": "Mon stress atteint son climax"
-},
-{
-"w": "fumer",
-"x": "J'ai beau fumer de la résine"
-},
-{
-"w": "prière",
-"x": "Et exauce ma prière"
-},
-{
-"w": "rouler",
-"x": "Roulent et roulent des routes clandestines"
 }
 ]
 },
@@ -12406,20 +9421,8 @@
 "x": "Il y a toujours une étoile qui scintille"
 },
 {
-"w": "guider",
-"x": "Et nous guide sur le chemin de nos"
-},
-{
 "w": "lumière",
 "x": "Lumières des projecteurs qui réchauffent mon cœur"
-},
-{
-"w": "réchauffer",
-"x": "Lumières des projecteurs qui réchauffent mon cœur"
-},
-{
-"w": "réveiller",
-"x": "Je me suis réveillée sous un nouveau soleil"
 }
 ]
 },
@@ -12433,16 +9436,8 @@
 "x": "L'automne déjà, c'était l'été hier encore"
 },
 {
-"w": "glisser",
-"x": "Glissent, tremblent, se confondent et s'attirent irrésistiblement"
-},
-{
 "w": "pauvre",
 "x": "Dans nos pauvres vies endormies"
-},
-{
-"w": "trembler",
-"x": "Glissent, tremblent, se confondent et s'attirent irrésistiblement"
 },
 {
 "w": "visage",
@@ -12484,10 +9479,6 @@
 "x": "qui prie pour quitter ce monde avant toi"
 },
 {
-"w": "regretter",
-"x": "l'aimes, que tu regrettes ta manière d'être conflictuel"
-},
-{
 "w": "remplacer",
 "x": "On peut remplacer des poumons mais sûrement pas"
 },
@@ -12519,10 +9510,6 @@
 "x": "\"Écris une chanson contente"
 },
 {
-"w": "écrire",
-"x": "\"Écris une chanson contente"
-},
-{
 "w": "garçon",
 "x": "\"Fais comme les autres garçons"
 },
@@ -12533,10 +9520,6 @@
 {
 "w": "populaire",
 "x": "Tu deviendras populaire\""
-},
-{
-"w": "réveiller",
-"x": "Faudrait que tu te réveilles\""
 }
 ]
 },
@@ -12556,10 +9539,6 @@
 {
 "w": "mentir",
 "x": "J'suis parti sans mentir, sans me dire"
-},
-{
-"w": "réfléchir",
-"x": "Stop! Ne réfléchis plus, Meu-gui"
 },
 {
 "w": "sourire",
@@ -12597,40 +9576,20 @@
 "x": "Déterminés, on part au front sans armure"
 },
 {
-"w": "brûler",
-"x": "trop la lumière, le soleil brûle ta peau"
-},
-{
 "w": "chavirer",
 "x": "steaker les stres-mon qui voulaient nous faire chavirer"
-},
-{
-"w": "connaître",
-"x": "Tu connais BatiPro, Crit, Selpro"
 },
 {
 "w": "disque",
 "x": "troqué mes études contre un disque de platine"
 },
 {
-"w": "dormir",
-"x": "à nos pieds donc on dort tête bêche"
-},
-{
 "w": "école",
 "x": "J'ai quitté l'école j'ai quitté l'école"
 },
 {
-"w": "écrire",
-"x": "J'écrivais dans l'trom avant d'aller m'casser l'dos yeah"
-},
-{
 "w": "fragile",
 "x": "Est un pont fragile"
-},
-{
-"w": "fumer",
-"x": "le succès te fume, à peine tu l'crapotes"
 },
 {
 "w": "journal",
@@ -12639,10 +9598,6 @@
 {
 "w": "lumière",
 "x": "pas trop la lumière, le soleil brûle ta"
-},
-{
-"w": "marcher",
-"x": "veut acheter des caisses, attaquer l'marché des States"
 },
 {
 "w": "montagne",
@@ -12663,10 +9618,6 @@
 {
 "w": "patron",
 "x": "Malgré les découverts, les sales patrons"
-},
-{
-"w": "quitter",
-"x": "J'ai quitté l'école j'ai quitté l'école"
 }
 ]
 },
@@ -12684,20 +9635,8 @@
 "x": "Perdus dans le brouillard"
 },
 {
-"w": "cacher",
-"x": "mis sur ton trajet ces quelques mots cachés"
-},
-{
 "w": "couloir",
 "x": "pas un bruit du couloir bruit du couloir"
-},
-{
-"w": "écrire",
-"x": "Tu m'écrivais au placard, moi je répondais rarement"
-},
-{
-"w": "enchaîner",
-"x": "la gloire, les euros, viennent les galères s'enchaînent"
 },
 {
 "w": "espoir",
@@ -12724,10 +9663,6 @@
 "x": "Les orages passent et demain sera meilleur"
 },
 {
-"w": "pardonner",
-"x": "Pardonne moi pour toutes les promesses que je"
-},
-{
 "w": "partager",
 "x": "rappelle qu'on cotisait pour se partager une pizza"
 },
@@ -12746,10 +9681,6 @@
 {
 "w": "remplacer",
 "x": "Des rayons de Soleil qui pourraient remplacer"
-},
-{
-"w": "rouler",
-"x": "On roule dans une grosse voiture on cesse"
 },
 {
 "w": "tempête",
@@ -12775,10 +9706,6 @@
 "x": "Une beauté sans pareille, tout le monde veut"
 },
 {
-"w": "caresser",
-"x": "Elle te caressait sans même te toucher"
-},
-{
 "w": "doré",
 "x": "Cette femme était nommée \"Bella la peau dorée\""
 },
@@ -12802,10 +9729,6 @@
 "year": 2013,
 "words": [
 {
-"w": "avancer",
-"x": "On avance quand même, tu pourras pas nous"
-},
-{
 "w": "bizarre",
 "x": "à être un peu bancals un peu bizarres"
 },
@@ -12814,20 +9737,8 @@
 "x": "voudrait : tout comprendre, tout savoir, tout voir"
 },
 {
-"w": "embrasser",
-"x": "Qu'on s'embrasse, qu'on soit des milliards de mains"
-},
-{
-"w": "emmener",
-"x": "que tu le prennes et que tu l'emmènes"
-},
-{
 "w": "fragile",
 "x": "Trompe-toi, sois imprudent, tout n'est pas fragile"
-},
-{
-"w": "guérir",
-"x": "Parce qu'on est de ceux qui guérissent"
 },
 {
 "w": "impossible",
@@ -12842,20 +9753,8 @@
 "x": "je te trouve magnifique. Depuis la première fois"
 },
 {
-"w": "mépriser",
-"x": "Celui qui méprise, celui qui blesse, celui qui"
-},
-{
-"w": "ouvrir",
-"x": "a les paumes ouvertes avec notre cœur dedans"
-},
-{
 "w": "pleurer",
 "x": "Alors faut pas pleurer! Faut pas pleurer"
-},
-{
-"w": "résister",
-"x": "De ceux qui résistent, de ceux qui croient"
 },
 {
 "w": "siècle",
@@ -12877,16 +9776,8 @@
 "year": 2013,
 "words": [
 {
-"w": "abandonner",
-"x": "Dans tout Paris, je m'abandonne"
-},
-{
 "w": "absence",
 "x": "Sur ce chemin en ton absence"
-},
-{
-"w": "briller",
-"x": "toi, ma vie n'est qu'un décor qui brille"
 },
 {
 "w": "douleur",
@@ -12903,14 +9794,6 @@
 {
 "w": "métro",
 "x": "Je déambule seule dans le métro"
-},
-{
-"w": "recommencer",
-"x": "Pourquoi s'acharner? Tu recommences"
-},
-{
-"w": "voler",
-"x": "je m'envole, vole, vole, vole, vole, vole, vole"
 }
 ]
 },
@@ -12946,37 +9829,6 @@
 {
 "w": "minute",
 "x": "Hé, reviens, cinq minutes quoi, j't'ai pas insultée"
-},
-{
-"w": "tromper",
-"x": "Si Papa trompe Maman"
-},
-{
-"w": "vieillir",
-"x": "C'est parce que Maman vieillit, tiens"
-}
-]
-},
-{
-"title": "Papaoutai",
-"artist": "Stromae",
-"year": 2013,
-"words": [
-{
-"w": "bébé",
-"x": "le monde sait comment on fait des bébés"
-},
-{
-"w": "cacher",
-"x": "Dis-moi, où es-tu caché"
-},
-{
-"w": "disparaître",
-"x": "Et d'un jour à l'autre on aura disparu"
-},
-{
-"w": "naissance",
-"x": "Dites-nous qui donne naissance aux irresponsables"
 }
 ]
 },
@@ -13006,10 +9858,6 @@
 "x": "Plus on voit briller son courage"
 },
 {
-"w": "croiser",
-"x": "Des mots croisés à quatre cases"
-},
-{
 "w": "élégance",
 "x": "Sa distinction, son élégance"
 },
@@ -13024,10 +9872,6 @@
 {
 "w": "octobre",
 "x": "Bien que ma foi, depuis octobre"
-},
-{
-"w": "profond",
-"x": "Malgré l'obscurité profonde"
 },
 {
 "w": "sirène",
@@ -13053,10 +9897,6 @@
 "x": "Collier à trois fils-fils-fils"
 },
 {
-"w": "descendre",
-"x": "Je descends deux enfers plus loin"
-},
-{
 "w": "destin",
 "x": "Douleur destin bord à bord"
 },
@@ -13065,16 +9905,8 @@
 "x": "Douleur destin bord à bord"
 },
 {
-"w": "emporter",
-"x": "J'emporte un portrait dévoré"
-},
-{
 "w": "enfer",
 "x": "Je descends deux enfers plus loin"
-},
-{
-"w": "espérer",
-"x": "Tu seras j'espère, fidèle au violences qui opèrent"
 },
 {
 "w": "fidèle",
@@ -13087,10 +9919,6 @@
 {
 "w": "odeur",
 "x": "Qu'une poignée d'odeurs tenaces"
-},
-{
-"w": "offrir",
-"x": "D'ordinaire cette ville n'offre rien"
 },
 {
 "w": "orage",
@@ -13116,28 +9944,12 @@
 "year": 2013,
 "words": [
 {
-"w": "connaître",
-"x": "Vous qui ne connaissez pas"
-},
-{
-"w": "crier",
-"x": "Seule, je crie son nom quand vient le"
-},
-{
 "w": "douleur",
 "x": "Les vertiges et la douleur"
 },
 {
-"w": "espérer",
-"x": "J'espère le revoir là-bas dans l'au-delà"
-},
-{
 "w": "heureux",
 "x": "Vous êtes faussement heureux, vous troquez vos valeurs"
-},
-{
-"w": "ignorer",
-"x": "Ils sont superficiels, ils ignorent tout du cœur"
 },
 {
 "w": "soldat",
@@ -13167,10 +9979,6 @@
 "x": "n'y a que Kate Moss qui est éternelle"
 },
 {
-"w": "mentir",
-"x": "sais que tu mens, il n'y a que"
-},
-{
 "w": "sûrement",
 "x": "Rendez-vous, rendez-vous, rendez-vous sûrement aux prochaines règles"
 },
@@ -13194,14 +10002,6 @@
 "x": "Ma conscience me conseillait"
 },
 {
-"w": "construire",
-"x": "Bâtis ma vie, construis dans l'vide"
-},
-{
-"w": "déchirer",
-"x": "Ta raison se déchire"
-},
-{
 "w": "désir",
 "x": "Tu défies tes désirs"
 },
@@ -13217,28 +10017,12 @@
 "year": 2014,
 "words": [
 {
-"w": "bousculer",
-"x": "Ton corps ondule, déjà mes pensées se bousculent"
-},
-{
-"w": "brûler",
-"x": "un soleil tu me brûles et me réveille"
-},
-{
 "w": "guitare",
 "x": "le soir, danser sur des airs de guitares"
 },
 {
-"w": "jaloux",
-"x": "toi ma belle andalouse, aussi belle que jalouse"
-},
-{
 "w": "lumière",
 "x": "Comme la lumière, il n'y a que toi"
-},
-{
-"w": "réveiller",
-"x": "un soleil tu me brûles et me réveille"
 },
 {
 "w": "sourire",
@@ -13260,24 +10044,8 @@
 "x": "Ces enfants bizarres"
 },
 {
-"w": "cacher",
-"x": "Cachant l'effort dans le griffoir"
-},
-{
-"w": "comprendre",
-"x": "Je fais semblant d'avoir tout compris"
-},
-{
-"w": "couler",
-"x": "Le ciel coule sur mes mains"
-},
-{
 "w": "hasard",
 "x": "Crachés dehors comme par hasard"
-},
-{
-"w": "pleurer",
-"x": "Mon œil qui pleure c'est à cause du"
 },
 {
 "w": "visage",
@@ -13297,10 +10065,6 @@
 {
 "w": "couleur",
 "x": "Ma maison, ma couleur"
-},
-{
-"w": "croiser",
-"x": "C'est ton regard croisant le mien"
 },
 {
 "w": "destin",
@@ -13338,10 +10102,6 @@
 "x": "Tant de désirs inassouvis"
 },
 {
-"w": "ralentir",
-"x": "Au ralenti j't'ai vu t'avancer"
-},
-{
 "w": "sourire",
 "x": "Et le sourire muy caliente"
 }
@@ -13353,14 +10113,6 @@
 "year": 2014,
 "words": [
 {
-"w": "cacher",
-"x": "Essence térébenthine Cachée dans la poitrine"
-},
-{
-"w": "effacer",
-"x": "Celui qui s'efface quand tu me remplaces"
-},
-{
 "w": "éternité",
 "x": "Et l'éternité, une nécessité"
 },
@@ -13371,14 +10123,6 @@
 {
 "w": "orage",
 "x": "De l'orage dans l'air"
-},
-{
-"w": "remplacer",
-"x": "Celui qui s'efface quand tu me remplaces"
-},
-{
-"w": "retenir",
-"x": "Quand tu me retiens, c'est celui qui revient"
 }
 ]
 },
@@ -13387,10 +10131,6 @@
 "artist": "Fréro Delavega",
 "year": 2014,
 "words": [
-{
-"w": "abandonner",
-"x": "Je m'abandonne à ces lueurs d'autrefois"
-},
 {
 "w": "autrefois",
 "x": "Je m'abandonne à ces lueurs d'autrefois"
@@ -13443,14 +10183,6 @@
 "x": "J'avais pas de bagages en soute"
 },
 {
-"w": "croiser",
-"x": "J'ai croisé pas mal d'anciens"
-},
-{
-"w": "disparaître",
-"x": "que les amis, eux, disparaissent un par un"
-},
-{
 "w": "famille",
 "x": "Juste la famille entre nous"
 },
@@ -13463,16 +10195,8 @@
 "x": "Ils me parlaient du lendemain"
 },
 {
-"w": "marcher",
-"x": "J'marchais sans savoir vers où"
-},
-{
 "w": "pirate",
 "x": "J'suis comme un pirate naufragé"
-},
-{
-"w": "souffrir",
-"x": "L'impression que mon cœur en souffre"
 },
 {
 "w": "vérité",
@@ -13549,14 +10273,6 @@
 "x": "Pendant ce temps j'vais écrire"
 },
 {
-"w": "éloigner",
-"x": "On s'est éloigné"
-},
-{
-"w": "espérer",
-"x": "J'espère que tu vas souffrir"
-},
-{
 "w": "espoir",
 "x": "Envolés les espoirs et nos cœurs défoncés"
 },
@@ -13597,7 +10313,7 @@
 },
 {
 "w": "souffrir",
-"x": "Je n'ai jamais autant souffert"
+"x": "Pour t'éviter de souffrir, j'n'avais qu'à te dire"
 },
 {
 "w": "sourire",
@@ -13613,14 +10329,6 @@
 {
 "w": "bataille",
 "x": "J'ai perdu ma bataille, il n'y a plus"
-},
-{
-"w": "disparaître",
-"x": "Et mon sourire disparaît quand les lumières s'éteignent"
-},
-{
-"w": "éteindre",
-"x": "Et mon sourire disparaît quand les lumières s'éteignent"
 },
 {
 "w": "lumière",
@@ -13654,10 +10362,6 @@
 "x": "Amoureux de l'ombre et du pire"
 },
 {
-"w": "dessiner",
-"x": "Et le lac se dessine"
-},
-{
 "w": "forêt",
 "x": "La forêt se tord"
 },
@@ -13670,20 +10374,8 @@
 "x": "Le miroir écorché"
 },
 {
-"w": "regretter",
-"x": "Si demain tu regrettes"
-},
-{
-"w": "respirer",
-"x": "Ton cœur sur mon corps qui respire"
-},
-{
 "w": "rivière",
 "x": "La rivière et l'or"
-},
-{
-"w": "tromper",
-"x": "J'ai trompé la mort"
 }
 ]
 },
@@ -13693,15 +10385,7 @@
 "year": 2015,
 "words": [
 {
-"w": "abandonner",
-"x": "Quand j'abandonne, elle devient lionne"
-},
-{
 "w": "caresse",
-"x": "Comme une caresse dans l'existence"
-},
-{
-"w": "caresser",
 "x": "Comme une caresse dans l'existence"
 },
 {
@@ -13709,16 +10393,8 @@
 "x": "Mes chansons sont souvent pour elle"
 },
 {
-"w": "couler",
-"x": "C'est son sang qui coule dans mes veines"
-},
-{
 "w": "douceur",
 "x": "Mais pas la douceur de ses gestes"
-},
-{
-"w": "emporter",
-"x": "Elle m'emportera avec elle"
 },
 {
 "w": "étoile",
@@ -13753,10 +10429,6 @@
 "x": "Elle me dit tout dans un silence"
 },
 {
-"w": "souffrir",
-"x": "Quand je souffre, elle souffre avec moi"
-},
-{
 "w": "souvenir",
 "x": "Et des souvenirs par centaines"
 }
@@ -13780,28 +10452,12 @@
 "x": "On est tous dans le même bateau"
 },
 {
-"w": "boire",
-"x": "à te casser les couilles si t'as bu"
-},
-{
 "w": "copain",
 "x": "Pendant que ses copains révisaient, le petit Ken"
 },
 {
-"w": "écrire",
-"x": "avec mes pensées et j'écris avec le cœur"
-},
-{
 "w": "enchaîner",
 "x": "on a peur d'enchaîner les défaites et puis"
-},
-{
-"w": "marcher",
-"x": "fonctionnent à l'envers, on marche avec des têtes"
-},
-{
-"w": "ouvrir",
-"x": "faire un tour chez l'épicier ouvert en bas"
 },
 {
 "w": "quotidien",
@@ -13810,10 +10466,6 @@
 {
 "w": "vertige",
 "x": "J'ai le vertige quand j'pense à toute la"
-},
-{
-"w": "voler",
-"x": "de fois j'ai volé par flemme de faire"
 }
 ]
 },
@@ -13831,16 +10483,8 @@
 "x": "Tu m'as pris au collier"
 },
 {
-"w": "effacer",
-"x": "Que tout s'efface"
-},
-{
 "w": "habitude",
 "x": "Par habitude J'te cherche sur le canapé"
-},
-{
-"w": "remplacer",
-"x": "Je te remplace"
 },
 {
 "w": "tristesse",
@@ -13864,10 +10508,6 @@
 {
 "w": "lointain",
 "x": "Au lointain rivage"
-},
-{
-"w": "nager",
-"x": "Un seul cygne nage"
 },
 {
 "w": "océan",
@@ -13971,10 +10611,6 @@
 "x": "L'envie de m'éloigner de toi"
 },
 {
-"w": "emmener",
-"x": "Ce qui m'emmène, ce qui m'entraîne"
-},
-{
 "w": "flaque",
 "x": "Contre des cloques et des flaques"
 }
@@ -13988,10 +10624,6 @@
 {
 "w": "bonheur",
 "x": "des uns fait le bonheur du plus véreux"
-},
-{
-"w": "brûler",
-"x": "Internet brûle les neurones beaucoup plus que la"
 },
 {
 "w": "désir",
@@ -14026,19 +10658,11 @@
 "x": "appel à mes services pour prendre aux malheureux"
 },
 {
-"w": "offrir",
-"x": "J'offrais le pouvoir au portefeuille du plus généreux"
-},
-{
 "w": "silencieux",
 "x": "Certains pays rétrécissent mais bon restons silencieux"
 },
 {
 "w": "télé",
-"x": "La télé m'a volé l'éducation de leurs morveux"
-},
-{
-"w": "voler",
 "x": "La télé m'a volé l'éducation de leurs morveux"
 }
 ]
@@ -14069,10 +10693,6 @@
 "words": [
 {
 "w": "beauté",
-"x": "La beauté bien cachée derrière les visages"
-},
-{
-"w": "cacher",
 "x": "La beauté bien cachée derrière les visages"
 },
 {
@@ -14121,10 +10741,6 @@
 {
 "w": "nostalgique",
 "x": "Je m'évade je deviens très nostalgique"
-},
-{
-"w": "quitter",
-"x": "Si elle me quitte pas j'la quitte pas"
 }
 ]
 },
@@ -14140,10 +10756,6 @@
 {
 "w": "courir",
 "x": "Ne prennent le temps, ne font que courir"
-},
-{
-"w": "endormir",
-"x": "Si je m'endors me réveillerez-vous"
 },
 {
 "w": "franchement",
@@ -14177,16 +10789,8 @@
 "x": "que ça change? Tu te fais baiser basique"
 },
 {
-"w": "connaître",
-"x": "les personnes que tu connais pas bien basique"
-},
-{
 "w": "étranger",
 "x": "l'étranger, t'es un étranger, ça sert à rien"
-},
-{
-"w": "habiller",
-"x": "Hugo Boss habillait les nazis, le style a"
 },
 {
 "w": "internet",
@@ -14243,14 +10847,6 @@
 "x": "corps des taches de la couleur du ciel"
 },
 {
-"w": "descendre",
-"x": "elle lui a souri quand elle est descendue"
-},
-{
-"w": "espérer",
-"x": "vienne lui parler, il espère tous les jours"
-},
-{
 "w": "lumière",
 "x": "Parfois elle s'imagine sous la lumière des projecteurs"
 },
@@ -14303,10 +10899,6 @@
 "x": "Diego est triste il ne veut rien faire"
 },
 {
-"w": "tromper",
-"x": "Mais mon pauvre Diego, tu t'es tellement trompé"
-},
-{
 "w": "usine",
 "x": "arrive de chanter quand elle travaille à l'usine"
 },
@@ -14321,22 +10913,6 @@
 "artist": "Nekfeu",
 "year": 2017,
 "words": [
-{
-"w": "cacher",
-"x": "ce qu'on te cache quand ça nous gêne"
-},
-{
-"w": "comprendre",
-"x": "m'étendre quand on me déçoit, comprends mes doutes"
-},
-{
-"w": "connaître",
-"x": "J'connais la soif du goût du sang"
-},
-{
-"w": "dessiner",
-"x": "éphémère comme le tracé que dessine ma craie"
-},
 {
 "w": "éphémère",
 "x": "J'laisse une empreinte éphémère comme le tracé que"
@@ -14362,24 +10938,8 @@
 "x": "Ce qui m'a rendu ma liberté"
 },
 {
-"w": "mentir",
-"x": "va, mais là j'mens, j'ai juste envie de"
-},
-{
-"w": "pardonner",
-"x": "C'est pardonné, mais j'me suis pas retourné"
-},
-{
 "w": "paysage",
 "x": "Les paysages sont désolés, pourtant les hommes n'ont"
-},
-{
-"w": "pleurer",
-"x": "mon esprit de clan quand la street pleure"
-},
-{
-"w": "raconter",
-"x": "Quand j'raconte l'espoir sous une lampe halogène"
 },
 {
 "w": "silence",
@@ -14409,28 +10969,12 @@
 "year": 2017,
 "words": [
 {
-"w": "croiser",
-"x": "On croise nos guitares électriques"
-},
-{
 "w": "guitare",
 "x": "Je branche ma guitare électrique"
 },
 {
-"w": "pleurer",
-"x": "Je pleure en musique"
-},
-{
-"w": "quitter",
-"x": "Et si tu me quittes"
-},
-{
-"w": "réfléchir",
-"x": "Je réfléchis musique"
-},
-{
 "w": "respirer",
-"x": "Je respire musique"
+"x": "Respirer la musique"
 },
 {
 "w": "tempête",
@@ -14468,10 +11012,6 @@
 "x": "sonnerie de téléphone, la pression élargit mes blessures"
 },
 {
-"w": "briller",
-"x": "l'aiguille d'la montre qui brille sur mon poignet"
-},
-{
 "w": "campagne",
 "x": "Ces campagnes dans le silence, ces grandes villes"
 },
@@ -14488,20 +11028,8 @@
 "x": "de gagner le combat qu'avait commencé ma mère"
 },
 {
-"w": "comprendre",
-"x": "J'ai compris que parfois les adultes sont paumés"
-},
-{
-"w": "construire",
-"x": "le mien, alors qu'c'est moi qui l'ai construit"
-},
-{
 "w": "couloir",
 "x": "au fond d'un couloir, on m'demande pas mon"
-},
-{
-"w": "crier",
-"x": "on prie, on crie et j'ai des amis"
 },
 {
 "w": "destin",
@@ -14510,10 +11038,6 @@
 {
 "w": "dimanche",
 "x": "de moins en moins de gens le dimanche"
-},
-{
-"w": "écrire",
-"x": "Ce matin j'ai écris \"Tout va bien\" au"
 },
 {
 "w": "élégance",
@@ -14532,10 +11056,6 @@
 "x": "Je suis fatigué, mal au dos et mal"
 },
 {
-"w": "guider",
-"x": "religion, un phare guidant mes pas depuis que"
-},
-{
 "w": "hasard",
 "x": "un rendez-vous, un hasard, un match de foot"
 },
@@ -14552,16 +11072,8 @@
 "x": "le silence, ces grandes villes immenses et denses"
 },
 {
-"w": "marcher",
-"x": "Quand je marche en ville, de moins en"
-},
-{
 "w": "mariage",
 "x": "Un mariage, une manif', un anniv', une accolade"
-},
-{
-"w": "mentir",
-"x": "On m'a menti et c'est trop tard que"
 },
 {
 "w": "métro",
@@ -14592,24 +11104,16 @@
 "x": "pas le droit de lui offrir une bague"
 },
 {
-"w": "ouvrir",
-"x": "ce que la réussite leur ouvre les bras"
-},
-{
 "w": "palmier",
 "x": "La plage, les palmiers, mais moi j'suis pas"
 },
 {
 "w": "partager",
-"x": "avec qui je partage mon lit le soir"
+"x": "J'aimerais partager mes erreurs, vous faire part de"
 },
 {
 "w": "quartier",
 "x": "énervé, dans mon quartier, on s'ennuie loin de"
-},
-{
-"w": "regretter",
-"x": "actions que l'on regrette, ces erreurs que l'on"
 },
 {
 "w": "silence",
@@ -14651,10 +11155,6 @@
 "x": "J'connais la campagne et ses gros sabots"
 },
 {
-"w": "connaître",
-"x": "J'connais la campagne et ses gros sabots"
-},
-{
 "w": "fenêtre",
 "x": "J'regardais par la fenêtre, enfermé dans ma chambre"
 },
@@ -14673,10 +11173,6 @@
 {
 "w": "sûrement",
 "x": "Qui sont sûrement sur un muret, dans les"
-},
-{
-"w": "voler",
-"x": "Où ça vole pas haut, les ragots et"
 }
 ]
 },
@@ -14687,10 +11183,6 @@
 "words": [
 {
 "w": "caresse",
-"x": "Puis, je te caresse le visage pour voir"
-},
-{
-"w": "caresser",
 "x": "Puis, je te caresse le visage pour voir"
 },
 {
@@ -14710,24 +11202,12 @@
 "x": "café, mon jus d'orange, on le partage aux"
 },
 {
-"w": "partager",
-"x": "Je te partage ma vie, au lieu de"
-},
-{
 "w": "photo",
 "x": "j'les aime, je n'ai qu'à liker leur photos"
 },
 {
 "w": "quitter",
 "x": "Je perds la tête, comment pourrais-je te quitter"
-},
-{
-"w": "ralentir",
-"x": "L'impression que mon pouls ralenti ralenti, ralenti"
-},
-{
-"w": "réveiller",
-"x": "Ta douce mélodie me réveille chaque matin"
 },
 {
 "w": "silence",
@@ -14753,16 +11233,8 @@
 "x": "Sur les boulevards je pense à toi"
 },
 {
-"w": "bousculer",
-"x": "On me bouscule je pense à toi"
-},
-{
 "w": "brouillard",
 "x": "Dans le brouillard je pense à toi"
-},
-{
-"w": "étouffer",
-"x": "Tu sais j'étouffe je pense à toi"
 },
 {
 "w": "fatigué",
@@ -14775,10 +11247,6 @@
 {
 "w": "poussière",
 "x": "Sous la poussière"
-},
-{
-"w": "réveiller",
-"x": "Je me réveille je pense à toi"
 },
 {
 "w": "ridicule",
@@ -14808,10 +11276,6 @@
 "x": "Une mélodie, en mille sourires"
 },
 {
-"w": "rigoler",
-"x": "On en rigolera"
-},
-{
 "w": "sourire",
 "x": "Une mélodie, en mille sourires"
 }
@@ -14835,16 +11299,8 @@
 "x": "Je suis pas doué pour les caresses"
 },
 {
-"w": "caresser",
-"x": "Je suis pas doué pour les caresses"
-},
-{
 "w": "déranger",
 "x": "Pour pas déranger"
-},
-{
-"w": "enchaîner",
-"x": "Quand je suis paumé que tout m'enchaîne"
 },
 {
 "w": "léger",
@@ -14853,10 +11309,6 @@
 {
 "w": "lendemain",
 "x": "J'm'en faisais pour mes lendemains"
-},
-{
-"w": "mépriser",
-"x": "Mon bonheur me méprise"
 },
 {
 "w": "planète",
@@ -14873,22 +11325,6 @@
 "artist": "Angèle",
 "year": 2018,
 "words": [
-{
-"w": "comprendre",
-"x": "Je sais qu'au fond t'as compris"
-},
-{
-"w": "écrire",
-"x": "J'ai écris rien que pour toi"
-},
-{
-"w": "marcher",
-"x": "Et qu'il marche mieux quand il est sale"
-},
-{
-"w": "ouvrir",
-"x": "Une fille qui l'ouvre ça serait normal"
-},
 {
 "w": "poème",
 "x": "Le plus beau des poèmes"
@@ -14917,20 +11353,12 @@
 "x": "pas que les gènes qui font les familles"
 },
 {
-"w": "traverser",
-"x": "On la traverse à deux, à trois"
-},
-{
 "w": "vérité",
 "x": "En vérité nue, c'est toi qui l'as fait"
 },
 {
 "w": "visage",
 "x": "on voit son visage et c'est ainsi que"
-},
-{
-"w": "voler",
-"x": "Non, je ne volerai jamais la place du"
 }
 ]
 },
@@ -14952,24 +11380,12 @@
 "x": "Je préfère l'illusion de t'avoir, j'ai espoir"
 },
 {
-"w": "inventer",
-"x": "Mais t'inventes pas trop d'histoires"
-},
-{
-"w": "mentir",
-"x": "Peut-être j'me mens, peut-être j'en tremble"
-},
-{
 "w": "photo",
 "x": "Seulement en photo"
 },
 {
 "w": "rougir",
 "x": "Ne saurais que rougir"
-},
-{
-"w": "trembler",
-"x": "Peut-être j'me mens, peut-être j'en tremble"
 }
 ]
 },
@@ -14987,18 +11403,6 @@
 "x": "les garçons, tu courras de ballons en champion"
 },
 {
-"w": "briller",
-"x": "mon kid, tu brilleras par ta force physique"
-},
-{
-"w": "croiser",
-"x": "fleurissent sous tes pieds, que tu n'croiseras jamais"
-},
-{
-"w": "disparaître",
-"x": "Pour que tes propos cessent et disparaissent"
-},
-{
 "w": "étincelle",
 "x": "Tu jouiras de ta rude étincelle"
 },
@@ -15009,10 +11413,6 @@
 {
 "w": "fidèle",
 "x": "d'être le messie fidèle de ce fier modèle"
-},
-{
-"w": "fleurir",
-"x": "Qui fleurissent sous tes pieds, que tu n'croiseras"
 },
 {
 "w": "garçon",
@@ -15037,25 +11437,6 @@
 ]
 },
 {
-"title": "La même",
-"artist": "Gims",
-"year": 2018,
-"words": [
-{
-"w": "comprendre",
-"x": "Qu'au fond jamais, jamais l'on ne comprend"
-},
-{
-"w": "déranger",
-"x": "Si je les emmêle, si je dérange"
-},
-{
-"w": "liberté",
-"x": "entré dans ma vie, ô ma liberté chérie"
-}
-]
-},
-{
 "title": "La vraie vie",
 "artist": "Bigflo & Oli",
 "year": 2018,
@@ -15063,10 +11444,6 @@
 {
 "w": "acheter",
 "x": "Pourtant, j'pourrais acheter la bijouterie"
-},
-{
-"w": "amuser",
-"x": "Quand je m'amuse, j'culpabilise"
 },
 {
 "w": "armure",
@@ -15087,10 +11464,6 @@
 {
 "w": "cimetière",
 "x": "tuyaux dans l'nez, j'ai dit non au cimetière"
-},
-{
-"w": "croiser",
-"x": "J'ai croisé des démons avec leurs belles toisons"
 },
 {
 "w": "déchirer",
@@ -15117,24 +11490,8 @@
 "x": "petit joufflu de l'école de la rue du"
 },
 {
-"w": "écrire",
-"x": "Alors j'ai écrit jusqu'à en être mort le"
-},
-{
-"w": "effacer",
-"x": "Pas en face, j'déteste, j'efface toutes leurs filouteries"
-},
-{
-"w": "enlever",
-"x": "Bientôt je les enlève, bientôt j'retire le treillis"
-},
-{
 "w": "espoir",
 "x": "y'a encore de l'espoir, c'est ça qu'ils veulent"
-},
-{
-"w": "essayer",
-"x": "Mes proches essaient d'me préparer au pire, bienveillants"
 },
 {
 "w": "étouffer",
@@ -15162,7 +11519,7 @@
 },
 {
 "w": "grandir",
-"x": "Et oui bandit, les p'tits ont grandi"
+"x": "Assumer ses pleurs, paraît qu'c'est ça grandir"
 },
 {
 "w": "heureux",
@@ -15171,10 +11528,6 @@
 {
 "w": "lumière",
 "x": "un texte et la lumière les a brûlé"
-},
-{
-"w": "marcher",
-"x": "que si ça marche pas, moi j'me suicide"
 },
 {
 "w": "mensonge",
@@ -15197,10 +11550,6 @@
 "x": "danser sur des musiques qui vous insultent, et"
 },
 {
-"w": "ouvrir",
-"x": "ouvert nos cœurs, donc ouvre grand tes oreilles"
-},
-{
 "w": "photo",
 "x": "plaignent pour des photos et nous voient comme"
 },
@@ -15213,10 +11562,6 @@
 "x": "enfilé ma blouse pour me protéger d'la bouse"
 },
 {
-"w": "respirer",
-"x": "Si tu m'enlèves mon cœur, moi j'respire encore"
-},
-{
 "w": "silence",
 "x": "Imagine le silence et la honte devant tous"
 },
@@ -15227,10 +11572,6 @@
 {
 "w": "transformer",
 "x": "voulaient prendre mon talent, le transformer en poison"
-},
-{
-"w": "tromper",
-"x": "J'mettais trompé, j'ai fait le tour de la"
 },
 {
 "w": "victoire",
@@ -15248,28 +11589,12 @@
 "year": 2018,
 "words": [
 {
-"w": "comprendre",
-"x": "truc, je les comprends pas, faut que je"
-},
-{
-"w": "connaître",
-"x": "La galère, oui, on l'a connue"
-},
-{
 "w": "couteau",
 "x": "Couteau dans la plaie, ils aimeraient qu'on remue"
 },
 {
 "w": "galère",
 "x": "La galère, oui, on l'a connue"
-},
-{
-"w": "pleurer",
-"x": "Pleure pas rigole, oh oh l'ovni"
-},
-{
-"w": "rigoler",
-"x": "Pleure pas rigole, oh oh l'ovni"
 },
 {
 "w": "sombre",
@@ -15313,14 +11638,6 @@
 {
 "w": "partager",
 "x": "sais qu'il est temps de partager mon sang"
-},
-{
-"w": "regretter",
-"x": "et je ne regrette pas de t'avoir choisi"
-},
-{
-"w": "tromper",
-"x": "Celui qui dit qu'on s'est trompé a tort"
 }
 ]
 },
@@ -15334,10 +11651,6 @@
 "x": "Ce bonheur, si je le veux, je l'aurai"
 },
 {
-"w": "essayer",
-"x": "Essaie d'oublier que tu es seul, vieux souvenir"
-},
-{
 "w": "heureux",
 "x": "simple, sois juste heureux, si tu le voulais"
 },
@@ -15348,10 +11661,6 @@
 {
 "w": "souvenir",
 "x": "que tu es seul, vieux souvenir comme l'ADSL"
-},
-{
-"w": "tromper",
-"x": "Oublie qu'elle t'a blessé, oublie qu'il t'a trompé"
 }
 ]
 },
@@ -15377,10 +11686,6 @@
 "x": "Je voulais plus d'air, plus de distance"
 },
 {
-"w": "dormir",
-"x": "unique, ce soir elle dort avec sa fierté"
-},
-{
 "w": "fierté",
 "x": "unique, ce soir elle dort avec sa fierté"
 },
@@ -15389,24 +11694,12 @@
 "x": "lui ai dit que j'étais honnête, j'étais honnête"
 },
 {
-"w": "marcher",
-"x": "On a marché sans se dire un mot"
-},
-{
-"w": "mentir",
-"x": "J'ai déjà menti"
-},
-{
 "w": "musique",
 "x": "souvent de ma musique, ça a peut-être un"
 },
 {
 "w": "précieux",
 "x": "de soi-même, c'est précieux, quelques doutes et mes"
-},
-{
-"w": "souffrir",
-"x": "m'a dit qu'elle souffrait, qu'c'était terrible dans sa"
 },
 {
 "w": "sourire",
@@ -15424,28 +11717,12 @@
 "year": 2018,
 "words": [
 {
-"w": "allumer",
-"x": "grâce à vous ma flamme s'est allumée, eh"
-},
-{
-"w": "apprendre",
-"x": "Vos combat m'ont appris à encaisser les coups"
-},
-{
 "w": "avenir",
 "x": "ne croyait plus en moi ni en l'avenir"
 },
 {
 "w": "combat",
 "x": "Vos combat m'ont appris à encaisser les coups"
-},
-{
-"w": "connaître",
-"x": "On n'se connaît pas mais vous m'avez tellement"
-},
-{
-"w": "croiser",
-"x": "Croisé ce héros malgré lui qui veut sauver"
 },
 {
 "w": "déranger",
@@ -15457,10 +11734,6 @@
 },
 {
 "w": "espoir",
-"x": "mot, un sourire, une histoire et l'espoir fleuri"
-},
-{
-"w": "fleurir",
 "x": "mot, un sourire, une histoire et l'espoir fleuri"
 },
 {
@@ -15487,23 +11760,11 @@
 "x": "Bébé là j'ai envie d'faire le dingue, fais-moi"
 },
 {
-"w": "croiser",
-"x": "quelque chose, j't'ai déjà croisé dans la ville"
-},
-{
-"w": "déranger",
-"x": "Est-ce que ça t'dérange si j'conduis vite ou"
-},
-{
 "w": "descendre",
 "x": "seule que j'laisserais me descendre à petit feux"
 },
 {
 "w": "fumée",
-"x": "J'serai à l'hôtel, dans un nuage de fumée"
-},
-{
-"w": "fumer",
 "x": "J'serai à l'hôtel, dans un nuage de fumée"
 },
 {
@@ -15550,10 +11811,6 @@
 "x": "Y avait pas d'image, y avait pas d'couleur"
 },
 {
-"w": "écrire",
-"x": "Oui, c'est écrit, c'était dit"
-},
-{
 "w": "maison",
 "x": "Y avait pas d'maison, y avait pas l'bonheur"
 },
@@ -15569,16 +11826,8 @@
 "year": 2019,
 "words": [
 {
-"w": "abandonner",
-"x": "si tu meurs de soif toi, on t'abandonne"
-},
-{
 "w": "comprendre",
 "x": "la mer, ils rajoutent de l'eau, va comprendre"
-},
-{
-"w": "enlever",
-"x": "Et enlèvent à ceux qu'en ont pas"
 },
 {
 "w": "heureusement",
@@ -15597,14 +11846,6 @@
 "x": "Parce que j'étais pauvre comme papa"
 },
 {
-"w": "quitter",
-"x": "Donc j'ai quitté mon village"
-},
-{
-"w": "remplacer",
-"x": "Et tes cauchemars remplaceront tes rêves"
-},
-{
 "w": "village",
 "x": "Donc j'ai quitté mon village"
 }
@@ -15620,14 +11861,6 @@
 "x": "J'pense à mon avenir qui doucement se dessine"
 },
 {
-"w": "connaître",
-"x": "Bigflo et Oli, tu connais, non"
-},
-{
-"w": "dessiner",
-"x": "J'pense à mon avenir qui doucement se dessine"
-},
-{
 "w": "doucement",
 "x": "J'pense à mon avenir qui doucement se dessine"
 },
@@ -15636,20 +11869,8 @@
 "x": "le même regard quand t'as fini de m'embrasser"
 },
 {
-"w": "endormir",
-"x": "Je m'endors avec mes coups de blues"
-},
-{
 "w": "fenêtre",
 "x": "Par la fenêtre j'attends un signe"
-},
-{
-"w": "regretter",
-"x": "je me réveille, je regrette ah, ah, ah"
-},
-{
-"w": "réveiller",
-"x": "quand je me réveille, je regrette ah, ah"
 },
 {
 "w": "sourire",
@@ -15662,10 +11883,6 @@
 "artist": "Angèle",
 "year": 2019,
 "words": [
-{
-"w": "allumer",
-"x": "Paris s'allume, ce qui m'manque c'est Bruxelles"
-},
 {
 "w": "canapé",
 "x": "Ambiance canapé, télé jusque tard, voilà"
@@ -15716,10 +11933,6 @@
 {
 "w": "nuage",
 "x": "Je drague les nuages"
-},
-{
-"w": "traverser",
-"x": "Je traverse le désert"
 }
 ]
 },
@@ -15741,10 +11954,6 @@
 "x": "À toi mon bébé, à toi ma future"
 },
 {
-"w": "comprendre",
-"x": "à faire de ma vie, compris\" oui, oui"
-},
-{
 "w": "construire",
 "x": "c'est peut-être William qui veut construire une famille"
 },
@@ -15759,10 +11968,6 @@
 {
 "w": "folie",
 "x": "m'aime à la folie, eh, eh eh, eh"
-},
-{
-"w": "jaloux",
-"x": "sais qu'elle est jalouse, j'dois m'barrer en showcase"
 },
 {
 "w": "souffrir",
@@ -15784,10 +11989,6 @@
 "x": "Que sur la photo de mon disque orange"
 },
 {
-"w": "enlever",
-"x": "J'ai enlevé mes bijoux"
-},
-{
 "w": "orange",
 "x": "Que sur la photo de mon disque orange"
 },
@@ -15796,43 +11997,8 @@
 "x": "Que sur la photo de mon disque orange"
 },
 {
-"w": "quitter",
-"x": "Peur que ma chance me quitte"
-},
-{
 "w": "soldat",
 "x": "Ou en bon petit, en bon petit soldat"
-}
-]
-},
-{
-"title": "Oui ou non",
-"artist": "Angèle",
-"year": 2019,
-"words": [
-{
-"w": "écrire",
-"x": "Quand tu m'écris que je suis belle"
-},
-{
-"w": "embrasser",
-"x": "Tu m'embrasses puis tu me laisses"
-},
-{
-"w": "marcher",
-"x": "Demain tu me feras marcher"
-},
-{
-"w": "mensonge",
-"x": "Et finalement c'est des mensonges"
-},
-{
-"w": "mentir",
-"x": "Pourquoi j'me mens à moi-même en croyant c'que"
-},
-{
-"w": "raconter",
-"x": "mens à moi-même en croyant c'que tu m'racontes"
 }
 ]
 },
@@ -15866,40 +12032,12 @@
 "x": "Derrière ta cigarette, dans mon cœur"
 },
 {
-"w": "courir",
-"x": "Alors courons sur le sable"
-},
-{
-"w": "crier",
-"x": "Dans l'amour en criant à l'abordage"
-},
-{
-"w": "découvrir",
-"x": "Ne te découvre pas d'un fil"
-},
-{
-"w": "emporter",
-"x": "L'océan nous emporte"
-},
-{
-"w": "enlever",
-"x": "Enlève tes bas ou tes hauts"
-},
-{
-"w": "essayer",
-"x": "Mais on aura au moins essayé"
-},
-{
 "w": "marin",
 "x": "Marinière, cherche son marin"
 },
 {
 "w": "miroir",
 "x": "Tu rendrais amoureux ton miroir"
-},
-{
-"w": "nager",
-"x": "Quitte à revenir à la nage"
 },
 {
 "w": "naufrage",
@@ -15912,10 +12050,6 @@
 {
 "w": "poisson",
 "x": "Pour donner à bouffer aux poissons"
-},
-{
-"w": "quitter",
-"x": "Quitte à revenir à la nage"
 },
 {
 "w": "sûrement",
@@ -15937,28 +12071,8 @@
 "x": "On essaie de courir alors qu'il faudrait pas"
 },
 {
-"w": "disparaître",
-"x": "Parfois, je disparais"
-},
-{
-"w": "effacer",
-"x": "On efface, on efface"
-},
-{
-"w": "essayer",
-"x": "On essaie de courir alors qu'il faudrait pas"
-},
-{
-"w": "habiller",
-"x": "Je me sens nu, même tout habillé"
-},
-{
 "w": "lumière",
 "x": "Dans la lumière parfois, je disparais"
-},
-{
-"w": "regretter",
-"x": "On regrettera je crois"
 },
 {
 "w": "soulier",
@@ -15966,10 +12080,6 @@
 },
 {
 "w": "sourire",
-"x": "Les voyages, les sourires, ce qu'on a fait"
-},
-{
-"w": "voyager",
 "x": "Les voyages, les sourires, ce qu'on a fait"
 }
 ]
@@ -15988,16 +12098,8 @@
 "x": "Bébé serre-moi fort que j'oublie que c'est le"
 },
 {
-"w": "cacher",
-"x": "loin de moi, une larme cachée dans l'œil"
-},
-{
 "w": "cigarette",
 "x": "Je la regarde enchaîner les cigarettes"
-},
-{
-"w": "couler",
-"x": "Ses larmes coulent en silence, on entend toujours"
 },
 {
 "w": "destin",
@@ -16014,10 +12116,6 @@
 {
 "w": "étouffer",
 "x": "Ne pourrait étouffer le cri de nos phéromones"
-},
-{
-"w": "quitter",
-"x": "Soit je la quitte en lui disant"
 },
 {
 "w": "seconde",
@@ -16040,10 +12138,6 @@
 "x": "pu finir dans le calme et la tendresse"
 },
 {
-"w": "traverser",
-"x": "Son regard me traverse le corps comme une"
-},
-{
 "w": "voiture",
 "x": "dans la même voiture, on fonce vers la"
 }
@@ -16054,14 +12148,6 @@
 "artist": "Hoshi",
 "year": 2020,
 "words": [
-{
-"w": "apprendre",
-"x": "Papa t'inquiète j'ai appris à courir"
-},
-{
-"w": "couler",
-"x": "Au bout du navire, je coule doucement"
-},
 {
 "w": "courir",
 "x": "Papa t'inquiète j'ai appris à courir"
@@ -16109,10 +12195,6 @@
 {
 "w": "placard",
 "x": "Au placard mes sentiments"
-},
-{
-"w": "souffrir",
-"x": "On souffre sans être souffrants"
 }
 ]
 },
@@ -16135,7 +12217,7 @@
 },
 {
 "w": "tromper",
-"x": "bon, tu m'as trompée, maintenant ben, j'vais t'bloquer"
+"x": "Me tromper avec ma cousine mais t'as pas"
 }
 ]
 },
@@ -16144,10 +12226,6 @@
 "artist": "Dadju",
 "year": 2020,
 "words": [
-{
-"w": "comprendre",
-"x": "Comprends qu'on peut pas tout exposer sur nous"
-},
 {
 "w": "éloigner",
 "x": "Pour éloigner les vautours, c'est à nous d'être"
@@ -16167,25 +12245,6 @@
 {
 "w": "ralentir",
 "x": "ai dit de ralentir, je suis pas Bob"
-}
-]
-},
-{
-"title": "Habibi",
-"artist": "Kendji Girac",
-"year": 2020,
-"words": [
-{
-"w": "crier",
-"x": "Là, quand je pleure, quand je crie"
-},
-{
-"w": "pleurer",
-"x": "habibi Là, quand je pleure, quand je crie"
-},
-{
-"w": "quitter",
-"x": "Qu'on se quitte là, mon amour"
 }
 ]
 },
@@ -16223,10 +12282,6 @@
 "x": "IMMT sur le blason, S.E.X.I.O.N dans la maison"
 },
 {
-"w": "marcher",
-"x": "Personne n'a marché sur le croissant lumineux umh"
-},
-{
 "w": "tromper",
 "x": "peux pas me tromper, j'suis en play-back, j'réalise"
 },
@@ -16250,10 +12305,6 @@
 "x": "Dans tes bras pour me guérir"
 },
 {
-"w": "habiller",
-"x": "C'est le froid qui habille"
-},
-{
 "w": "maison",
 "x": "Les toits des maisons"
 },
@@ -16269,36 +12320,12 @@
 "year": 2020,
 "words": [
 {
-"w": "accrocher",
-"x": "Ne t'accroche pas si fort si tu doutes"
-},
-{
-"w": "allumer",
-"x": "\"Ça s'allume d'un coup et ça éclaire le"
-},
-{
 "w": "allumette",
 "x": "on a craqué l'allumette pour l'étincelle de nos"
 },
 {
-"w": "avancer",
-"x": "Si j'avance avec toi"
-},
-{
 "w": "blessure",
 "x": "Mes blessures sont d'hier"
-},
-{
-"w": "briller",
-"x": "ça illumine, ça brille, ça réchauffe, ça pique"
-},
-{
-"w": "brûler",
-"x": "a oublié qu'au final, le feu ça brûle"
-},
-{
-"w": "essayer",
-"x": "Alors essaie de voir en moi que"
 },
 {
 "w": "étincelle",
@@ -16313,20 +12340,8 @@
 "x": "est fort, il nous rend vulnérables et fragiles"
 },
 {
-"w": "profond",
-"x": "bien que les fêlures sont profondes en moi"
-},
-{
 "w": "quitter",
 "x": "Ne me laisse pas te quitter"
-},
-{
-"w": "raconter",
-"x": "Ne me raconte pas d'histoires"
-},
-{
-"w": "réchauffer",
-"x": "ça brille, ça réchauffe, ça pique les yeux\""
 }
 ]
 },
@@ -16348,10 +12363,6 @@
 "x": "Le train qui mène au paradis"
 },
 {
-"w": "pleurer",
-"x": "J'en ai pleuré pendant des siècles"
-},
-{
 "w": "siècle",
 "x": "J'en ai pleuré pendant des siècles"
 }
@@ -16362,10 +12373,6 @@
 "artist": "Suzane",
 "year": 2020,
 "words": [
-{
-"w": "allumer",
-"x": "T'allumes l'ordi, t'as un message instantané"
-},
 {
 "w": "amoureux",
 "x": "j'ai vu ton profil, j'suis tombé direct amoureux"
@@ -16383,16 +12390,8 @@
 "x": "Et t'es pas célibataire"
 },
 {
-"w": "connaître",
-"x": "Ça fait longtemps qu'on se connaît"
-},
-{
 "w": "couloir",
 "x": "Marche dans l'couloir d'à-côté"
-},
-{
-"w": "courir",
-"x": "T'es une pouffe, c'est devenu courant"
 },
 {
 "w": "dangereux",
@@ -16409,10 +12408,6 @@
 {
 "w": "jaloux",
 "x": "Tu sais, moi j'suis pas jaloux"
-},
-{
-"w": "marcher",
-"x": "Marche dans l'couloir d'à-côté"
 },
 {
 "w": "méchant",
@@ -16477,20 +12472,12 @@
 "x": "les centimes pour s'acheter une couille de mammouth"
 },
 {
-"w": "boire",
-"x": "Elle buvait un Yop devant Code Lyoko"
-},
-{
 "w": "brûler",
 "x": "Brûler les fils de son scoubidou ma-i-a hi"
 },
 {
-"w": "comprendre",
-"x": "Personne comprenait mais tout l'monde chantait"
-},
-{
 "w": "connaître",
-"x": "Bientôt quarante piges, j'ai connu Zelda"
+"x": "les moins d'vingt ans ne peuvent pas connaître"
 },
 {
 "w": "cuisine",
@@ -16499,14 +12486,6 @@
 {
 "w": "dormir",
 "x": "Ma génération, elle voudrait dormir, elle est épuisée"
-},
-{
-"w": "écrire",
-"x": "Elle écrivait des trucs au Blanco sur l'Eastpak"
-},
-{
-"w": "grandir",
-"x": "Elle a grandi, elle s'en branle du regard"
 },
 {
 "w": "nostalgique",
@@ -16519,25 +12498,6 @@
 {
 "w": "réussir",
 "x": "Réussir ses partiels sans les réviser"
-}
-]
-},
-{
-"title": "Je sais pas danser",
-"artist": "Pomme",
-"year": 2021,
-"words": [
-{
-"w": "brûler",
-"x": "Quand les lumières brûlent tout"
-},
-{
-"w": "découvrir",
-"x": "Je ne veux pas me découvrir"
-},
-{
-"w": "lumière",
-"x": "Quand les lumières brûlent tout"
 }
 ]
 },
@@ -16559,28 +12519,12 @@
 "x": "qu'aura changé, c'est peut-être le prix du blouson"
 },
 {
-"w": "connaître",
-"x": "plans trop juteux, dehors tu connais, connais, ouais"
-},
-{
-"w": "croiser",
-"x": "parle mal d'dos, c'est mieux qu'on s'croise as-p"
-},
-{
 "w": "destin",
 "x": "Tout ça, c'est l'destin"
 },
 {
 "w": "dormir",
 "x": "J'm'en irais dormir sur les Champs-Élysées, là où"
-},
-{
-"w": "endormir",
-"x": "n'me suis jamais endormi un soir de ma"
-},
-{
-"w": "éteindre",
-"x": "nique mon cardio, j't'éteins ce soir j't'éteins, direct"
 },
 {
 "w": "méchant",
@@ -16598,16 +12542,8 @@
 "x": "basculer dans les extrêmes, Allumer l'incendie, tout enflammer"
 },
 {
-"w": "apprendre",
-"x": "L'école t'apprend seulement l'individualisme"
-},
-{
 "w": "artiste",
 "x": "Voilà c'qu'on a quand on censure les artistes"
-},
-{
-"w": "avancer",
-"x": "Rien n'avance jamais, nombreux s'radicalisent"
 },
 {
 "w": "avenir",
@@ -16618,16 +12554,8 @@
 "x": "l'avant dans un avion qui va droit vers"
 },
 {
-"w": "cacher",
-"x": "pas gérer nos émotions donc on les cache"
-},
-{
 "w": "confiance",
 "x": "La confiance est morte en même temps qu'le"
-},
-{
-"w": "connaître",
-"x": "s'voit clairement qu'on n'a pas connu la guerre"
 },
 {
 "w": "coupable",
@@ -16644,10 +12572,6 @@
 {
 "w": "école",
 "x": "L'école t'apprend seulement l'individualisme"
-},
-{
-"w": "effacer",
-"x": "s'pardonne jamais dans un monde où rien s'efface"
 },
 {
 "w": "étranger",
@@ -16671,11 +12595,7 @@
 },
 {
 "w": "nourrir",
-"x": "Nourris aux jugements, nourris aux clichés"
-},
-{
-"w": "pardonner",
-"x": "On s'pardonne jamais dans un monde où rien"
+"x": "Alors qu'on sait même pas s'nourrir, on s'bousille"
 },
 {
 "w": "réfléchir",
@@ -16688,10 +12608,6 @@
 {
 "w": "sensible",
 "x": "Tout est sensible sensible"
-},
-{
-"w": "souffrir",
-"x": "reste du monde souffre pour qu'on vive bien"
 },
 {
 "w": "survivre",
@@ -16718,10 +12634,6 @@
 "words": [
 {
 "w": "chagrin",
-"x": "Les statues d'airain coulent dans leur chagrin"
-},
-{
-"w": "couler",
 "x": "Les statues d'airain coulent dans leur chagrin"
 },
 {
@@ -16760,10 +12672,6 @@
 "year": 2021,
 "words": [
 {
-"w": "amoureux",
-"x": "Je reste amoureuse d'une idée qui s'éteint"
-},
-{
 "w": "beauté",
 "x": "ton cul et le grain de beauté perdu"
 },
@@ -16774,14 +12682,6 @@
 {
 "w": "cruel",
 "x": "Épier ton bonheur me le rend moins cruel"
-},
-{
-"w": "éteindre",
-"x": "Je reste amoureuse d'une idée qui s'éteint"
-},
-{
-"w": "inventer",
-"x": "Est-ce mon pauvre cœur qui a tout inventé"
 },
 {
 "w": "mélodie",
@@ -16800,10 +12700,6 @@
 "x": "Puis, je t'imagine jouer sur ton piano"
 },
 {
-"w": "retenir",
-"x": "te le laisse mais je retiens en laisse"
-},
-{
 "w": "souvenir",
 "x": "Le souvenir ému de ton corps nu"
 }
@@ -16814,14 +12710,6 @@
 "artist": "Amir",
 "year": 2021,
 "words": [
-{
-"w": "amuser",
-"x": "Mais ça m'amuse, ma muse"
-},
-{
-"w": "apprendre",
-"x": "J'apprendrai à compter jusqu'à toujours"
-},
 {
 "w": "étoile",
 "x": "Je rallumerai les étoiles autour"
@@ -16857,10 +12745,6 @@
 {
 "w": "tempête",
 "x": "D'avoir laissé dans mes tempêtes"
-},
-{
-"w": "voler",
-"x": "Mais ma pudeur, tu l'as volée"
 }
 ]
 },
@@ -16874,10 +12758,6 @@
 "x": "Pilotes d'avion ou infirmières"
 },
 {
-"w": "connaître",
-"x": "Si tu n'me connais pas"
-},
-{
 "w": "franchement",
 "x": "Trois heures que j'attends, franchement"
 },
@@ -16888,29 +12768,6 @@
 {
 "w": "pilote",
 "x": "Pilotes d'avion ou infirmières"
-},
-{
-"w": "souffrir",
-"x": "tous ceux qui souffrent de peines de cœur"
-}
-]
-},
-{
-"title": "Voilà",
-"artist": "Barbara Pravi",
-"year": 2021,
-"words": [
-{
-"w": "écrire",
-"x": "c'que j'veux c'est écrire des histoires qui arrivent"
-},
-{
-"w": "silence",
-"x": "voilà dans le bruit et dans le silence"
-},
-{
-"w": "supplier",
-"x": "Ne partez pas, j'vous en supplie restez longtemps"
 }
 ]
 },
@@ -16920,24 +12777,8 @@
 "year": 2022,
 "words": [
 {
-"w": "acheter",
-"x": "On achète, on revend, on arrête, on reprend"
-},
-{
-"w": "connaître",
-"x": "Hey, pourquoi j't'ai pas connue avant"
-},
-{
 "w": "doré",
 "x": "J'ai fumé ton doré, mais j'attends l'effet"
-},
-{
-"w": "fumer",
-"x": "J'ai fumé ton doré, mais j'attends l'effet"
-},
-{
-"w": "rouler",
-"x": "J'me roule un grr pour me calmer les"
 },
 {
 "w": "sûrement",
@@ -16959,23 +12800,11 @@
 "x": "L'angoisse me fait la guerre et part en"
 },
 {
-"w": "apprendre",
-"x": "Et j'apprendrai toutes les vertus"
-},
-{
-"w": "écrire",
-"x": "J'rappe, je chante, j'produis, j'écris pour les gens"
-},
-{
 "w": "enfer",
 "x": "un ange en enfer, j'oublie mon nom, eh-eh"
 },
 {
 "w": "fumée",
-"x": "me fait la guerre et part en fumée"
-},
-{
-"w": "fumer",
 "x": "me fait la guerre et part en fumée"
 },
 {
@@ -16990,28 +12819,12 @@
 "year": 2022,
 "words": [
 {
-"w": "apprendre",
-"x": "On n'te l'avait donc jamais appris"
-},
-{
 "w": "héros",
 "x": "C'est un héros"
 },
 {
-"w": "nourrir",
-"x": "Alors qu'c'est moi qui les nourris"
-},
-{
 "w": "papier",
 "x": "Reprends tes papiers et c'qu'il te reste de"
-},
-{
-"w": "pardonner",
-"x": "Pardonne leur bêtise"
-},
-{
-"w": "parfait",
-"x": "je sais, c'est vrai qu'elle n'est pas parfaite"
 },
 {
 "w": "pauvre",
@@ -17060,24 +12873,12 @@
 "x": "Souvent j'suis tombé amoureux, mais pour une fois"
 },
 {
-"w": "boire",
-"x": "On boit des bières, on fume des joints"
-},
-{
 "w": "chaussure",
 "x": "de bourge, normal, mes chaussures coûte une blinde"
 },
 {
 "w": "collège",
 "x": "J'rentre au collège, on m'traite de bourge, normal"
-},
-{
-"w": "comprendre",
-"x": "guerre froide, on s'comprend plus, donc j'dis plus"
-},
-{
-"w": "descendre",
-"x": "J'descends les marches, la peur au ventre, pour"
 },
 {
 "w": "essayer",
@@ -17092,14 +12893,6 @@
 "x": "j'passe par la fenêtre pour rejoindre les autres"
 },
 {
-"w": "fumer",
-"x": "des bières, on fume des joints, et j'raconte"
-},
-{
-"w": "habiller",
-"x": "j'suis fan de basket, j'm'habille en petit Américain"
-},
-{
 "w": "héros",
 "x": "Mon père, mon héros, m'a offert les Jordan"
 },
@@ -17110,10 +12903,6 @@
 {
 "w": "maîtresse",
 "x": "de maternelle, c'est même la maîtresse d'à côté"
-},
-{
-"w": "marcher",
-"x": "J'descends les marches, la peur au ventre, pour"
 },
 {
 "w": "mariage",
@@ -17128,20 +12917,8 @@
 "x": "en arrière que l'odeur de la pâte à"
 },
 {
-"w": "offrir",
-"x": "mon héros, m'a offert les Jordan huit avec"
-},
-{
 "w": "paradis",
 "x": "en l'air, il est au paradis des profs"
-},
-{
-"w": "raconter",
-"x": "des joints, et j'raconte tout ça dans mes"
-},
-{
-"w": "traîner",
-"x": "Kids en boucle, j'traîne avec des gars comme"
 },
 {
 "w": "univers",
@@ -17155,16 +12932,8 @@
 "year": 2022,
 "words": [
 {
-"w": "accrocher",
-"x": "Crochée, accrochée Tu m'as aimée"
-},
-{
 "w": "aventure",
 "x": "Nos cœurs à l'aventure"
-},
-{
-"w": "écrire",
-"x": "C'est écrit comme à la craie"
 },
 {
 "w": "marcher",
@@ -17220,56 +12989,10 @@
 ]
 },
 {
-"title": "Aspiration",
-"artist": "Zaho de Sagazan",
-"year": 2023,
-"words": [
-{
-"w": "caresse",
-"x": "Madame caresse la démence"
-},
-{
-"w": "caresser",
-"x": "Madame caresse la démence"
-},
-{
-"w": "cigarette",
-"x": "Dernière cigarette Dernière cigarette"
-},
-{
-"w": "recommencer",
-"x": "Et la spirale recommence"
-}
-]
-},
-{
-"title": "Doudou",
-"artist": "Aya Nakamura",
-"year": 2023,
-"words": [
-{
-"w": "avenir",
-"x": "En moi, tu pourrais voir nos projets, l'avenir"
-},
-{
-"w": "brûler",
-"x": "Mais nous brûler les ailes, il faudrait éviter"
-},
-{
-"w": "mentir",
-"x": "Tu me mens beaucoup"
-}
-]
-},
-{
 "title": "La symphonie des éclairs",
 "artist": "Zaho de Sagazan",
 "year": 2023,
 "words": [
-{
-"w": "crier",
-"x": "Qu'en criant tout bas, pas faute d'essayer"
-},
 {
 "w": "échapper",
 "x": "Que des mélodies pouvaient s'échapper du vent"
@@ -17285,10 +13008,6 @@
 {
 "w": "franchement",
 "x": "Qui pourrait l'aimer franchement"
-},
-{
-"w": "grandir",
-"x": "En grandissant, rien ne s'est calmé"
 },
 {
 "w": "lumière",
@@ -17329,10 +13048,6 @@
 {
 "w": "tendre",
 "x": "Dès sa plus tendre enfance"
-},
-{
-"w": "traverser",
-"x": "Je traverserais les nuages comme le fait la"
 }
 ]
 },
@@ -17342,24 +13057,12 @@
 "year": 2023,
 "words": [
 {
-"w": "apprendre",
-"x": "M'apprends rien, j'connais mes devoirs, j'ai tout vu"
-},
-{
 "w": "avenir",
 "x": "j'entends qu'ils disent \"l'avenir est à nous\" oh"
 },
 {
-"w": "connaître",
-"x": "M'apprends rien, j'connais mes devoirs, j'ai tout vu"
-},
-{
 "w": "couler",
 "x": "On va les attendre, pas faire couler l'sang"
-},
-{
-"w": "dormir",
-"x": "On vit, on dort la noche"
 },
 {
 "w": "doucement",
@@ -17386,20 +13089,12 @@
 "x": "L'espace, sur une autre planète, j'te ramène, là"
 },
 {
-"w": "quitter",
-"x": "On a quitté la table, ils ont fait"
-},
-{
 "w": "recommencer",
 "x": "Le sable tombe, recommencer, c'est mort"
 },
 {
 "w": "regret",
 "x": "l'temps pour les regrets, y a pas d'retour"
-},
-{
-"w": "rigoler",
-"x": "a que Dieu qu'j'adore, un selfie et j'rigole"
 }
 ]
 },
@@ -17432,14 +13127,6 @@
 "year": 2023,
 "words": [
 {
-"w": "emmener",
-"x": "Allez viens, je t'emmène loin"
-},
-{
-"w": "éteindre",
-"x": "J'éteindrai le chaos, tu seras ma femme"
-},
-{
 "w": "étouffer",
 "x": "J'entendrai les bravos, étouffer les flammes"
 },
@@ -17462,10 +13149,6 @@
 "artist": "Vianney",
 "year": 2023,
 "words": [
-{
-"w": "croiser",
-"x": "T'avais pas non plus croisé ma vie"
-},
 {
 "w": "mentir",
 "x": "On fera mentir l'époque, on va quitter Paris"
@@ -17490,24 +13173,8 @@
 "year": 2023,
 "words": [
 {
-"w": "amoureux",
-"x": "Et j'veux te voir tomber amoureuse"
-},
-{
-"w": "apprendre",
-"x": "Et j'apprends tous les jours à devenir douce"
-},
-{
-"w": "comprendre",
-"x": "Il faut qu'tu saches que te comprends"
-},
-{
 "w": "croiser",
 "x": "sais qu'c'est pas simple de croiser les miroirs"
-},
-{
-"w": "espérer",
-"x": "Maintenant ce que j'espère de tout mon cœur"
 },
 {
 "w": "fragile",
@@ -17516,10 +13183,6 @@
 {
 "w": "grandir",
 "x": "Que grandir parfois, ça prend du temps"
-},
-{
-"w": "heureux",
-"x": "Tu sais, je veux que tu sois heureuse"
 },
 {
 "w": "miroir",
@@ -17541,14 +13204,6 @@
 "year": 2023,
 "words": [
 {
-"w": "avancer",
-"x": "Nous allons bloquer l'avancée des Perses sur la"
-},
-{
-"w": "brûler",
-"x": "Sparte brûlera! Ses hommes périront au combat"
-},
-{
 "w": "cheval",
 "x": "Cheval de Troie sans talon d'Achille"
 },
@@ -17557,24 +13212,8 @@
 "x": "Ses hommes périront au combat"
 },
 {
-"w": "comprendre",
-"x": "La population ne comprend pas"
-},
-{
-"w": "connaître",
-"x": "J'connais des anciens tellement vieux qu'tu tousses quand"
-},
-{
-"w": "couler",
-"x": "J'coule dans leurs veines à la Pemberton"
-},
-{
 "w": "courir",
 "x": "Courir comme Gotabaya Rajapaksa"
-},
-{
-"w": "croiser",
-"x": "J'croise une meute de paparazzis"
 },
 {
 "w": "dangereux",
@@ -17605,10 +13244,6 @@
 "x": "Je vois les jardins suspendus de Babylone"
 },
 {
-"w": "marcher",
-"x": "Ça marche pour moi, ouais, les sons cartonnent"
-},
-{
 "w": "musique",
 "x": "Le sport, la musique, on est bons qu'à"
 },
@@ -17617,16 +13252,8 @@
 "x": "Et vu l'odeur, j'suis à Dol Guldur"
 },
 {
-"w": "ouvrir",
-"x": "J'ouvre le bouquin au hasard"
-},
-{
 "w": "paradis",
 "x": "J'comprends bien qu'c'est pas l'paradis"
-},
-{
-"w": "pardonner",
-"x": "J'pense qu'à ma gueule, que Dieu m'pardonne"
 },
 {
 "w": "parking",
@@ -17641,16 +13268,8 @@
 "x": "Sombre dessin, à l'aquarelle"
 },
 {
-"w": "souffrir",
-"x": "On a souffert, on a galéré"
-},
-{
 "w": "téléphone",
 "x": "C'est l'téléphone en train de vibrer"
-},
-{
-"w": "tromper",
-"x": "pas mon cœur qui bat, tu te trompes"
 },
 {
 "w": "vendredi",
@@ -17677,7 +13296,7 @@
 },
 {
 "w": "sauter",
-"x": "J'sautais dans les couacs comme un subterfuge"
+"x": "Sauter dans les flaques ça faisait des ratures"
 },
 {
 "w": "visage",
@@ -17718,10 +13337,6 @@
 "x": "On pourrait s'enfuir"
 },
 {
-"w": "espérer",
-"x": "J'espère que tu vas me dire"
-},
-{
 "w": "heureux",
 "x": "tu savais déjà, mais tu me voyais heureux"
 },
@@ -17744,33 +13359,6 @@
 {
 "w": "souvenir",
 "x": "un peu de voyages et des souvenirs heureux"
-},
-{
-"w": "traverser",
-"x": "J'ai parcouru le monde, j'ai traversé les années"
-},
-{
-"w": "voyager",
-"x": "un peu de voyages et des souvenirs heureux"
-}
-]
-},
-{
-"title": "Ciel",
-"artist": "Gims",
-"year": 2024,
-"words": [
-{
-"w": "découvrir",
-"x": "J'ai fait un cauchemar, j'étais à découvert"
-},
-{
-"w": "galère",
-"x": "me suis partout et même dans mes galères"
-},
-{
-"w": "mentir",
-"x": "J't'ai menti le jour où on regardait la"
 }
 ]
 },
@@ -17779,10 +13367,6 @@
 "artist": "Mentissa",
 "year": 2024,
 "words": [
-{
-"w": "effacer",
-"x": "Envolée, mon enfance, mais jamais rien n'efface"
-},
 {
 "w": "enfance",
 "x": "Envolée, mon enfance, mais jamais rien n'efface"
@@ -17858,14 +13442,6 @@
 "year": 2024,
 "words": [
 {
-"w": "comprendre",
-"x": "Je le promets, j'ai compris"
-},
-{
-"w": "déranger",
-"x": "Désolé si j'te dérange"
-},
-{
 "w": "espoir",
 "x": "Remplis d'espoir Je t'attendrai"
 },
@@ -17876,14 +13452,6 @@
 {
 "w": "océan",
 "x": "Un océan dans le feu"
-},
-{
-"w": "recommencer",
-"x": "Mais c'est toujours la même fin qui recommence"
-},
-{
-"w": "supplier",
-"x": "Fais-le pour nous, je t'en supplie"
 }
 ]
 },
@@ -17898,23 +13466,15 @@
 },
 {
 "w": "apprendre",
-"x": "je marche parce que j'apprends quand je marche"
+"x": "je voudrais leur apprendre à être heureux avant"
 },
 {
 "w": "avancer",
-"x": "Parce que j'avance quand je marche"
+"x": "Avancer, se rassembler, sans flancher enjamber"
 },
 {
 "w": "blessure",
 "x": "qu'on parle des blessures faites par le regard"
-},
-{
-"w": "briller",
-"x": "leur apprendre à être heureux avant d'être brillant"
-},
-{
-"w": "comprendre",
-"x": "vieillit, moins on comprend les gens qui nous"
 },
 {
 "w": "courir",
@@ -17945,6 +13505,10 @@
 "x": "moitié des gens malheureux sur cette terre le"
 },
 {
+"w": "marcher",
+"x": "J'vais courir, j'vais marcher, j'vais sourire"
+},
+{
 "w": "musique",
 "x": "Dans ce cas-là tant mieux pour la musique"
 },
@@ -17963,10 +13527,6 @@
 {
 "w": "sourire",
 "x": "J'vais courir, j'vais marcher, j'vais sourire"
-},
-{
-"w": "vieillir",
-"x": "Plus on vieillit, moins on comprend tout court"
 }
 ]
 },
@@ -17996,10 +13556,6 @@
 "x": "Pour faire pleurer les gens dans les voitures"
 },
 {
-"w": "raconter",
-"x": "Je me raconte des histoires pour m'endormir"
-},
-{
 "w": "sourire",
 "x": "Pour endormir ma peine et pour sourire"
 },
@@ -18010,10 +13566,6 @@
 {
 "w": "voiture",
 "x": "Parfois je pense à toi dans les voitures"
-},
-{
-"w": "voyager",
-"x": "Le pire, c'est les voyages, c'est d'aventure"
 }
 ]
 },
@@ -18022,10 +13574,6 @@
 "artist": "Héléna",
 "year": 2024,
 "words": [
-{
-"w": "accrocher",
-"x": "comme un mauvais diable accroché à ma peau"
-},
 {
 "w": "cacher",
 "x": "Non, j'vais pas cacher mes poignées gonflées par"
@@ -18124,20 +13672,12 @@
 "year": 2025,
 "words": [
 {
-"w": "couler",
-"x": "Avec toi, ça coule de source avec moi"
-},
-{
 "w": "méchant",
 "x": "Ce moment, c'est trop méchant, oh my God"
 },
 {
-"w": "pleurer",
-"x": "quand il est loin, mon âme pleure ouais"
-},
-{
 "w": "sauter",
-"x": "Il sauterait pour moi dans tous les cas"
+"x": "aime ma pussy, à tout moment j'peux sauter"
 },
 {
 "w": "unique",
@@ -18181,10 +13721,6 @@
 {
 "w": "promesse",
 "x": "Ces nuits où les promesses se tissent"
-},
-{
-"w": "recommencer",
-"x": "Tout recommencera au printemps"
 }
 ]
 },
@@ -18193,14 +13729,6 @@
 "artist": "Héléna",
 "year": 2025,
 "words": [
-{
-"w": "apprendre",
-"x": "Mais moi, j'apprends les lois de l'amour"
-},
-{
-"w": "connaître",
-"x": "Et j'y connais rien"
-},
 {
 "w": "heureux",
 "x": "Qu'il est jamais heureux avec moi"
@@ -18233,20 +13761,8 @@
 "x": "Pour aller mieux, pour avancer"
 },
 {
-"w": "connaître",
-"x": "T'esquives mais je connais le sujet"
-},
-{
-"w": "disparaître",
-"x": "Il ne disparaît pas, on sera mille à"
-},
-{
 "w": "douleur",
 "x": "une trêve quand la douleur se fait sentir"
-},
-{
-"w": "éteindre",
-"x": "si la lumière s'éteint, on la rallumera demain"
 },
 {
 "w": "lumière",
@@ -18255,10 +13771,6 @@
 {
 "w": "montagne",
 "x": "Qu'on a des montagnes à monter"
-},
-{
-"w": "respirer",
-"x": "Respire l'amour autour de toi"
 },
 {
 "w": "retenir",
@@ -18280,6 +13792,10 @@
 "x": "Je te sourirai, sans larmes et sans prières"
 },
 {
+"w": "recommencer",
+"x": "Pour tout recommencer, en quelques pas de danse"
+},
+{
 "w": "seconde",
 "x": "Tu danseras sur mes secondes"
 },
@@ -18296,10 +13812,6 @@
 "words": [
 {
 "w": "bébé",
-"x": "Mon bébé, tu m'connais, j'fais ça pour te"
-},
-{
-"w": "connaître",
 "x": "Mon bébé, tu m'connais, j'fais ça pour te"
 },
 {

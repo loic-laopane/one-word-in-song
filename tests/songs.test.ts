@@ -54,25 +54,35 @@ describe('construction des cartes', () => {
     expect(cards[0].answers.map((a) => a.title)).toEqual(['Deux', 'Trois', 'Un']);
     expect(cards[0].difficulty).toBe(3);
   });
-  it('reconnaît pluriels, féminins et formes irrégulières', () => {
+  it('reconnaît le singulier, le pluriel et le féminin qui se prononce pareil', () => {
     expect(isFormOf('larmes', 'larme')).toBe(true);
     expect(isFormOf("l'amour", 'amour')).toBe(true);
-    expect(isFormOf('belle', 'beau')).toBe(true);
-    expect(isFormOf('rêvais', 'rêver')).toBe(true);
+    expect(isFormOf('beaux', 'beau')).toBe(true);
+    expect(isFormOf('yeux', 'oeil')).toBe(true);
     expect(isFormOf('journaux', 'journal')).toBe(true);
+    expect(isFormOf('dorée', 'doré')).toBe(true);
+    expect(isFormOf('éternelles', 'éternel')).toBe(true);
+    expect(isFormOf('belle', 'beau')).toBe(false); // ne se prononce pas pareil
+    expect(isFormOf('heureuse', 'heureux')).toBe(false);
+    expect(isFormOf('parfaite', 'parfait')).toBe(false);
     expect(isFormOf('vieux', 'vie')).toBe(false);
     expect(highlight('elle a fait de ma vie des cocottes en papier', 'papier')).toContain('<mark>papier</mark>');
   });
 });
 
 describe('formes des mots du catalogue', () => {
-  it('ne coupe la terminaison que des verbes', () => {
+  it('un verbe ne compte qu’à l’infinitif', () => {
+    expect(isFormOf('essayer', 'essayer')).toBe(true);
+    expect(isFormOf('essaie', 'essayer')).toBe(false);
+    expect(isFormOf('essayons', 'essayer')).toBe(false);
+    expect(isFormOf('rêvais', 'rêver')).toBe(false);
+    expect(isFormOf('grandissaient', 'grandir')).toBe(false);
+    expect(isFormOf('mens', 'mentir')).toBe(false);
+    expect(isFormOf("d'avancer", 'avancer')).toBe(true);
+  });
+  it('pas de mot voisin', () => {
     expect(isFormOf('aventure', 'avenir')).toBe(false);
-    expect(isFormOf('avenir', 'avenir')).toBe(true);
     expect(isFormOf('oreille', 'oreiller')).toBe(false);
     expect(isFormOf('mensonge', 'mentir')).toBe(false);
-    expect(isFormOf('mens', 'mentir')).toBe(true);
-    expect(isFormOf('grandissaient', 'grandir')).toBe(true);
-    expect(isFormOf('avançait', 'avancer')).toBe(true);
   });
 });
