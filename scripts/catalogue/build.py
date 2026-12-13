@@ -147,7 +147,7 @@ def main():
                     cand = (clean, count[line], -abs(i - len(toks) / 2), x)
                     if w not in found or cand[:3] > found[w][:3]: found[w] = cand
         words = [{'w': w, 'x': c[3]} for w, c in sorted(found.items(), key=lambda kv: norm(kv[0]))]
-        if len(words) < 4:
+        if len(words) < 3:
             rejected.append(f"trop peu de mots ({len(words)}) : {s['artist']} – {s['title']}")
             continue
         songs.append({'title': s['title'], 'artist': s['artist'], 'year': s['year'], 'words': words})

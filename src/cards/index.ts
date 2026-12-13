@@ -64,6 +64,11 @@ const FORMS: Record<string, string[]> = {
   ciel: ['cieux'], aller: ['va', 'vais', 'vont', 'irai', 'ira', 'allons', 'allez', 'allait'],
   boire: ['boit', 'buv', 'boiv', 'bu'], dormir: ['dor'], courir: ['cour'], mourir: ['meur', 'mour'],
   partir: ['part'], ecrire: ['ecri'],
+  connaitre: ['connai', 'connu'], comprendre: ['compren', 'compri'], apprendre: ['appren', 'appri'],
+  essayer: ['essai'], disparaitre: ['dispar', 'disparaiss'], ouvrir: ['ouvert'], offrir: ['offert'], decouvrir: ['decouvert'],
+  souffrir: ['souffert'], eteindre: ['etein', 'eteign'], atteindre: ['attein', 'atteign'], mentir: ['mens'],
+  endormir: ['endor'], retenir: ['retien'], construire: ['construi'], detruire: ['detrui'], seduire: ['sedui'],
+  survivre: ['surviv', 'survecu'], enfuir: ['enfui', 'enfuy'],
 };
 
 /** Débuts de mot qui montrent la présence du mot dans les paroles (pluriel, féminin, conjugaison). */
