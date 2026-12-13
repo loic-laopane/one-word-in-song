@@ -43,6 +43,15 @@ export type Action =
   /** `pass` : carte glissée à gauche pendant la recherche, on passe directement à la suivante. */
   | { t: 'finish'; pass?: boolean }
   | { t: 'timeout' }
+  /**
+   * Buzzer : un joueur qui cherche a une réponse. L'hôte complète `by` (qui a buzzé) et `ms` (temps
+   * restant sur la carte, figé pendant la réponse) : tout le monde se cale dessus.
+   */
+  | { t: 'buzz'; by?: string; ms?: number }
+  /** Celui qui tire juge la réponse (la chanson trouvée, ou hors liste) ; `timeout` : temps de réponse écoulé (hôte). */
+  | { t: 'judge'; ok: boolean; song?: string; extra?: boolean; timeout?: boolean }
+  /** Celui qui tire relance le chrono après sa décision (décompte 3, 2, 1 pour tout le monde). */
+  | { t: 'resume' }
   | { t: 'next' }
   | { t: 'nextTeam' }
   | { t: 'end' };
@@ -53,6 +62,12 @@ export interface UiSync {
   awaitDraw: boolean;
   /** Temps restant sur la carte en cours (ms), s'il y en a une. */
   remainingMs: number | null;
+  /** Buzzer : temps restant pour répondre (ms). */
+  answerMs?: number | null;
+  /** Buzzer : temps de pénalité restant de celui qui s'est trompé (ms). */
+  lockMs?: number | null;
+  /** Buzzer : le chrono reprend dans (ms) ; on ne peut pas buzzer d'ici là. */
+  resumeMs?: number | null;
 }
 
 export interface Snapshot { lobby: Lobby; game: Game | null; ui: UiSync }
@@ -107,6 +122,10 @@ export function roleOf(lobby: Lobby, game: Game, me: string): Role {
   return drawerOf(lobby, game.team, game.round)?.id === me ? 'drawer' : 'partner';
 }
 
+/** Buzzer : attente imposée à celui qui s'est trompé, et décompte avant que le chrono reprenne. */
+export const LOCK_MS = 10_000;
+export const RESUME_MS = 3_000;
+
 export const MIN_PER_TEAM = 2;
 
 /** Ce qui manque pour lancer : chaque équipe a au moins 2 joueurs, et tout le monde a choisi. */
@@ -140,22 +159,34 @@ export const nextTeamIndex = (game: Game) => (game.team + 1) % game.settings.tea
  * L'hôte accepte-t-il cette action de ce joueur ? Seul celui qui tire joue la carte ; seule l'équipe
  * suivante lance son tour (n'importe qui pour aller au classement final). `start`, `timeout` et `end`
  * ne viennent que de l'hôte.
+ * Buzzer : ceux qui cherchent buzzent ; pendant une réponse, celui qui tire ne fait que la juger.
  */
 export function allowed(a: Action, from: string, lobby: Lobby, game: Game | null, ui: UiSync): boolean {
   if (!game) return false;
   const drawer = drawerOfGame(lobby, game)?.id === from;
   const solo = Boolean(game.players);
+  const answering = game.buzz?.state === 'answer';
   switch (a.t) {
     case 'draw': return drawer && (game.phase === 'ready' || (game.phase === 'result' && ui.awaitDraw)) && game.deck.length > 0;
     case 'toggle':
-      if (!drawer || game.phase !== 'card' || typeof a.song !== 'string') return false;
+      if (!drawer || game.phase !== 'card' || typeof a.song !== 'string' || answering) return false;
       // Chacun pour soi : valider une chanson, c'est dire qui l'a trouvée (pas pour l'annuler).
       return !solo || game.found.includes(a.song) || canCredit(game, a.by);
     case 'extra':
-      if (!drawer || game.phase !== 'card' || (a.d !== 1 && a.d !== -1)) return false;
+      if (!drawer || game.phase !== 'card' || (a.d !== 1 && a.d !== -1) || answering) return false;
       if (a.d === -1) return game.extra > 0;
       return !solo || canCredit(game, a.by);
     case 'finish': return drawer && game.phase === 'card';
+    // Seuls ceux qui cherchent buzzent, un à la fois, chrono lancé (pas pendant le décompte de reprise).
+    case 'buzz':
+      return game.phase === 'card' && game.settings.buzzer === true && !game.buzz && roleOf(lobby, game, from) === 'partner'
+        && !(ui.resumeMs ?? 0) && !(game.lock === from && (ui.lockMs ?? 0) > 0);
+    case 'judge':
+      if (!drawer || game.phase !== 'card' || !answering || typeof a.ok !== 'boolean' || a.timeout) return false;
+      if (!a.ok) return true;
+      if (a.extra === true) return true;
+      return typeof a.song === 'string' && !game.found.includes(a.song);
+    case 'resume': return drawer && game.phase === 'card' && (game.buzz?.state === 'ok' || game.buzz?.state === 'wrong');
     case 'next': return drawer && game.phase === 'result' && !ui.awaitDraw;
     case 'nextTeam': {
       if (game.phase !== 'summary') return false;

@@ -3,7 +3,7 @@ import { addSuggestion, buildReport, clearNotes, getNotes, noteOf, REASONS, togg
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import {
-  addExtra, createGame, DEFAULT_SETTINGS, leaders, LIMITS, livePoints, nextTeam, resolveCard, sanitizeSettings, startCard, toggleSong,
+  addExtra, createGame, DEFAULT_SETTINGS, endBuzz, judgeBuzz, leaders, LIMITS, livePoints, nextTeam, resolveCard, sanitizeSettings, startBuzz, startCard, toggleSong,
   type Game, type Outcome, type Settings,
   NOBODY_POINT,
   type Play,
@@ -16,10 +16,10 @@ import { defaultTeamName, freeColor, TEAM_PALETTE, teamColor as paletteColor, ty
 import { normalize } from '../cards/text';
 import { esc, plural } from './html';
 import { buzz, keepAwake, onBack, onPause, setSilent, setVibrations } from '../native';
-import { beep, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound } from './sound';
+import { beep, buzzerSound, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound } from './sound';
 import { getLan, type Addr, type FoundGame } from '../net/lan';
 import {
-  allowed, drawerOfGame, members, newId, nextTeamIndex, roleOf, startProblem,
+  allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, RESUME_MS, roleOf, startProblem,
   type Action, type Lobby, type Role, type Snapshot,
 } from '../net/protocol';
 import { GuestSession, HostSession, type GuestStatus } from '../net/session';
@@ -128,7 +128,13 @@ export function mountApp(root: HTMLElement): void {
     .map((c) => c.id);
   let countdown: Countdown | null = null;
   let outroTimer: number | null = null;
+  /**
+   * Buzzer (multijoueur) : fin du temps de réponse, fin de la pénalité de celui qui s'est trompé, reprise
+   * du chrono (après le décompte 3, 2, 1). Instants `performance.now()` de ce téléphone ; 0 : rien en cours.
+   */
+  const bz = { answerEnd: 0, lockUntil: 0, resumeAt: 0, timer: null as number | null, tick: null as number | null, shown: '' };
   const NEXT_ARROW = '<svg viewBox="0 0 48 24"><path d="M44 12H6M14 4l-8 8 8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const BOLT = '<svg class="bz-bolt" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z" fill="currentColor"/></svg>';
   let screenAwake = false;
 
   root.innerHTML = '<div class="wrap"><main id="view"></main></div>';
@@ -156,6 +162,13 @@ export function mountApp(root: HTMLElement): void {
   function stopTimer() {
     countdown?.stop();
     countdown = null;
+    clearBuzz();
+  }
+
+  function clearBuzz() {
+    if (bz.timer !== null) clearTimeout(bz.timer);
+    if (bz.tick !== null) clearInterval(bz.tick);
+    Object.assign(bz, { answerEnd: 0, lockUntil: 0, resumeAt: 0, timer: null, tick: null, shown: '' });
   }
 
   function render() {
@@ -182,7 +195,7 @@ export function mountApp(root: HTMLElement): void {
 
   /* ---------------- Réglages ---------------- */
 
-  type StepKey = 'perTurn' | 'seconds' | 'deckSize';
+  type StepKey = 'perTurn' | 'seconds' | 'deckSize' | 'answerSeconds';
   const deckNote = (s: Settings) => `Environ ${Math.ceil(s.deckSize / s.teams.length)} par équipe. La partie s'arrête quand le paquet est vide.`;
 
   function stepper(key: StepKey, label: string, value: string, note = '') {
@@ -301,7 +314,17 @@ export function mountApp(root: HTMLElement): void {
   /** Réglages d'une partie (temps, paquet, niveaux) : partie en cours ou valeurs par défaut. */
   function gameOptions(s: Settings): string {
     const solo = state.view === 'lan' && state.lanSolo && !state.game;
-    return `${stepper('perTurn', solo ? 'Cartes par joueur à chaque tour' : 'Cartes par équipe à chaque tour', String(s.perTurn))}
+    const lan = state.view === 'lan' && !state.game;
+    const buzzer = s.buzzer !== false;
+    // Multijoueur : un buzzer sur le téléphone de ceux qui cherchent.
+    const buzzerOpts = lan ? `<div class="field"><span class="label" id="lbl-buzzer">Buzzer</span>
+          <div class="seg" role="radiogroup" aria-labelledby="lbl-buzzer">
+            <button type="button" role="radio" data-buzzer="1" aria-checked="${buzzer}">Avec buzzer</button>
+            <button type="button" role="radio" data-buzzer="0" aria-checked="${!buzzer}">Sans buzzer</button>
+          </div>
+          <span class="note">Ceux qui cherchent ont un buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Une mauvaise réponse, et il attend ${LOCK_MS / 1000} s avant de rebuzzer.</span></div>
+        <div id="bz-opts"${buzzer ? '' : ' hidden'}>${stepper('answerSeconds', 'Temps pour répondre après un buzz', `${s.answerSeconds ?? 10} s`)}</div>` : '';
+    return `${buzzerOpts}${stepper('perTurn', solo ? 'Cartes par joueur à chaque tour' : 'Cartes par équipe à chaque tour', String(s.perTurn))}
         ${stepper('seconds', 'Temps pour trouver des chansons', `${s.seconds} s`, '1 minute par défaut')}
         ${stepper('deckSize', 'Cartes dans la partie', String(s.deckSize), deckNote(s))}
         <div class="field"><span class="label" id="lbl-diff">Cartes à tirer</span>
@@ -318,13 +341,19 @@ export function mountApp(root: HTMLElement): void {
       b.addEventListener('click', () => {
         const key = b.dataset.step as StepKey;
         const dir = Number(b.dataset.dir);
-        const step = key === 'seconds' ? LIMITS.seconds.step : 1;
-        s[key] = Math.min(LIMITS[key].max, Math.max(LIMITS[key].min, s[key] + dir * step));
-        view.querySelector(`#out-${key}`)!.textContent = key === 'seconds' ? `${s.seconds} s` : String(s[key]);
+        const step = key === 'seconds' || key === 'answerSeconds' ? LIMITS[key].step : 1;
+        s[key] = Math.min(LIMITS[key].max, Math.max(LIMITS[key].min, (s[key] ?? 10) + dir * step));
+        view.querySelector(`#out-${key}`)!.textContent = key === 'seconds' || key === 'answerSeconds' ? `${s[key]} s` : String(s[key]);
         if (key === 'deckSize') view.querySelector('#note-deckSize')!.textContent = deckNote(s);
         changed();
       });
     });
+    view.querySelectorAll<HTMLButtonElement>('[data-buzzer]').forEach((b) => b.addEventListener('click', () => {
+      s.buzzer = b.dataset.buzzer === '1';
+      view.querySelectorAll<HTMLButtonElement>('[data-buzzer]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      view.querySelector<HTMLElement>('#bz-opts')!.hidden = !s.buzzer;
+      changed();
+    }));
     const poolNote = () => {
       const ids = poolIds(s);
       const unseen = pile.unseenCount(ids);
@@ -397,6 +426,7 @@ export function mountApp(root: HTMLElement): void {
         </section>
         <ul class="rules">
           ${rules}
+          ${lanMode && s.buzzer !== false ? `<li>Buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Celui qui tire la valide ou la refuse, puis relance le chrono (3, 2, 1… c'est reparti).</li>` : ''}
           <li>Glisse la carte vers la gauche pour passer à la suivante, même avant la fin du temps.</li>
         </ul>
       </div>
@@ -784,7 +814,7 @@ export function mountApp(root: HTMLElement): void {
     return {
       lobby: state.lan!.lobby!,
       game: g,
-      ui: { awaitDraw: state.awaitDraw, remainingMs: g?.phase === 'card' ? countdown?.remaining ?? g.settings.seconds * 1000 : null },
+      ui: { awaitDraw: state.awaitDraw, remainingMs: g?.phase === 'card' ? countdown?.remaining ?? g.settings.seconds * 1000 : null, ...buzzUi() },
     };
   };
 
@@ -841,10 +871,24 @@ export function mountApp(root: HTMLElement): void {
     }
   }
 
+  /** Buzzer : temps restants à transmettre (instantané, règles de l'hôte). */
+  function buzzUi() {
+    const g = state.game;
+    const now = performance.now();
+    const left = (t: number) => (t > now ? Math.round(t - now) : null);
+    return {
+      answerMs: g?.buzz?.state === 'answer' ? Math.max(0, Math.round(bz.answerEnd - now)) : null,
+      lockMs: g?.lock ? left(bz.lockUntil) : null,
+      resumeMs: left(bz.resumeAt),
+    };
+  }
+
   /** Chez l'hôte : action demandée par un joueur (ou par lui-même), acceptée si les règles le permettent. */
   function hostIntent(from: string, a: Action) {
     const lan = state.lan;
-    if (!lan?.host || !lan.lobby || !allowed(a, from, lan.lobby, state.game, { awaitDraw: state.awaitDraw, remainingMs: null })) return;
+    if (!lan?.host || !lan.lobby || !allowed(a, from, lan.lobby, state.game, { awaitDraw: state.awaitDraw, remainingMs: null, ...buzzUi() })) return;
+    // Buzzer : l'hôte dit qui a buzzé, et fige le chrono pour tout le monde au même temps restant.
+    if (a.t === 'buzz') a = { t: 'buzz', by: from, ms: Math.round(countdown?.remaining ?? state.game!.settings.seconds * 1000) };
     lan.host.dispatch(a);
     applyAction(a);
   }
@@ -887,6 +931,14 @@ export function mountApp(root: HTMLElement): void {
         case 'extra': if (g.phase === 'card') { addExtra(g, a.d, a.by); afterScoreChange(g, a.d > 0); } break;
         case 'finish': if (g.phase === 'card') finishCard(g, 'done', a.pass ? drawn : undefined); break;
         case 'timeout': if (g.phase === 'card') finishCard(g, 'timeout'); break;
+        case 'buzz': if (a.by && startBuzz(g, a.by)) onBuzz(g, a.ms); break;
+        case 'judge':
+          if (g.phase === 'card' && g.buzz?.state === 'answer') {
+            judgeBuzz(g, a.ok, { song: a.song, extra: a.extra, timeout: a.timeout });
+            onJudge(g);
+          }
+          break;
+        case 'resume': if (g.phase === 'card' && g.buzz && g.buzz.state !== 'answer') onResume(g, RESUME_MS); break;
         case 'next': if (drawn) swipeToNext(drawn); else { state.awaitDraw = true; render(); } break;
         case 'nextTeam':
           if (outroTimer !== null) { clearTimeout(outroTimer); outroTimer = null; }
@@ -914,9 +966,14 @@ export function mountApp(root: HTMLElement): void {
       const total = g.settings.seconds * 1000;
       const remaining = Math.max(0, Math.min(total, snap.ui.remainingMs ?? total));
       state.secondsLeft = Math.ceil(remaining / 1000);
-      render();
+      // Buzzer : réponse en cours, pénalité, décompte de reprise.
+      const now = performance.now();
+      if (g.buzz?.state === 'answer') armAnswer(g, snap.ui.answerMs ?? (g.settings.answerSeconds ?? 10) * 1000);
+      if (g.lock && snap.ui.lockMs) bz.lockUntil = now + snap.ui.lockMs;
+      if (snap.ui.resumeMs) bz.resumeAt = now + snap.ui.resumeMs;
       countdown = makeCountdown(g, remaining);
-      countdown.start();
+      render();
+      if (!g.buzz && !bz.resumeAt) countdown.start();
     } else {
       render();
     }
@@ -1204,8 +1261,152 @@ export function mountApp(root: HTMLElement): void {
         state.arriving = false;
         view.querySelector('#drawn')?.classList.remove('arriving'); // l'écran a pu être redessiné (pause)
         // Le temps ne part qu'une fois la carte posée (sauf si elle a déjà été jouée ou la partie quittée).
-        if (countdown === timer && g.current === id && !state.paused) timer.start();
+        // Buzzer : quelqu'un a pu buzzer pendant l'animation ; le chrono attend alors la décision.
+        if (countdown === timer && g.current === id && !state.paused && !g.buzz && !bz.resumeAt) timer.start();
       });
+  }
+
+  /* ---------------- Buzzer (multijoueur) ---------------- */
+
+  const playerNameOf = (id: string) => state.lan?.lobby?.players.find((p) => p.id === id)?.name ?? '?';
+
+  /** Temps de réponse : affiché partout ; seul l'hôte décide qu'il est écoulé. */
+  function armAnswer(g: Game, ms: number) {
+    bz.answerEnd = performance.now() + ms;
+    if (bz.timer !== null) clearTimeout(bz.timer);
+    bz.timer = null;
+    const b = g.buzz;
+    if (!state.lan?.host || !b) return;
+    bz.timer = window.setTimeout(() => {
+      bz.timer = null;
+      if (state.game === g && g.buzz === b && b.state === 'answer') hostBroadcast({ t: 'judge', ok: false, timeout: true });
+    }, ms);
+  }
+
+  /** Quelqu'un a buzzé : le chrono de la carte s'arrête (au même temps restant partout), il a la parole. */
+  function onBuzz(g: Game, ms?: number) {
+    countdown?.pause();
+    if (typeof ms === 'number') countdown?.setRemaining(ms);
+    if (countdown) state.secondsLeft = Math.ceil(countdown.remaining / 1000);
+    bz.resumeAt = 0;
+    root.querySelector('.modal.pick')?.remove(); // celui qui tire choisissait un joueur : la réponse passe avant
+    armAnswer(g, (g.settings.answerSeconds ?? 10) * 1000);
+    buzzerSound();
+    buzz(g.buzz?.by === state.lan?.me ? 'success' : 'warning');
+    render();
+  }
+
+  /** Décision de celui qui tire (ou temps de réponse écoulé) : tout le monde la voit. */
+  function onJudge(g: Game) {
+    if (bz.timer !== null) clearTimeout(bz.timer);
+    bz.timer = null;
+    bz.answerEnd = 0;
+    if (g.buzz?.state === 'ok') { successSound(); buzz('success'); } else { oohSound(); buzz('warning'); }
+    render();
+  }
+
+  /** Le chrono va reprendre : décompte 3, 2, 1 sur tous les écrans, pour que personne ne soit surpris. */
+  function onResume(g: Game, ms: number) {
+    endBuzz(g);
+    bz.resumeAt = performance.now() + ms;
+    // Celui qui s'est trompé attend encore un peu, à compter de la reprise (sauf si un autre buzze avant).
+    if (g.lock) bz.lockUntil = bz.resumeAt + LOCK_MS;
+    render();
+  }
+
+  /** Horloges du buzzer à l'écran (temps de réponse, décompte de reprise, pénalité). */
+  function buzzTick() {
+    const g = state.game;
+    const now = performance.now();
+    if (!g || g.phase !== 'card') { syncBuzzTick(); return; }
+    const set = (sel: string, n: number) => {
+      const el = view.querySelector<HTMLElement>(sel);
+      if (el && el.textContent !== String(n)) el.textContent = String(n);
+    };
+    if (bz.resumeAt) {
+      if (now >= bz.resumeAt) {
+        bz.resumeAt = 0;
+        beep(990, 0.3);
+        buzz('tick');
+        render();
+        if (!g.buzz) countdown?.start();
+        return;
+      }
+      const n = Math.ceil((bz.resumeAt - now) / 1000);
+      if (bz.shown !== `r${n}`) {
+        bz.shown = `r${n}`;
+        beep(660, 0.1);
+        buzz('tick');
+        const el = view.querySelector<HTMLElement>('#resume-n');
+        if (el) { el.textContent = String(n); el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+      }
+    }
+    if (g.buzz?.state === 'answer') {
+      const n = Math.max(0, Math.ceil((bz.answerEnd - now) / 1000));
+      if (bz.shown !== `a${n}`) {
+        bz.shown = `a${n}`;
+        if (n <= 3 && n > 0) beep(880, 0.06);
+        view.querySelectorAll('.bz-clock').forEach((el) => el.classList.toggle('low', n <= 3));
+      }
+      view.querySelectorAll<HTMLElement>('.bz-clock').forEach((el) => { el.textContent = String(n); });
+    }
+    if (bz.lockUntil) {
+      if (now >= bz.lockUntil) { bz.lockUntil = 0; render(); return; }
+      set('#lock-n', Math.ceil((bz.lockUntil - now) / 1000));
+    }
+  }
+
+  /** L'horloge du buzzer ne tourne que s'il y a quelque chose à compter. */
+  function syncBuzzTick() {
+    const g = state.game;
+    const need = Boolean(g && g.phase === 'card' && (g.buzz?.state === 'answer' || bz.resumeAt || bz.lockUntil));
+    if (need && bz.tick === null) bz.tick = window.setInterval(buzzTick, 100);
+    if (!need && bz.tick !== null) { clearInterval(bz.tick); bz.tick = null; }
+  }
+
+  /** Bandeau vu par tous : qui a buzzé, puis la décision. */
+  function buzzHead(g: Game): string {
+    const b = g.buzz;
+    if (!b) return '';
+    const who = `<b>${esc(playerNameOf(b.by))}</b>`;
+    if (b.state === 'answer') {
+      const n = Math.max(0, Math.ceil((bz.answerEnd - performance.now()) / 1000));
+      return `<p class="bz-head answer" role="status">${BOLT}<span>${who} a buzzé&nbsp;!</span><span class="bz-clock${n <= 3 ? ' low' : ''}" aria-hidden="true">${n}</span></p>`;
+    }
+    if (b.state === 'ok') {
+      const title = b.song ? getCard(g.current!).answers.find((x) => x.song === b.song)?.title : '';
+      const what = title ? ` · « ${esc(title)} »` : b.extra ? ' · hors liste' : '';
+      return `<p class="bz-head ok" role="status"><span>✓ Bonne réponse de ${who}</span>${b.points ? `<span class="bz-pts">+${b.points}</span>` : ''}<small>${what}</small></p>`;
+    }
+    return `<p class="bz-head wrong" role="status"><span>${b.timeout ? `⏱ Trop tard pour ${who}` : `✗ Mauvaise réponse de ${who}`}</span></p>`;
+  }
+
+  /** Le buzzer de ceux qui cherchent, avec son état (libre, pris, pénalité, reprise). */
+  function buzzerButton(g: Game): string {
+    const me = state.lan!.me;
+    const b = g.buzz;
+    const now = performance.now();
+    let label = 'BUZZ';
+    let sub = 'Une chanson&nbsp;? Buzze&nbsp;!';
+    let cls = '';
+    let off = false;
+    if (b?.state === 'answer') {
+      off = true;
+      if (b.by === me) { cls = 'mine'; label = 'À toi&nbsp;!'; sub = 'Chante ta réponse'; } else { cls = 'taken'; label = esc(playerNameOf(b.by)); sub = 'répond…'; }
+    } else if (b) {
+      off = true;
+      cls = 'wait';
+      label = b.by === me ? (b.state === 'ok' ? 'Bravo&nbsp;!' : 'Raté&nbsp;!') : 'Pause';
+      sub = b.by === me && b.state === 'wrong'
+        ? `Tu pourras rebuzzer ${LOCK_MS / 1000} s après la reprise`
+        : 'Le chrono va reprendre';
+    } else if (bz.resumeAt > now) {
+      off = true; cls = 'wait'; label = 'Prêts&nbsp;?'; sub = 'Le chrono reprend';
+    } else if (g.lock === me && bz.lockUntil > now) {
+      off = true; cls = 'locked'; label = `<span id="lock-n">${Math.ceil((bz.lockUntil - now) / 1000)}</span>&nbsp;s`; sub = 'Pénalité : patiente';
+    }
+    if (label.replace(/&nbsp;|<[^>]+>/g, ' ').length > 7) cls += ' long';
+    return `<button type="button" class="buzzer ${cls}" id="buzzer"${off ? ' disabled' : ''}><b>${label}</b><small>${sub}</small></button>`;
   }
 
   /**
@@ -1707,7 +1908,12 @@ export function mountApp(root: HTMLElement): void {
     const swipeDeck = `<div class="table">${renderDeck(g.deck.length, color, { swipe: true })}</div>`;
     // Après « Carte suivante », on retrouve le paquet à tirer (le tirage se fait toujours en glissant).
     const toDraw = g.phase === 'ready' || (g.phase === 'result' && state.awaitDraw);
-    const timeEl = (left: number) => `<p class="time${left <= 5 ? ' low' : ''}" id="time" aria-live="off">${left} s</p>`;
+    const timeEl = (left: number) => `<p class="time${left <= 5 ? ' low' : ''}${g.buzz ? ' frozen' : ''}" id="time" aria-live="off">${left} s</p>`;
+    // Buzzer (multijoueur) : bandeau pour tous, buzzer pour ceux qui cherchent, décompte avant la reprise.
+    const bzOn = Boolean(lan && s.buzzer && g.phase === 'card' && g.current);
+    const head = bzOn ? buzzHead(g) : '';
+    const answering = bzOn && g.buzz?.state === 'answer';
+    const resuming = bzOn && bz.resumeAt > performance.now();
 
     let status = '';
     let arena = '';
@@ -1738,17 +1944,30 @@ export function mountApp(root: HTMLElement): void {
     } else if (g.phase === 'card' && g.current && !drawer) {
       // Coéquipiers et autres équipes : le mot seul, le temps et les points en cours.
       const left = state.secondsLeft;
-      status = `${timeEl(left)}<p>${team} · ${where}</p>`;
+      status = `${timeEl(left)}${head || `<p>${team} · ${where}</p>`}`;
       arena = table(`<div id="drawn" class="placed${state.arriving ? ' arriving' : ''}">${renderCard(getCard(g.current), color, { mode: 'word', timerBar: true })}</div>`);
-      actions = `<p class="live" id="live" aria-live="polite">${liveText(g)}</p><p class="swipe-text">${role === 'partner' ? `Chantez&nbsp;! ${drawerName} valide les chansons` : `${drawerName} valide les chansons de ${team}`}</p>`;
+      actions = bzOn && role === 'partner'
+        ? `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>${buzzerButton(g)}`
+        : `<p class="live" id="live" aria-live="polite">${liveText(g)}</p><p class="swipe-text">${role === 'partner' ? `Chantez&nbsp;! ${drawerName} valide les chansons` : `${drawerName} valide les chansons de ${team}`}</p>`;
     } else if (g.phase === 'card' && g.current) {
       // Celui qui tire : le mot et les chansons proposées ; il coche celles qui sont trouvées.
       const left = state.secondsLeft;
-      status = `${timeEl(left)}<p>${state.paused ? 'En pause' : `${team} · ${where}`}</p>`;
+      status = `${timeEl(left)}${head || `<p>${state.paused ? 'En pause' : `${team} · ${where}`}</p>`}`;
       arena = table(`<div id="drawn" class="placed${state.arriving ? ' arriving' : ''}">${renderCard(getCard(g.current), color, { mode: 'play', timerBar: true, found: g.found, by: finders(g, g.found, g.foundBy) })}</div>`);
+      const bzName = g.buzz ? esc(playerNameOf(g.buzz.by)) : '';
       actions = state.paused
         ? '<button class="btn go big" id="resume">Reprendre</button>'
-        : `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
+        : answering
+          // Quelqu'un a buzzé : on touche la chanson qu'il chante, sinon hors liste ou refusé.
+          ? `<p class="bz-hint">Touche la chanson chantée par <b>${bzName}</b>, ou&nbsp;:</p>
+            <div class="play-bar bz-bar">
+              <button class="btn bad big" id="bz-no">✗ Refuser</button>
+              <button class="btn ok big" id="bz-extra">✓ Hors liste</button>
+            </div>`
+          : bzOn && g.buzz
+            ? `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
+              <button class="btn go big bz-resume" id="bz-resume">${ICON.play}Relancer le chrono</button>`
+            : `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
           <div class="play-bar">
             <button class="btn ghost extra-undo" id="extra-undo" aria-label="Retirer une chanson hors liste"${g.extra ? '' : ' hidden'}>−1</button>
             <button class="btn ghost big" id="extra">+1 hors liste <span id="extra-n">${g.extra ? `(${g.extra})` : ''}</span></button>
@@ -1795,12 +2014,18 @@ export function mountApp(root: HTMLElement): void {
           : `<p class="swipe-text">${nextName} ${solo ? 'va tirer la carte' : 'lance son tour'}…</p>`;
     }
 
-    view.innerHTML = `<div class="game ph-${toDraw ? 'ready' : g.phase}${state.outro === 'enter' ? ' enter' : ''}${toDraw && state.dealing ? ' dealing' : ''}" style="${tint(color)}">
+    const bzCls = bzOn && g.buzz ? ` bz-${g.buzz.state}` : '';
+    view.innerHTML = `<div class="game ph-${toDraw ? 'ready' : g.phase}${state.outro === 'enter' ? ' enter' : ''}${toDraw && state.dealing ? ' dealing' : ''}${bzCls}" style="${tint(color)}">
       <header class="gbar">${scoreboard(g)}<button class="icon-btn" id="menu" aria-label="Menu de la partie">${MENU_ICON}</button></header>
       <div class="gstatus">${status}</div>
       <div class="arena">${arena}</div>
       <div class="gact">${actions}</div>
+      ${resuming ? `<div class="resume-count" role="status"><span>Le chrono reprend dans</span><b id="resume-n">${Math.ceil((bz.resumeAt - performance.now()) / 1000)}</b></div>` : ''}
     </div>`;
+    // La barre de temps reprend là où en est le chrono (redessinée pendant qu'il est arrêté : buzzer, pause).
+    const bar = view.querySelector<HTMLElement>('[data-bar]');
+    if (bar && countdown && countdown.remaining > 0) bar.style.transform = `scaleX(${countdown.remaining / (s.seconds * 1000)})`;
+    syncBuzzTick();
     const on = (id: string, fn: () => void) => view.querySelector(`#${id}`)?.addEventListener('click', fn);
     if (view.querySelector('.layer.top.swipe')) setupSwipe(g);
     if (toDraw && state.dealing) dealDeck(g);
@@ -1809,6 +2034,11 @@ export function mountApp(root: HTMLElement): void {
     view.querySelectorAll<HTMLButtonElement>('#drawn [data-song]').forEach((b) => b.addEventListener('click', () => {
       if (g.phase !== 'card' || state.paused) return;
       const song = b.dataset.song!;
+      // Buzzer : la chanson touchée est la bonne réponse de celui qui a buzzé.
+      if (state.lan && g.buzz?.state === 'answer') {
+        if (!g.found.includes(song)) act({ t: 'judge', ok: true, song });
+        return;
+      }
       if (state.lan && solo && !g.found.includes(song)) {
         const title = getCard(g.current!).answers.find((a) => a.song === song)?.title ?? '';
         pickFinder(g, `Qui a trouvé « ${title} » ?`, (by) => act({ t: 'toggle', song, by }));
@@ -1826,6 +2056,23 @@ export function mountApp(root: HTMLElement): void {
       afterScoreChange(g, d > 0);
     };
     on('extra', () => extra(1));
+    const once = (id: string, a: Action) => on(id, () => {
+      view.querySelectorAll<HTMLButtonElement>('.bz-bar button, #bz-resume').forEach((x) => { x.disabled = true; }); // en attendant l'hôte
+      act(a);
+    });
+    once('bz-no', { t: 'judge', ok: false });
+    once('bz-extra', { t: 'judge', ok: true, extra: true });
+    once('bz-resume', { t: 'resume' });
+    on('buzzer', () => {
+      const btn = view.querySelector<HTMLButtonElement>('#buzzer')!;
+      if (btn.disabled) return;
+      btn.disabled = true;
+      btn.classList.add('pressed');
+      buzz('tick');
+      act({ t: 'buzz' });
+      // Refusé par l'hôte (un autre a buzzé au même instant, chrono pas encore reparti) : le bouton revient.
+      window.setTimeout(() => { if (state.game === g && !g.buzz && view.querySelector('#buzzer.pressed')) render(); }, 1500);
+    });
     on('extra-undo', () => extra(-1));
     on('finish', () => {
       if (g.phase !== 'card') return;

@@ -239,3 +239,24 @@ export function riffleSound(count: number, stagger: number, flight: number): voi
     rustle(a, 0.01 + i * stagger, 0.03, 5600, 4000, 0.07 + Math.random() * 0.05, 'highpass');
   }
 }
+
+/** Buzzer de jeu télévisé : deux notes graves et franches, une demi-seconde. */
+export function buzzerSound(): void {
+  const a = audio();
+  if (!a) return;
+  const t = a.currentTime;
+  for (const f of [147, 220]) {
+    const o = a.createOscillator();
+    const g = a.createGain();
+    o.type = 'square';
+    o.frequency.value = f;
+    o.connect(g);
+    g.connect(a.destination);
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.07, t + 0.02);
+    g.gain.setValueAtTime(0.07, t + 0.34);
+    g.gain.exponentialRampToValueAtTime(0.001, t + 0.48);
+    o.start(t);
+    o.stop(t + 0.5);
+  }
+}
