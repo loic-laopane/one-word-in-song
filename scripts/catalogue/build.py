@@ -1,6 +1,6 @@
 """Usage : python3 scripts/catalogue/build.py (après fetch.py).
 Construit src/cards/songs.json à partir des vraies paroles (cache LRCLIB) : pour chaque chanson,
-les mots du vocabulaire présents dans les paroles, avec un extrait de 8 mots au plus pris tel quel."""
+les mots du vocabulaire présents dans les paroles (une chanson compte dès qu'elle en a un), avec un extrait de 8 mots au plus pris tel quel."""
 import collections, json, os, re, sys, unicodedata
 
 D = os.path.dirname(os.path.abspath(__file__))
@@ -31,9 +31,13 @@ def core(tok):
 ADJ_IRR = {'beau': ['beau', 'beaux'], 'nouveau': ['nouveau', 'nouveaux'], 'vieux': ['vieux'], 'fou': ['fou', 'fous']}
 
 
+# Pluriels irréguliers (même table dans src/cards/index.ts).
+PLURALS = {'oeil': ['yeux'], 'ciel': ['cieux']}
+
+
 def noun_forms(w):
     n = low(w)
-    f = {n}
+    f = {n, *PLURALS.get(n, [])}
     if n.endswith('al'): f.add(n[:-2] + 'aux')
     elif n.endswith(('eau', 'au', 'eu')): f.add(n + 'x')
     elif not n.endswith(('s', 'x', 'z')): f.add(n + 's')
@@ -59,7 +63,8 @@ def load_vocab():
         if not line or line.startswith('#'): continue
         kind, w = line.split(' ', 1)
         w = w.strip()
-        f = noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else {low(w)}
+        # Verbe ou adverbe sans accent dans les paroles (« disparaitre », « esperer ») : c'est le même mot.
+        f = noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else {low(w), norm(w)}
         vocab[w] = vocab.get(w, set()) | f
     return vocab
 
@@ -121,7 +126,7 @@ def main():
                     cand = (clean, count[line], -abs(i - len(toks) / 2), x)
                     if w not in found or cand[:3] > found[w][:3]: found[w] = cand
         words = [{'w': w, 'x': c[3]} for w, c in sorted(found.items(), key=lambda kv: norm(kv[0]))]
-        if len(words) < 3:
+        if not words:
             rejected.append(f"trop peu de mots ({len(words)}) : {s['artist']} – {s['title']}")
             continue
         songs.append({'title': s['title'], 'artist': s['artist'], 'year': s['year'], 'words': words})

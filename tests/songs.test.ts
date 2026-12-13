@@ -79,6 +79,10 @@ describe('formes des mots du catalogue', () => {
     expect(isFormOf('grandissaient', 'grandir')).toBe(false);
     expect(isFormOf('mens', 'mentir')).toBe(false);
     expect(isFormOf("d'avancer", 'avancer')).toBe(true);
+    expect(isFormOf("lorsqu'avancer", 'avancer')).toBe(true);
+    expect(isFormOf('amour…', 'amour')).toBe(true);
+    expect(isFormOf("sûr'ment", 'mentir')).toBe(false);
+    expect(highlight('je rêvais de toi', 'rêver')).toContain('<mark>rêvais</mark>'); // carte d'un ancien catalogue
   });
   it('pas de mot voisin', () => {
     expect(isFormOf('aventure', 'avenir')).toBe(false);

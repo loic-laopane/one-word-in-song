@@ -66,17 +66,22 @@ const PLURALS: Record<string, string[]> = { oeil: ['yeux'], ciel: ['cieux'] };
  */
 export function wordForms(word: string): string[] {
   const n = normalize(word.trim());
-  const forms = new Set([n, `${n}s`, `${n}x`, ...(PLURALS[n] ?? [])]);
+  const forms = new Set([n, `${n}s`, ...(PLURALS[n] ?? [])]);
+  if (/(eau|au|eu|ou)$/.test(n)) forms.add(`${n}x`); // oiseaux, bijoux
   if (n.endsWith('al')) forms.add(`${n.slice(0, -2)}aux`); // journal → journaux
   if (n.endsWith('el')) { forms.add(`${n}le`); forms.add(`${n}les`); }
   else if (/(e|i|u|al|eur)$/.test(n)) { forms.add(`${n}e`); forms.add(`${n}es`); } // sans accents : « doré » → dore
   return [...forms];
 }
 
+/** Mot nu des paroles : sans ponctuation autour ni élision (« l'amour… » → amour ; pas « sûr'ment » → ment). */
+const bare = (token: string) => normalize(token)
+  .replace(/^[^a-z0-9]+|[^a-z0-9]+$/g, '')
+  .replace(/^(?:(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)['’])+/, '');
+
 /** Ce mot des paroles est-il une forme du mot cherché ? (« l'amour » compte pour « amour ») */
 export function isFormOf(token: string, word: string): boolean {
-  const t = normalize(token).replace(/^([a-z]{1,3}['’])+/, '');
-  return wordForms(word).includes(t);
+  return wordForms(word).includes(bare(token));
 }
 
 const difficultyOf = (n: number): Difficulty => (n >= 8 ? 1 : n >= 5 ? 2 : 3);
@@ -156,5 +161,10 @@ export function getCard(id: string): Card {
 
 /** Met en valeur le mot dans un extrait (forme exacte, pluriel, féminin…), texte déjà échappé en entrée. */
 export function highlight(extractHtml: string, word: string): string {
-  return extractHtml.replace(/[\p{L}'’]+/gu, (tok) => (isFormOf(tok, word) ? `<mark>${tok}</mark>` : tok));
+  const exact = extractHtml.replace(/[\p{L}'’]+/gu, (tok) => (isFormOf(tok, word) ? `<mark>${tok}</mark>` : tok));
+  if (exact !== extractHtml) return exact;
+  // Carte venue d'un téléphone avec un ancien catalogue (formes conjuguées) : on surligne le mot voisin.
+  const n = normalize(word.trim());
+  const stem = n.slice(0, n.length - 2); // rêver → rêv
+  return extractHtml.replace(/[\p{L}'’]+/gu, (tok) => (n.length > 4 && bare(tok).startsWith(stem) ? `<mark>${tok}</mark>` : tok));
 }

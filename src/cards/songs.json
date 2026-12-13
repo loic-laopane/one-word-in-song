@@ -108,6 +108,17 @@
 ]
 },
 {
+"title": "Marieke",
+"artist": "Jacques Brel",
+"year": 1961,
+"words": [
+{
+"w": "couleur",
+"x": "Couleur des tours de Bruges et Gand"
+}
+]
+},
+{
 "title": "Retiens la nuit",
 "artist": "Johnny Hallyday",
 "year": 1961,
@@ -150,6 +161,17 @@
 {
 "w": "tromper",
 "x": "Tu n'peux pas te tromper"
+}
+]
+},
+{
+"title": "L'idole des jeunes",
+"artist": "Johnny Hallyday",
+"year": 1962,
+"words": [
+{
+"w": "simplement",
+"x": "Pourtant je cherche tout simplement l'amour"
 }
 ]
 },
@@ -402,6 +424,21 @@
 ]
 },
 {
+"title": "Couleur café",
+"artist": "Serge Gainsbourg",
+"year": 1964,
+"words": [
+{
+"w": "murmurer",
+"x": "Alors, j'entends murmurer"
+},
+{
+"w": "rouler",
+"x": "De te voir rouler"
+}
+]
+},
+{
 "title": "La montagne",
 "artist": "Jean Ferrat",
 "year": 1964,
@@ -433,6 +470,17 @@
 {
 "w": "vacances",
 "x": "Et sans vacances, et sans sorties"
+}
+]
+},
+{
+"title": "Les copains d'abord",
+"artist": "Georges Brassens",
+"year": 1964,
+"words": [
+{
+"w": "bateau",
+"x": "Des bateaux j'en ai pris beaucoup"
 }
 ]
 },
@@ -767,6 +815,36 @@
 ]
 },
 {
+"title": "J'aime les filles",
+"artist": "Jacques Dutronc",
+"year": 1966,
+"words": [
+{
+"w": "cinéma",
+"x": "J'aime les filles des cinémas"
+},
+{
+"w": "magazine",
+"x": "J'aime les filles des magazines"
+}
+]
+},
+{
+"title": "Les cactus",
+"artist": "Jacques Dutronc",
+"year": 1966,
+"words": [
+{
+"w": "défendre",
+"x": "Pour me défendre de leur cactus"
+},
+{
+"w": "impossible",
+"x": "Il est impossible de s'asseoir"
+}
+]
+},
+{
 "title": "Les élucubrations d'Antoine",
 "artist": "Antoine",
 "year": 1966,
@@ -995,6 +1073,32 @@
 ]
 },
 {
+"title": "Le téléfon",
+"artist": "Nino Ferrer",
+"year": 1967,
+"words": [
+{
+"w": "cousine",
+"x": "Et sa cousine, elle est divine"
+},
+{
+"w": "cuisine",
+"x": "Léontine fait la cuisine"
+}
+]
+},
+{
+"title": "Comment te dire adieu",
+"artist": "Françoise Hardy",
+"year": 1968,
+"words": [
+{
+"w": "malheureux",
+"x": "Malheureux Il faut que tu m'expliques"
+}
+]
+},
+{
 "title": "Il suffirait de presque rien",
 "artist": "Serge Reggiani",
 "year": 1968,
@@ -1081,6 +1185,32 @@
 ]
 },
 {
+"title": "Santiano",
+"artist": "Hugues Aufray",
+"year": 1968,
+"words": [
+{
+"w": "oiseau",
+"x": "C'est un fameux trois-mâts, fin comme un oiseau"
+}
+]
+},
+{
+"title": "Siffler sur la colline",
+"artist": "Joe Dassin",
+"year": 1968,
+"words": [
+{
+"w": "rouler",
+"x": "dit qu'avec elle je voudrais y rouler aussi"
+},
+{
+"w": "village",
+"x": "la foire du village, un jour, je lui"
+}
+]
+},
+{
 "title": "Darla dirladada",
 "artist": "Dalida",
 "year": 1969,
@@ -1143,6 +1273,17 @@
 {
 "w": "souvenir",
 "x": "ferais de nous deux mes plus beaux souvenirs"
+}
+]
+},
+{
+"title": "La Javanaise",
+"artist": "Serge Gainsbourg",
+"year": 1969,
+"words": [
+{
+"w": "chanson",
+"x": "Le temps d'une chanson"
 }
 ]
 },
@@ -1248,6 +1389,21 @@
 {
 "w": "souffrir",
 "x": "A me voir souffrir"
+}
+]
+},
+{
+"title": "Mon crédo",
+"artist": "Mireille Mathieu",
+"year": 1969,
+"words": [
+{
+"w": "lumière",
+"x": "vrai que tes yeux sont ma seule lumière"
+},
+{
+"w": "vérité",
+"x": "crois à chaque vérité qui me viendra de"
 }
 ]
 },
@@ -2200,6 +2356,21 @@
 ]
 },
 {
+"title": "Au pays des merveilles de Juliet",
+"artist": "Yves Simon",
+"year": 1975,
+"words": [
+{
+"w": "écran",
+"x": "Sur les vieux écrans de 68"
+},
+{
+"w": "miroir",
+"x": "De l'autre côté du miroir d'un café"
+}
+]
+},
+{
 "title": "Hexagone",
 "artist": "Renaud",
 "year": 1975,
@@ -2777,6 +2948,21 @@
 {
 "w": "réussir",
 "x": "J'voudrais bien réussir ma vie, être aimé"
+}
+]
+},
+{
+"title": "Petite Marie",
+"artist": "Francis Cabrel",
+"year": 1977,
+"words": [
+{
+"w": "étoile",
+"x": "viens du ciel et les étoiles entre elles"
+},
+{
+"w": "musicien",
+"x": "D'un musicien qui fait jouer ses mains"
 }
 ]
 },
@@ -3400,6 +3586,21 @@
 ]
 },
 {
+"title": "On the road again",
+"artist": "Bernard Lavilliers",
+"year": 1979,
+"words": [
+{
+"w": "rivage",
+"x": "La mer revient toujours au rivage"
+},
+{
+"w": "sauvage",
+"x": "les blés mûrs y a des fleurs sauvages"
+}
+]
+},
+{
 "title": "Quand t'es dans le désert",
 "artist": "Jean-Patrick Capdevielle",
 "year": 1979,
@@ -3544,6 +3745,32 @@
 ]
 },
 {
+"title": "Rame",
+"artist": "Alain Souchon",
+"year": 1980,
+"words": [
+{
+"w": "bateau",
+"x": "Là-haut, on t'mène en bateau"
+},
+{
+"w": "quitter",
+"x": "Tu pourras jamais tout quitter, t'en aller"
+}
+]
+},
+{
+"title": "Un autre monde",
+"artist": "Téléphone",
+"year": 1980,
+"words": [
+{
+"w": "mystère",
+"x": "Qui resterait un mystère"
+}
+]
+},
+{
 "title": "Être une femme",
 "artist": "Michel Sardou",
 "year": 1980,
@@ -3658,6 +3885,21 @@
 {
 "w": "voisin",
 "x": "Les voisins sont furax"
+}
+]
+},
+{
+"title": "Femmes, je vous aime",
+"artist": "Julien Clerc",
+"year": 1981,
+"words": [
+{
+"w": "blessure",
+"x": "Que chaque blessure"
+},
+{
+"w": "fragile",
+"x": "Je n'en connais que de fragiles"
 }
 ]
 },
@@ -4177,6 +4419,21 @@
 ]
 },
 {
+"title": "Que Marianne était jolie",
+"artist": "Michel Delpech",
+"year": 1983,
+"words": [
+{
+"w": "jardin",
+"x": "rose épanouie au jardin des fleurs de lys"
+},
+{
+"w": "printemps",
+"x": "j'ai connu des printemps qui brillaient sous son"
+}
+]
+},
+{
 "title": "Toute première fois",
 "artist": "Jeanne Mas",
 "year": 1983,
@@ -4372,6 +4629,21 @@
 {
 "w": "simplement",
 "x": "Simplement je te dis"
+}
+]
+},
+{
+"title": "Je te donne",
+"artist": "Jean-Jacques Goldman",
+"year": 1984,
+"words": [
+{
+"w": "espoir",
+"x": "raisons qui me portent et ce stupide espoir"
+},
+{
+"w": "fragile",
+"x": "Une épaule fragile et solide à la fois"
 }
 ]
 },
@@ -4581,6 +4853,21 @@
 {
 "w": "témoin",
 "x": "Sans témoin, sans personne"
+}
+]
+},
+{
+"title": "La chanson des Restos",
+"artist": "Les Enfoirés",
+"year": 1985,
+"words": [
+{
+"w": "boire",
+"x": "Mais juste à manger et à boire"
+},
+{
+"w": "chaleur",
+"x": "Un peu de pain et de chaleur"
 }
 ]
 },
@@ -4946,6 +5233,28 @@
 ]
 },
 {
+"title": "Capri c'est fini",
+"artist": "Hervé Vilard",
+"year": 1987,
+"words": [
+{
+"w": "courage",
+"x": "Mais je perds le courage"
+}
+]
+},
+{
+"title": "Joe le taxi",
+"artist": "Vanessa Paradis",
+"year": 1987,
+"words": [
+{
+"w": "musique",
+"x": "La musique à Joe"
+}
+]
+},
+{
 "title": "Mademoiselle chante le blues",
 "artist": "Patricia Kaas",
 "year": 1987,
@@ -5066,6 +5375,21 @@
 {
 "w": "soldat",
 "x": "Prenez garde à mes soldats de plomb"
+}
+]
+},
+{
+"title": "T'en va pas",
+"artist": "Elsa",
+"year": 1987,
+"words": [
+{
+"w": "cinéma",
+"x": "Papa je t'assure arrête ton cinéma"
+},
+{
+"w": "voleur",
+"x": "Comme un voleur"
 }
 ]
 },
@@ -5354,6 +5678,28 @@
 {
 "w": "vitrine",
 "x": "Devant une vitrine d'antiquités"
+}
+]
+},
+{
+"title": "Sarbacane",
+"artist": "Francis Cabrel",
+"year": 1989,
+"words": [
+{
+"w": "bouteille",
+"x": "Lourdes comme des bouteilles de butane"
+}
+]
+},
+{
+"title": "Tandem",
+"artist": "Vanessa Paradis",
+"year": 1989,
+"words": [
+{
+"w": "fragile",
+"x": "Je m'exile Trop fragile"
 }
 ]
 },
@@ -5662,6 +6008,21 @@
 {
 "w": "tendre",
 "x": "Du presque rien à qui tendre la main"
+}
+]
+},
+{
+"title": "J'te l'dis quand même",
+"artist": "Patrick Bruel",
+"year": 1991,
+"words": [
+{
+"w": "quitter",
+"x": "Alors on va s'quitter"
+},
+{
+"w": "refrain",
+"x": "Mais j'trouve pas d'refrain à notre histoire"
 }
 ]
 },
@@ -6252,6 +6613,36 @@
 ]
 },
 {
+"title": "Qui a le droit",
+"artist": "Patrick Bruel",
+"year": 1994,
+"words": [
+{
+"w": "angoisse",
+"x": "Avec nos peurs, nos angoisses et nos doutes"
+},
+{
+"w": "comprendre",
+"x": "Maman m'a dit \"t'es trop p'tit pour comprendre\""
+}
+]
+},
+{
+"title": "Sur un prélude de Bach",
+"artist": "Maurane",
+"year": 1994,
+"words": [
+{
+"w": "chagrin",
+"x": "Et les chagrins lourds, les peines qu'on bricole"
+},
+{
+"w": "flaque",
+"x": "Toi qui courais dans les flaques"
+}
+]
+},
+{
 "title": "Je suis un homme",
 "artist": "Zazie",
 "year": 1995,
@@ -6287,6 +6678,21 @@
 {
 "w": "voiture",
 "x": "Belle voiture et belle maison"
+}
+]
+},
+{
+"title": "Lucie",
+"artist": "Pascal Obispo",
+"year": 1995,
+"words": [
+{
+"w": "courage",
+"x": "J'ai bien, bien assez de courage"
+},
+{
+"w": "souvenir",
+"x": "De souvenirs, de choses comme ça"
 }
 ]
 },
@@ -6454,6 +6860,17 @@
 ]
 },
 {
+"title": "J't'emmène au vent",
+"artist": "Louise Attaque",
+"year": 1996,
+"words": [
+{
+"w": "éternel",
+"x": "Notre amour est éternel"
+}
+]
+},
+{
 "title": "Je danse le mia",
 "artist": "IAM",
 "year": 1996,
@@ -6552,6 +6969,21 @@
 {
 "w": "visage",
 "x": "Je rêve son visage, je décline son corps"
+}
+]
+},
+{
+"title": "XXL",
+"artist": "Mylène Farmer",
+"year": 1996,
+"words": [
+{
+"w": "magazine",
+"x": "Faire la une des magazines"
+},
+{
+"w": "trottoir",
+"x": "Fleurs de trottoirs"
 }
 ]
 },
@@ -6704,6 +7136,17 @@
 {
 "w": "sourire",
 "x": "t'ai confié tous mes sourires, tous mes secrets"
+}
+]
+},
+{
+"title": "Lambé an dro",
+"artist": "Matmatah",
+"year": 1997,
+"words": [
+{
+"w": "partager",
+"x": "Si t'as d'la beuh à partager"
 }
 ]
 },
@@ -7254,6 +7697,36 @@
 ]
 },
 {
+"title": "L'envie d'aimer",
+"artist": "Daniel Lévi",
+"year": 1999,
+"words": [
+{
+"w": "courir",
+"x": "Que de courir après le temps"
+},
+{
+"w": "fragile",
+"x": "Tellement fragile, aussi"
+}
+]
+},
+{
+"title": "L'âme-stram-gram",
+"artist": "Mylène Farmer",
+"year": 1999,
+"words": [
+{
+"w": "ivresse",
+"x": "Et l'essaim scande l'ivresse"
+},
+{
+"w": "partager",
+"x": "Partager mon ennui le plus Abyssal"
+}
+]
+},
+{
 "title": "Le pouvoir des fleurs",
 "artist": "Les Enfoirés",
 "year": 1999,
@@ -7410,6 +7883,17 @@
 ]
 },
 {
+"title": "Alter ego",
+"artist": "Jean-Louis Aubert",
+"year": 2000,
+"words": [
+{
+"w": "sûrement",
+"x": "Sûrement là-bas Sûrement là-bas"
+}
+]
+},
+{
 "title": "Elle, tu l'aimes",
 "artist": "Hélène Ségara",
 "year": 2000,
@@ -7533,6 +8017,21 @@
 ]
 },
 {
+"title": "Je n'ai que mon âme",
+"artist": "Natasha St-Pier",
+"year": 2001,
+"words": [
+{
+"w": "autrefois",
+"x": "Puisque ton cœur ne brûle plus comme autrefois"
+},
+{
+"w": "fragile",
+"x": "Si fragiles flammes au bout de mes doigts"
+}
+]
+},
+{
 "title": "L'hymne de nos campagnes",
 "artist": "Tryo",
 "year": 2001,
@@ -7603,6 +8102,36 @@
 {
 "w": "taxi",
 "x": "Des taxis pour les galaxies"
+}
+]
+},
+{
+"title": "Seul",
+"artist": "Garou",
+"year": 2001,
+"words": [
+{
+"w": "étoile",
+"x": "D'aller toucher les étoiles"
+},
+{
+"w": "lendemain",
+"x": "Du jour au lendemain"
+}
+]
+},
+{
+"title": "Aussi libre que moi",
+"artist": "Calogero",
+"year": 2002,
+"words": [
+{
+"w": "accrocher",
+"x": "À mon anneau t'accrocher"
+},
+{
+"w": "simplement",
+"x": "Peut simplement te garder"
 }
 ]
 },
@@ -8116,6 +8645,17 @@
 ]
 },
 {
+"title": "Qui de nous deux",
+"artist": "M",
+"year": 2004,
+"words": [
+{
+"w": "magnifique",
+"x": "Stridence magnifique Aux instants oniriques"
+}
+]
+},
+{
 "title": "Seul au monde",
 "artist": "Corneille",
 "year": 2004,
@@ -8253,6 +8793,21 @@
 {
 "w": "volcan",
 "x": "va pouvoir faire, un volcan vient d'se réveiller"
+}
+]
+},
+{
+"title": "Caravane",
+"artist": "Raphaël",
+"year": 2005,
+"words": [
+{
+"w": "chemise",
+"x": "Est-ce que je n'ai plus de chemise"
+},
+{
+"w": "vertige",
+"x": "Est-ce que ce monde a le vertige"
 }
 ]
 },
@@ -8404,6 +8959,21 @@
 {
 "w": "simplement",
 "x": "Il suffirait simplement"
+}
+]
+},
+{
+"title": "Fanny Ardant et moi",
+"artist": "Vincent Delerm",
+"year": 2006,
+"words": [
+{
+"w": "dimanche",
+"x": "Elle ne dit plus Vivement Dimanche"
+},
+{
+"w": "évidemment",
+"x": "Évidemment Fanny Ardant"
 }
 ]
 },
@@ -8983,6 +9553,32 @@
 ]
 },
 {
+"title": "Comme des enfants",
+"artist": "Coeur de pirate",
+"year": 2008,
+"words": [
+{
+"w": "abandonner",
+"x": "Avant de perdre prise et d'abandonner"
+},
+{
+"w": "bonheur",
+"x": "Le bonheur aux lèvres, un peu naïvement"
+}
+]
+},
+{
+"title": "Dis-moi",
+"artist": "BB Brunes",
+"year": 2008,
+"words": [
+{
+"w": "violence",
+"x": "légère envie de violence quand elle relace ses"
+}
+]
+},
+{
 "title": "Elle m'a dit",
 "artist": "Cali",
 "year": 2008,
@@ -9061,6 +9657,21 @@
 {
 "w": "mirage",
 "x": "froid, la peur ne sont que des mirages"
+}
+]
+},
+{
+"title": "Alors on danse",
+"artist": "Stromae",
+"year": 2009,
+"words": [
+{
+"w": "musique",
+"x": "Les problèmes ou bien la musique"
+},
+{
+"w": "réveil",
+"x": "Et qui dit fatigue dit réveil"
 }
 ]
 },
@@ -9260,6 +9871,17 @@
 ]
 },
 {
+"title": "Dingue, dingue, dingue",
+"artist": "Christophe Maé",
+"year": 2010,
+"words": [
+{
+"w": "dimanche",
+"x": "On passerait les dimanche à la mer"
+}
+]
+},
+{
 "title": "Je veux",
 "artist": "Zaz",
 "year": 2010,
@@ -9392,6 +10014,36 @@
 {
 "w": "visage",
 "x": "Y aura ton visage"
+}
+]
+},
+{
+"title": "Cool",
+"artist": "Christophe Willem",
+"year": 2011,
+"words": [
+{
+"w": "fumer",
+"x": "J'ai beau fumer de la résine"
+},
+{
+"w": "prière",
+"x": "Et exauce ma prière"
+}
+]
+},
+{
+"title": "Désolé",
+"artist": "Sexion d'Assaut",
+"year": 2011,
+"words": [
+{
+"w": "coupable",
+"x": "J'me sens coupable"
+},
+{
+"w": "musique",
+"x": "pas dû m'lancer dans la musique étant petit"
 }
 ]
 },
@@ -9829,6 +10481,21 @@
 {
 "w": "minute",
 "x": "Hé, reviens, cinq minutes quoi, j't'ai pas insultée"
+}
+]
+},
+{
+"title": "Papaoutai",
+"artist": "Stromae",
+"year": 2013,
+"words": [
+{
+"w": "bébé",
+"x": "le monde sait comment on fait des bébés"
+},
+{
+"w": "naissance",
+"x": "Dites-nous qui donne naissance aux irresponsables"
 }
 ]
 },
@@ -11363,6 +12030,17 @@
 ]
 },
 {
+"title": "Djadja",
+"artist": "Aya Nakamura",
+"year": 2018,
+"words": [
+{
+"w": "enfer",
+"x": "Tu jouais un rôle, tu finiras aux enfers"
+}
+]
+},
+{
 "title": "Je veux tes yeux",
 "artist": "Angèle",
 "year": 2018,
@@ -11433,6 +12111,17 @@
 {
 "w": "sensible",
 "x": "Pour contrer cette essence sensible que ta mère"
+}
+]
+},
+{
+"title": "La même",
+"artist": "Gims",
+"year": 2018,
+"words": [
+{
+"w": "liberté",
+"x": "entré dans ma vie, ô ma liberté chérie"
 }
 ]
 },
@@ -11980,6 +12669,17 @@
 ]
 },
 {
+"title": "Ma sœur",
+"artist": "Clara Luciani",
+"year": 2019,
+"words": [
+{
+"w": "résister",
+"x": "Et rien ne peut nous résister"
+}
+]
+},
+{
 "title": "Nue",
 "artist": "Clara Luciani",
 "year": 2019,
@@ -11999,6 +12699,32 @@
 {
 "w": "soldat",
 "x": "Ou en bon petit, en bon petit soldat"
+}
+]
+},
+{
+"title": "Oui ou non",
+"artist": "Angèle",
+"year": 2019,
+"words": [
+{
+"w": "marcher",
+"x": "Demain tu me feras marcher"
+},
+{
+"w": "mensonge",
+"x": "Et finalement c'est des mensonges"
+}
+]
+},
+{
+"title": "Pookie",
+"artist": "Aya Nakamura",
+"year": 2019,
+"words": [
+{
+"w": "bébé",
+"x": "Million d'dollars, bébé tu vaux ça"
 }
 ]
 },
@@ -12296,6 +13022,17 @@
 ]
 },
 {
+"title": "Jolie nana",
+"artist": "Aya Nakamura",
+"year": 2020,
+"words": [
+{
+"w": "connaître",
+"x": "me manquer non, toi qui croyais me connaître"
+}
+]
+},
+{
 "title": "Les oiseaux",
 "artist": "Pomme",
 "year": 2020,
@@ -12365,6 +13102,17 @@
 {
 "w": "siècle",
 "x": "J'en ai pleuré pendant des siècles"
+}
+]
+},
+{
+"title": "Reste",
+"artist": "Gims",
+"year": 2020,
+"words": [
+{
+"w": "étincelle",
+"x": "Comme une étincelle elle met le feu sous"
 }
 ]
 },
@@ -12498,6 +13246,21 @@
 {
 "w": "réussir",
 "x": "Réussir ses partiels sans les réviser"
+}
+]
+},
+{
+"title": "Je sais pas danser",
+"artist": "Pomme",
+"year": 2021,
+"words": [
+{
+"w": "découvrir",
+"x": "Je ne veux pas me découvrir"
+},
+{
+"w": "lumière",
+"x": "Quand les lumières brûlent tout"
 }
 ]
 },
@@ -12772,6 +13535,32 @@
 ]
 },
 {
+"title": "Voilà",
+"artist": "Barbara Pravi",
+"year": 2021,
+"words": [
+{
+"w": "écrire",
+"x": "c'que j'veux c'est écrire des histoires qui arrivent"
+},
+{
+"w": "silence",
+"x": "voilà dans le bruit et dans le silence"
+}
+]
+},
+{
+"title": "Des milliers de je t'aime",
+"artist": "Slimane",
+"year": 2022,
+"words": [
+{
+"w": "bateau",
+"x": "on est beau sur le même bateau, hum-hum"
+}
+]
+},
+{
 "title": "Die",
 "artist": "Gazo",
 "year": 2022,
@@ -12837,6 +13626,21 @@
 {
 "w": "tendresse",
 "x": "contre un peu d'tendresse de temps en temps"
+}
+]
+},
+{
+"title": "L'enfer",
+"artist": "Stromae",
+"year": 2022,
+"words": [
+{
+"w": "réfléchir",
+"x": "Justement, réfléchir C'est bien l'problème avec toi"
+},
+{
+"w": "télé",
+"x": "qu'y a que moi qui ai la télé"
 }
 ]
 },
@@ -12985,6 +13789,36 @@
 {
 "w": "nuage",
 "x": "On fera l'amour dans les nuages"
+}
+]
+},
+{
+"title": "Aspiration",
+"artist": "Zaho de Sagazan",
+"year": 2023,
+"words": [
+{
+"w": "caresse",
+"x": "Madame caresse la démence"
+},
+{
+"w": "cigarette",
+"x": "Dernière cigarette Dernière cigarette"
+}
+]
+},
+{
+"title": "Doudou",
+"artist": "Aya Nakamura",
+"year": 2023,
+"words": [
+{
+"w": "avenir",
+"x": "En moi, tu pourrais voir nos projets, l'avenir"
+},
+{
+"w": "brûler",
+"x": "Mais nous brûler les ailes, il faudrait éviter"
 }
 ]
 },
@@ -13359,6 +14193,17 @@
 {
 "w": "souvenir",
 "x": "un peu de voyages et des souvenirs heureux"
+}
+]
+},
+{
+"title": "Ciel",
+"artist": "Gims",
+"year": 2024,
+"words": [
+{
+"w": "galère",
+"x": "me suis partout et même dans mes galères"
 }
 ]
 },
@@ -13748,6 +14593,17 @@
 {
 "w": "prison",
 "x": "Mais son amour est une prison"
+}
+]
+},
+{
+"title": "Ne te regarde pas",
+"artist": "Zaho de Sagazan",
+"year": 2025,
+"words": [
+{
+"w": "retenir",
+"x": "Qu'allez-vous retenir de moi"
 }
 ]
 },
