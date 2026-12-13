@@ -48,8 +48,11 @@ Le catalogue (`src/cards/songs.json`) est construit à partir des **vraies parol
    jamais versionné). Une chanson introuvable sur LRCLIB est écartée ; une chanson qui n'est pas en
    français aussi.
 3. `python3 scripts/catalogue/build.py` : cherche dans les paroles les mots du vocabulaire
-   (`vocab.txt` : noms, adjectifs et verbes, avec leurs pluriels, féminins et conjugaisons) et garde
-   pour chacun un extrait de 8 mots au plus, tel quel. Les mots du titre sont exclus.
+   (`vocab.txt` : noms communs, adjectifs, verbes à l'infinitif et adverbes, avec leurs pluriels,
+   féminins et conjugaisons) et garde pour chacun un extrait de 8 mots au plus, tel quel. Les mots du
+   titre sont exclus. Le vocabulaire évite les mots d'une syllabe et les plus banals (« fort », « vie »,
+   « amour ») et vise des mots de plusieurs syllabes ; un mot n'y entre que s'il est dans au plus 45
+   chansons, et ne devient une carte que s'il est dans au moins 3.
 
 L'app ne contient que ces courts extraits, jamais les paroles complètes. Un mot devient une carte s'il
 est dans au moins 3 chansons ; une carte propose au plus 12 chansons, prises dans toutes les décennies.

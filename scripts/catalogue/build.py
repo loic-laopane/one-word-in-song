@@ -22,7 +22,8 @@ def core(tok):
     """Mot nu : minuscules, sans élision ni ponctuation (« l'amour, » → amour)."""
     t = low(tok)
     t = re.sub(r"^[^\w]+|[^\w]+$", '', t)
-    t = re.sub(r"^(?:[^\W\d_]{1,3}')+", '', t)  # l', d', qu', jusqu'…
+    # Élisions seulement (l', d', qu', jusqu'…) : « sûr'ment » n'est pas « ment ».
+    t = re.sub(r"^(?:(?:l|d|j|m|t|s|n|c|qu|jusqu|lorsqu|puisqu|quoiqu)')+", '', t)
     return t
 
 
@@ -59,9 +60,21 @@ def adj_forms(w):
 def verb_forms(w):
     n = low(w)
     st = n[:-2]
-    g = st + 'e' if st.endswith('g') else st  # nager → nageons, nageais
+    # nager → nageons, nageais ; avancer → avançons, avançait
+    g = st + 'e' if st.endswith('g') else st[:-1] + 'ç' if st.endswith('c') else st
     ends = ['e', 'es', 'ent', 'ez', 'é', 'ée', 'és', 'ées', 'er', 'erai', 'eras', 'era', 'erons', 'erez', 'eront', 'erais', 'erait', 'eraient']
     return {st + e for e in ends} | {g + e for e in ['ons', 'ais', 'ait', 'aient', 'ant']}
+
+
+def verb2_forms(w):
+    """Verbes du 2e groupe (rougir, fleurir) : présent, imparfait, participe, futur, conditionnel."""
+    st = low(w)[:-2]
+    ends = ['ir', 'is', 'it', 'issons', 'issez', 'issent', 'issais', 'issait', 'issaient', 'issant', 'i', 'ie', 'ies',
+            'irai', 'iras', 'ira', 'irons', 'irez', 'iront', 'irais', 'irait', 'iraient', 'isse']
+    return {st + e for e in ends}
+
+
+VERBS = set()
 
 
 def load_vocab():
@@ -70,12 +83,15 @@ def load_vocab():
         line = line.strip()
         if not line or line.startswith('#'): continue
         kind, rest = line.split(' ', 1)
+        if kind in ('v', 'v2'): VERBS.add(rest.split(':', 1)[0].strip())
         if ':' in rest:
             w, forms = rest.split(':', 1)
             vocab[w.strip()] = {low(x) for x in forms.split()}
             continue
         w = rest.strip()
-        f = noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else verb_forms(w)
+        # n nom, a adjectif, v verbe en -er, v2 verbe en -ir (2e groupe), r adverbe (invariable)
+        f = (noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else verb2_forms(w) if kind == 'v2'
+             else {low(w)} if kind == 'r' else verb_forms(w))
         vocab[w] = vocab.get(w, set()) | f
     return vocab
 
@@ -106,6 +122,7 @@ def snippet(line_tokens, i):
 
 def main():
     vocab = load_vocab()
+    verbs = VERBS
     form_to_word = collections.defaultdict(set)
     for w, fs in vocab.items():
         for f in fs: form_to_word[f].add(w)
@@ -137,12 +154,14 @@ def main():
                     cand = (clean, count[line], -abs(i - len(toks) / 2), x)
                     if w not in found or cand[:3] > found[w][:3]: found[w] = cand
         words = [{'w': w, 'x': c[3]} for w, c in sorted(found.items(), key=lambda kv: norm(kv[0]))]
-        if len(words) < 4:
+        if len(words) < 3:
             rejected.append(f"trop peu de mots ({len(words)}) : {s['artist']} – {s['title']}")
             continue
         songs.append({'title': s['title'], 'artist': s['artist'], 'year': s['year'], 'words': words})
     songs.sort(key=lambda s: (s['year'], s['title']))
     json.dump(songs, open(OUT, 'w'), ensure_ascii=False, indent=0)
+    # Verbes du vocabulaire : l'app ne coupe -er/-ir/-re que pour eux (« avenir » n'est pas un verbe).
+    json.dump(sorted(verbs), open(os.path.join(os.path.dirname(OUT), 'verbs.json'), 'w'), ensure_ascii=False, indent=0)
     for x in rejected: print('ÉCARTÉE', x)
     by = collections.defaultdict(list)
     for s in songs:

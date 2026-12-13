@@ -64,3 +64,15 @@ describe('construction des cartes', () => {
     expect(highlight('elle a fait de ma vie des cocottes en papier', 'papier')).toContain('<mark>papier</mark>');
   });
 });
+
+describe('formes des mots du catalogue', () => {
+  it('ne coupe la terminaison que des verbes', () => {
+    expect(isFormOf('aventure', 'avenir')).toBe(false);
+    expect(isFormOf('avenir', 'avenir')).toBe(true);
+    expect(isFormOf('oreille', 'oreiller')).toBe(false);
+    expect(isFormOf('mensonge', 'mentir')).toBe(false);
+    expect(isFormOf('mens', 'mentir')).toBe(true);
+    expect(isFormOf('grandissaient', 'grandir')).toBe(true);
+    expect(isFormOf('avançait', 'avancer')).toBe(true);
+  });
+});
