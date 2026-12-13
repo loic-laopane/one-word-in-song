@@ -5,7 +5,7 @@ const {chromium}=require('playwright');const fs=require('fs');const path=require
 const OUT=path.join(__dirname,'..','assets');
 const FONT=path.join(__dirname,'..','node_modules/@fontsource/rubik/files/rubik-latin-800-normal.woff2');
 const K='#2f6fe0', KD='#0d1638', CREAM='#f4ead5', PINK='#ff2e88';
-// Logo du verso des cartes (src/ui/card.ts, LOGO) : un vinyle traversé du titre.
+// Logo de l'app (icône et écran de démarrage) : un vinyle traversé du titre. Les versos des cartes ont leur propre dessin (src/ui/card.ts).
 const logo=`
   <circle cx="100" cy="150" r="60" fill="#0b0c16" stroke="${K}" stroke-width="6"/>
   <g fill="none" stroke="${CREAM}" stroke-width="1.1" opacity=".22"><circle cx="100" cy="150" r="52"/><circle cx="100" cy="150" r="45"/><circle cx="100" cy="150" r="38"/><circle cx="100" cy="150" r="31"/></g>

@@ -82,3 +82,10 @@ describe('chacun pour soi : réseau', () => {
     expect(allowed({ t: 'nextTeam' }, 'bob', lobby, g, ui)).toBe(true);
   });
 });
+
+describe('chacun pour soi : joueurs partis', () => {
+  it('ne comptent pas pour lancer', () => {
+    const l: Lobby = { ...lobby, players: lobby.players.map((p, i) => ({ ...p, online: i === 0 })) };
+    expect(startProblem(l)).toMatch(/au moins 2/);
+  });
+});

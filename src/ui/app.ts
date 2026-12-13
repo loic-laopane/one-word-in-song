@@ -269,6 +269,7 @@ export function mountApp(root: HTMLElement): void {
   /** Ouvre Classique ou Wi-Fi avec les réglages par défaut (et les dernières équipes). */
   function openMode(v: 'classic' | 'lan') {
     state.settings = sanitizeSettings(JSON.parse(JSON.stringify(state.defaults)) as Settings);
+    if (v === 'lan' && state.lanSolo) state.settings.perTurn = 1; // chacun pour soi : une carte par joueur
     state.picking = null;
     state.view = v;
     render();
@@ -418,9 +419,11 @@ export function mountApp(root: HTMLElement): void {
       syncNames();
       const typed = view.querySelector<HTMLInputElement>('#lan-name')?.value.trim();
       if (typed) setPlayerName(typed); // le prénom déjà saisi reste après le changement de mode
-      state.lanSolo = b.dataset.solo === '1';
+      const solo = b.dataset.solo === '1';
+      if (solo === state.lanSolo) return;
+      state.lanSolo = solo;
       // Chacun pour soi : une carte par joueur, puis au suivant (modifiable).
-      s.perTurn = state.lanSolo ? 1 : state.defaults.perTurn;
+      s.perTurn = solo ? 1 : state.defaults.perTurn;
       rerender();
     }));
     view.querySelectorAll<HTMLButtonElement>('[data-pick]').forEach((b) => {
@@ -1052,8 +1055,8 @@ export function mountApp(root: HTMLElement): void {
           ? '<p class="note">Chacun pour soi : à ton tour, tu tires une carte et tu dis le mot ; les autres cherchent les chansons.</p>'
           : '<p class="note">Choisis ton équipe. Celui qui tire voit la réponse ; son partenaire lit les mots à voix haute.</p>'}
       ${l.solo ? `<div class="lteam solo-list">
-          <div class="lt-head"><b>Chacun pour soi</b><span>${l.players.length} / ${LIMITS.players.max} joueurs</span></div>
-          <ul>${l.players.map((p, i) => `<li class="${p.online ? '' : 'off'}" style="${tint(paletteColor(TEAM_PALETTE[i]?.id))}"><i></i>${esc(p.name)}${p.id === lan.me ? ' <em>(toi)</em>' : ''}${p.host ? ' <em>· hôte</em>' : ''}${p.online ? '' : ' <em>· déconnecté</em>'}</li>`).join('')}</ul>
+          <div class="lt-head"><b>Chacun pour soi</b><span>${l.players.filter((p) => p.online).length} / ${LIMITS.players.max} joueurs</span></div>
+          <ul>${l.players.map((p) => `<li class="${p.online ? '' : 'off'}" style="${tint(paletteColor(TEAM_PALETTE[l.players.filter((x) => x.online).indexOf(p)]?.id))}"><i></i>${esc(p.name)}${p.id === lan.me ? ' <em>(toi)</em>' : ''}${p.host ? ' <em>· hôte</em>' : ''}${p.online ? '' : ' <em>· déconnecté</em>'}</li>`).join('')}</ul>
           <p class="note">On tire les cartes dans cet ordre.</p>
         </div>` : ''}
       <div class="lteams"${l.solo ? ' hidden' : ''}>${l.teams.map((t, i) => {
@@ -1089,12 +1092,14 @@ export function mountApp(root: HTMLElement): void {
     const lan = state.lan;
     if (!lan?.host || !lan.lobby || startProblem(lan.lobby)) return;
     const l = lan.lobby;
-    // Chacun pour soi : les « équipes » de la partie sont les joueurs, dans leur ordre d'arrivée.
+    // Chacun pour soi : les « équipes » de la partie sont les joueurs connectés, dans leur ordre d'arrivée
+    // (un joueur parti du salon n'a pas de tour : la partie l'attendrait).
+    const seated = l.players.filter((p) => p.online);
     const settings = l.solo
-      ? sanitizeSettings({ ...state.settings, solo: true, teams: l.players.map((p) => p.name), colors: TEAM_PALETTE.slice(0, l.players.length).map((c) => c.id) })
+      ? sanitizeSettings({ ...state.settings, solo: true, teams: seated.map((p) => p.name), colors: TEAM_PALETTE.slice(0, seated.length).map((c) => c.id) })
       : sanitizeSettings({ ...state.settings, teams: l.teams, colors: l.colors });
     const game = newGame(settings, true);
-    if (l.solo) game.players = l.players.map((p) => p.id);
+    if (l.solo) game.players = seated.map((p) => p.id);
     l.started = true;
     lan.host.changed();
     hostBroadcast({ t: 'start', game });

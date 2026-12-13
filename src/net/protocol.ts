@@ -112,7 +112,7 @@ export const MIN_PER_TEAM = 2;
 /** Ce qui manque pour lancer : chaque équipe a au moins 2 joueurs, et tout le monde a choisi. */
 export function startProblem(lobby: Lobby): string | null {
   if (lobby.solo) {
-    const n = lobby.players.length;
+    const n = lobby.players.filter((p) => p.online).length; // les joueurs partis n'auront pas de tour
     if (n < LIMITS.players.min) return `Il faut au moins ${LIMITS.players.min} joueurs.`;
     if (n > LIMITS.players.max) return `${LIMITS.players.max} joueurs au plus.`;
     return null;

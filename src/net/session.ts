@@ -85,7 +85,7 @@ export class HostSession {
     let p = this.lobby.players.find((x) => x.id === id);
     if (!p) {
       if (this.lobby.started) { this.send(peer, { t: 'refused', reason: 'La partie a déjà commencé.' }); return; }
-      if (this.lobby.solo && this.lobby.players.length >= LIMITS.players.max) {
+      if (this.lobby.solo && this.lobby.players.filter((x) => x.online).length >= LIMITS.players.max) {
         this.send(peer, { t: 'refused', reason: `La partie est complète (${LIMITS.players.max} joueurs).` });
         return;
       }
