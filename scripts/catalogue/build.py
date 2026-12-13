@@ -64,6 +64,14 @@ def verb_forms(w):
     return {st + e for e in ends} | {g + e for e in ['ons', 'ais', 'ait', 'aient', 'ant']}
 
 
+def verb2_forms(w):
+    """Verbes du 2e groupe (rougir, fleurir) : présent, imparfait, participe, futur, conditionnel."""
+    st = low(w)[:-2]
+    ends = ['ir', 'is', 'it', 'issons', 'issez', 'issent', 'issais', 'issait', 'issaient', 'issant', 'i', 'ie', 'ies',
+            'irai', 'iras', 'ira', 'irons', 'irez', 'iront', 'irais', 'irait', 'iraient', 'isse']
+    return {st + e for e in ends}
+
+
 def load_vocab():
     vocab = {}
     for line in open(os.path.join(D, 'vocab.txt'), encoding='utf-8'):
@@ -75,7 +83,9 @@ def load_vocab():
             vocab[w.strip()] = {low(x) for x in forms.split()}
             continue
         w = rest.strip()
-        f = noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else verb_forms(w)
+        # n nom, a adjectif, v verbe en -er, v2 verbe en -ir (2e groupe), r adverbe (invariable)
+        f = (noun_forms(w) if kind == 'n' else adj_forms(w) if kind == 'a' else verb2_forms(w) if kind == 'v2'
+             else {low(w)} if kind == 'r' else verb_forms(w))
         vocab[w] = vocab.get(w, set()) | f
     return vocab
 
