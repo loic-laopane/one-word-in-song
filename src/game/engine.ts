@@ -193,11 +193,14 @@ export function startCard(game: Game): string {
   return id;
 }
 
-/** Un joueur buzze : refusé si quelqu'un répond déjà. Un autre joueur que celui en pénalité la lève. */
+/**
+ * Un joueur buzze : refusé si quelqu'un répond déjà. La pénalité tombe : un autre a buzzé, ou celui
+ * qui s'était trompé a fini d'attendre (l'hôte refuse son buzz avant).
+ */
 export function startBuzz(game: Game, by: string): boolean {
   if (game.phase !== 'card' || game.buzz) return false;
   game.buzz = { by, state: 'answer' };
-  if (game.lock && game.lock !== by) game.lock = null;
+  game.lock = null;
   return true;
 }
 

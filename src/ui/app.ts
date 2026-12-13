@@ -888,7 +888,11 @@ export function mountApp(root: HTMLElement): void {
     const lan = state.lan;
     if (!lan?.host || !lan.lobby || !allowed(a, from, lan.lobby, state.game, { awaitDraw: state.awaitDraw, remainingMs: null, ...buzzUi() })) return;
     // Buzzer : l'hôte dit qui a buzzé, et fige le chrono pour tout le monde au même temps restant.
-    if (a.t === 'buzz') a = { t: 'buzz', by: from, ms: Math.round(countdown?.remaining ?? state.game!.settings.seconds * 1000) };
+    if (a.t === 'buzz') {
+      const ms = Math.round(countdown?.remaining ?? state.game!.settings.seconds * 1000);
+      if (ms < 250) return; // trop tard : le temps de la carte est écoulé (ou presque)
+      a = { t: 'buzz', by: from, ms };
+    }
     lan.host.dispatch(a);
     applyAction(a);
   }
@@ -1540,7 +1544,7 @@ export function mountApp(root: HTMLElement): void {
     if (!el) return;
     const canGo = () => state.game === g && (
       mode === 'next' ? g.phase === 'result' && !state.awaitDraw
-        : mode === 'play' ? g.phase === 'card' && !root.querySelector('.modal')
+        : mode === 'play' ? g.phase === 'card' && !root.querySelector('.modal') && g.buzz?.state !== 'answer'
           : g.phase === 'summary' && state.outro === 'outcome');
     const go = () => {
       if (mode === 'outro') { clearTable(g); return; }

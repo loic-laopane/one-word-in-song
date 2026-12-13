@@ -176,7 +176,7 @@ export function allowed(a: Action, from: string, lobby: Lobby, game: Game | null
       if (!drawer || game.phase !== 'card' || (a.d !== 1 && a.d !== -1) || answering) return false;
       if (a.d === -1) return game.extra > 0;
       return !solo || canCredit(game, a.by);
-    case 'finish': return drawer && game.phase === 'card';
+    case 'finish': return drawer && game.phase === 'card' && !answering; // on laisse finir celui qui répond
     // Seuls ceux qui cherchent buzzent, un à la fois, chrono lancé (pas pendant le décompte de reprise).
     case 'buzz':
       return game.phase === 'card' && game.settings.buzzer === true && !game.buzz && roleOf(lobby, game, from) === 'partner'

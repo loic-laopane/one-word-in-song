@@ -57,7 +57,8 @@ describe('buzzer : déroulé', () => {
     expect(g.buzz).toMatchObject({ state: 'wrong' });
     expect(g.lock).toBe('bob');
     endBuzz(g);
-    startBuzz(g, 'bob'); // l'hôte refuse avant (pénalité en cours) ; le moteur ne garde que le dernier fautif
+    startBuzz(g, 'bob'); // pénalité finie (l'hôte refuse avant) : il peut rebuzzer
+    expect(g.lock).toBeNull();
     judgeBuzz(g, false, { timeout: true });
     expect(g.buzz).toMatchObject({ state: 'wrong', timeout: true });
     endBuzz(g);
@@ -105,5 +106,10 @@ describe('buzzer : règles de l’hôte', () => {
     expect(allowed({ t: 'resume' }, 'bob', lobby, g, ui)).toBe(false);
     expect(allowed({ t: 'resume' }, 'ana', lobby, g, ui)).toBe(true);
     expect(allowed({ t: 'finish' }, 'ana', lobby, g, ui)).toBe(true);
+  });
+  it('on ne termine pas la carte pendant une réponse', () => {
+    const g = newSolo();
+    startBuzz(g, 'bob');
+    expect(allowed({ t: 'finish', pass: true }, 'ana', lobby, g, ui)).toBe(false);
   });
 });
