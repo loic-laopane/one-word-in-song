@@ -401,7 +401,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .song-card .tick{flex:none;width:5.6cqw;height:5.6cqw;margin-top:.4cqw;border-radius:50%;border:.6cqw solid #c9cce0;display:grid;place-items:center;color:#fff}
 .song-card .tick svg{width:80%;height:80%}
 .song-card li.ok .tick,.ans-btn.ok .tick{background:var(--c2);border-color:var(--c2)}
-.song-card li:not(.ok) .tick svg{display:none}
+.song-card .answers:not(.play) li:not(.ok) .tick svg{display:none}
 .ans-btn{all:unset;box-sizing:border-box;display:flex;align-items:flex-start;gap:2cqw;width:100%;padding:1.8cqw 2.4cqw;border-radius:3cqw;cursor:pointer;-webkit-tap-highlight-color:transparent}
 .ans-btn:focus-visible{outline:3px solid var(--c1)}
 .answers.play li{padding:0;background:#f5f1fb}
@@ -448,3 +448,36 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .ttl{font-size:clamp(20px,5.4vw,28px)}
 .gstatus h2{font-size:clamp(18px,5.4vw,26px)}
 .panel h2{font-size:20px}
+
+/* ---------- Recto : billet de concert ----------
+   En-tête sombre (niveau à la couleur de l'équipe, égaliseur pour la difficulté), mot posé sur une portée,
+   perforation de ticket, puis la setlist numérotée. */
+.song-card{background:#fffdf7}
+.song-card .top{background:var(--ink);color:#fff;border-bottom:1.1cqw solid var(--k)}
+.song-card .lvl{display:inline-flex;align-items:center;gap:1.4cqw;padding:.9cqw 2.8cqw .9cqw 2cqw;border-radius:999px;background:var(--k);color:var(--ki,#fff);
+  font-family:var(--display);font-weight:400;font-size:3.4cqw;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
+.song-card .lvl .note{width:3.6cqw;height:3.6cqw;flex:none}
+.song-card .eqd{display:flex;align-items:flex-end;gap:1cqw;height:4.4cqw}
+.song-card .eqd i{width:1.5cqw;border-radius:.6cqw;background:#ffffff33}
+.song-card .eqd i:nth-child(1){height:40%}.song-card .eqd i:nth-child(2){height:70%}.song-card .eqd i:nth-child(3){height:100%}
+.song-card .eqd i.on{background:var(--k);box-shadow:0 0 1.6cqw var(--k)}
+/* Le mot sur une portée de cinq lignes, à l'échelle du mot (em). */
+.song-card .word{position:relative;color:var(--ink);
+  background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--k) 30%,transparent) 0 .03em,transparent .03em .19em) center/100% .79em no-repeat,
+  color-mix(in srgb,var(--k) 9%,#fffdf7)}
+.song-card .word{text-shadow:0 0 .06em #fffdf7,0 0 .06em #fffdf7,0 0 .12em #fffdf7}
+/* Perforation : pointillés et deux encoches demi-cercle. */
+.song-card .perf{flex:none;position:relative;height:5cqw;background:color-mix(in srgb,var(--k) 9%,#fffdf7) top/100% 50% no-repeat,#fffdf7}
+.song-card .perf::before{content:'';position:absolute;left:6cqw;right:6cqw;top:50%;border-top:.6cqw dashed #cfc5df}
+.song-card .perf::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 50%,var(--felt2) 2.5cqw,transparent 2.6cqw),radial-gradient(circle at 100% 50%,var(--felt2) 2.5cqw,transparent 2.6cqw)}
+.song-card .count{font-family:var(--display);font-size:3.2cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.song-card.mode-word .seek{background:transparent;border:.5cqw dashed color-mix(in srgb,var(--k) 45%,#cfc5df)}
+/* Setlist : lignes séparées en pointillés, numéro de piste dans le rond (remplacé par la coche une fois trouvée). */
+.song-card .answers{gap:0}
+.song-card .answers li,.answers.play li{background:transparent;border-radius:2.4cqw;border-bottom:.35cqw dashed #e4dcef}
+.song-card .answers li:last-child{border-bottom:0}
+.song-card .answers li.ok,.answers.play li:has(.ans-btn.ok){background:color-mix(in srgb,var(--c2) 16%,#fff);border-bottom-color:transparent}
+.song-card .tick{border-color:var(--ink);color:#fff}
+.song-card .tick b{font-size:3cqw;font-weight:800;color:var(--ink);line-height:1}
+.song-card li.ok .tick b,.ans-btn.ok .tick b{display:none}
+.song-card .answers .t b{font-weight:800}
