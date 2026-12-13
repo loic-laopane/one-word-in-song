@@ -27,6 +27,8 @@ export interface CardOptions {
   flagged?: readonly string[];
   /** Affiche les boutons drapeau en mode reveal. */
   flags?: boolean;
+  /** Chacun pour soi : joueur qui a trouvé chaque chanson (identifiant de la chanson → nom). */
+  by?: Readonly<Record<string, string>>;
 }
 
 /** Taille du mot (en % de la largeur de la carte) : le mot le plus long doit tenir sur une ligne. */
@@ -45,7 +47,8 @@ export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): str
     ? `<p class="seek">Trouvez une chanson française<br>qui contient ce mot</p>`
     : `<ol class="answers${mode === 'play' ? ' play' : ''}">${card.answers.map((a, i) => {
       const ok = found.includes(a.song);
-      const body = `<span class="t"><b>${esc(a.title)}</b> <small>${esc(a.artist)}${a.year ? ` · ${a.year}` : ''}</small></span>
+      const who = opts.by?.[a.song];
+      const body = `<span class="t"><b>${esc(a.title)}</b> <small>${esc(a.artist)}${a.year ? ` · ${a.year}` : ''}</small>${who ? ` <em class="by">${esc(who)}</em>` : ''}</span>
           <span class="ex">« ${highlight(esc(a.extract), card.word)} »</span>`;
       if (mode === 'play') {
         return `<li><button type="button" class="ans-btn${ok ? ' ok' : ''}" data-song="${esc(a.song)}" aria-pressed="${ok}"><i class="tick" aria-hidden="true"><b>${i + 1}</b>${CHECK}</i><span class="body">${body}</span></button></li>`;
@@ -64,26 +67,26 @@ export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): str
   </article>`;
 }
 
-/** Logo (coordonnées 200 × 300, centré en 100,150) : un vinyle traversé du titre. Partagé avec scripts/make-icons.cjs. */
-export const LOGO = `
-      <circle cx="100" cy="150" r="60" fill="#0b0c16" stroke="var(--k)" stroke-width="6"/>
-      <g fill="none" stroke="var(--cream)" stroke-width="1.1" opacity=".22"><circle cx="100" cy="150" r="52"/><circle cx="100" cy="150" r="45"/><circle cx="100" cy="150" r="38"/><circle cx="100" cy="150" r="31"/></g>
-      <path d="M62 120a48 48 0 0 1 30-17" fill="none" stroke="var(--cream)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
-      <circle cx="100" cy="150" r="17" fill="var(--k)"/><circle cx="100" cy="150" r="3.2" fill="var(--cream)"/>
-      <g transform="rotate(-9 100 150)" text-anchor="middle" font-weight="800" paint-order="stroke">
-        <text x="100" y="112" font-size="27" textLength="150" lengthAdjust="spacingAndGlyphs" fill="var(--cream)" stroke="#0009" stroke-width="2">ONE WORD</text>
-        <rect x="52" y="186" width="96" height="24" rx="12" fill="var(--k)"/>
-        <text x="100" y="204" font-size="15" letter-spacing="2.5" fill="var(--ki,#fff)">IN SONG</text>
+/**
+ * Verso d'une carte, à la couleur de l'équipe : un micro d'où partent des ondes sonores, le titre en
+ * lettres d'affiche et un égaliseur en bas. Pas de cadre : les ondes vont jusqu'au bord.
+ */
+const BACK = `
+      <g fill="none" stroke="var(--k)" stroke-width="2.4"><circle cx="100" cy="124" r="40" opacity="0.75"/><circle cx="100" cy="124" r="54" opacity="0.55"/><circle cx="100" cy="124" r="68" opacity="0.4"/><circle cx="100" cy="124" r="82" opacity="0.28"/><circle cx="100" cy="124" r="96" opacity="0.19"/><circle cx="100" cy="124" r="112" opacity="0.12"/><circle cx="100" cy="124" r="130" opacity="0.08"/></g>
+      <circle cx="100" cy="124" r="30" fill="var(--k)"/>
+      <g fill="none" stroke="var(--ki,#fff)" stroke-width="3.2" stroke-linecap="round">
+        <rect x="92" y="103" width="16" height="27" rx="8" fill="var(--ki,#fff)" stroke="none"/>
+        <path d="M84 121a16 16 0 0 0 32 0M100 137v8M92 145h16"/>
       </g>
-      <g fill="var(--k)"><path d="M160 226v20a5 5 0 1 1-2-4v-12l12-3v15a5 5 0 1 1-2-4v-15z" opacity=".9"/><path d="M40 62v17a4.5 4.5 0 1 1-2-3.6V62z" opacity=".75"/></g>`;
+      <g text-anchor="middle" font-family="Bungee,Rubik,sans-serif">
+        <text x="100" y="206" font-size="22" fill="#fff">ONE WORD</text>
+        <text x="100" y="227" font-size="12" letter-spacing="5" fill="var(--k)">IN SONG</text>
+      </g>
+      <g fill="var(--k)" opacity=".8"><rect x="29" y="270" width="7" height="10" rx="3.5"/><rect x="40" y="262" width="7" height="18" rx="3.5"/><rect x="51" y="252" width="7" height="28" rx="3.5"/><rect x="62" y="264" width="7" height="16" rx="3.5"/><rect x="73" y="246" width="7" height="34" rx="3.5"/><rect x="84" y="256" width="7" height="24" rx="3.5"/><rect x="95" y="240" width="7" height="40" rx="3.5"/><rect x="106" y="256" width="7" height="24" rx="3.5"/><rect x="117" y="246" width="7" height="34" rx="3.5"/><rect x="128" y="264" width="7" height="16" rx="3.5"/><rect x="139" y="252" width="7" height="28" rx="3.5"/><rect x="150" y="262" width="7" height="18" rx="3.5"/><rect x="161" y="270" width="7" height="10" rx="3.5"/></g>`;
 
-/** Verso d'une carte, à la couleur de l'équipe : fond sombre, liseré crème, vinyle et titre. */
 export function renderBack(color: Tint): string {
   return `<article class="card back" style="${tint(color)}" aria-hidden="true">
-    <svg viewBox="0 0 200 300" font-family="Rubik,sans-serif">
-      <rect x="9" y="9" width="182" height="282" rx="13" fill="none" stroke="var(--cream)" stroke-width="2.4"/>
-      <g fill="var(--k)" opacity=".35"><rect x="30" y="34" width="40" height="5" rx="2.5"/><rect x="76" y="34" width="14" height="5" rx="2.5"/><rect x="130" y="262" width="40" height="5" rx="2.5"/><rect x="110" y="262" width="14" height="5" rx="2.5"/></g>${LOGO}
-    </svg>
+    <svg viewBox="0 0 200 300">${BACK}</svg>
   </article>`;
 }
 

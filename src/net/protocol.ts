@@ -6,7 +6,7 @@
  * les mêmes fonctions du jeu tournent partout, donc les mêmes animations au même moment.
  * Un invité qui (re)vient reçoit un instantané complet.
  */
-import type { Game } from '../game/engine';
+import { canCredit, LIMITS, type Game } from '../game/engine';
 
 export interface LanPlayer {
   /** Identifiant durable du joueur (garde sa place s'il revient). */
@@ -30,14 +30,18 @@ export interface Lobby {
   started: boolean;
   /** Code à saisir pour rejoindre sans la découverte automatique. */
   code: string | null;
+  /** Chacun pour soi : pas d'équipes, chaque joueur tire à son tour (dans l'ordre d'arrivée). */
+  solo?: boolean;
 }
 
 export type Action =
   | { t: 'start'; game: Game }
   | { t: 'draw' }
-  | { t: 'toggle'; song: string }
-  | { t: 'extra'; d: 1 | -1 }
-  | { t: 'finish' }
+  /** `by` : chacun pour soi, le joueur qui a trouvé la chanson. */
+  | { t: 'toggle'; song: string; by?: number }
+  | { t: 'extra'; d: 1 | -1; by?: number }
+  /** `pass` : carte glissée à gauche pendant la recherche, on passe directement à la suivante. */
+  | { t: 'finish'; pass?: boolean }
   | { t: 'timeout' }
   | { t: 'next' }
   | { t: 'nextTeam' }
@@ -84,7 +88,20 @@ export function drawerOf(lobby: Lobby, team: number, round: number): LanPlayer |
   return list.length ? list[(Math.max(1, round) - 1) % list.length] : null;
 }
 
+/** Chacun pour soi : le joueur qui tire est celui dont c'est le tour (game.team est son index). */
+export function drawerOfGame(lobby: Lobby, game: Game): LanPlayer | null {
+  if (game.players) return lobby.players.find((p) => p.id === game.players![game.team]) ?? null;
+  return drawerOf(lobby, game.team, game.round);
+}
+
+/** Chacun pour soi : index du joueur dans la partie (-1 s'il n'y joue pas). */
+export const soloIndex = (game: Game, id: string) => game.players?.indexOf(id) ?? -1;
+
 export function roleOf(lobby: Lobby, game: Game, me: string): Role {
+  if (game.players) {
+    if (!game.players.includes(me)) return 'spectator';
+    return game.players[game.team] === me ? 'drawer' : 'partner';
+  }
   const p = lobby.players.find((x) => x.id === me);
   if (!p || p.team !== game.team) return 'spectator';
   return drawerOf(lobby, game.team, game.round)?.id === me ? 'drawer' : 'partner';
@@ -94,6 +111,12 @@ export const MIN_PER_TEAM = 2;
 
 /** Ce qui manque pour lancer : chaque équipe a au moins 2 joueurs, et tout le monde a choisi. */
 export function startProblem(lobby: Lobby): string | null {
+  if (lobby.solo) {
+    const n = lobby.players.length;
+    if (n < LIMITS.players.min) return `Il faut au moins ${LIMITS.players.min} joueurs.`;
+    if (n > LIMITS.players.max) return `${LIMITS.players.max} joueurs au plus.`;
+    return null;
+  }
   const waiting = lobby.players.filter((p) => p.team === null);
   if (waiting.length) return `${waiting.map((p) => p.name).join(', ')} ${waiting.length > 1 ? "n'ont" : "n'a"} pas choisi d'équipe.`;
   const short = lobby.teams.findIndex((_, i) => members(lobby, i).length < MIN_PER_TEAM);
@@ -104,7 +127,7 @@ export function startProblem(lobby: Lobby): string | null {
 /** Rejoindre (ou changer d'équipe) avant le début : on prend la dernière place de l'équipe. */
 export function joinTeam(lobby: Lobby, id: string, team: number): boolean {
   const p = lobby.players.find((x) => x.id === id);
-  if (!p || lobby.started || team < 0 || team >= lobby.teams.length || p.team === team) return false;
+  if (!p || lobby.solo || lobby.started || team < 0 || team >= lobby.teams.length || p.team === team) return false;
   p.team = team;
   p.seat = Math.max(0, ...lobby.players.filter((x) => x.team === team && x !== p).map((x) => x.seat + 1));
   return true;
@@ -120,16 +143,24 @@ export const nextTeamIndex = (game: Game) => (game.team + 1) % game.settings.tea
  */
 export function allowed(a: Action, from: string, lobby: Lobby, game: Game | null, ui: UiSync): boolean {
   if (!game) return false;
-  const drawer = drawerOf(lobby, game.team, game.round)?.id === from;
+  const drawer = drawerOfGame(lobby, game)?.id === from;
+  const solo = Boolean(game.players);
   switch (a.t) {
     case 'draw': return drawer && (game.phase === 'ready' || (game.phase === 'result' && ui.awaitDraw)) && game.deck.length > 0;
-    case 'toggle': return drawer && game.phase === 'card' && typeof a.song === 'string';
-    case 'extra': return drawer && game.phase === 'card' && (a.d === 1 || a.d === -1) && (a.d === 1 || game.extra > 0);
+    case 'toggle':
+      if (!drawer || game.phase !== 'card' || typeof a.song !== 'string') return false;
+      // Chacun pour soi : valider une chanson, c'est dire qui l'a trouvée (pas pour l'annuler).
+      return !solo || game.found.includes(a.song) || canCredit(game, a.by);
+    case 'extra':
+      if (!drawer || game.phase !== 'card' || (a.d !== 1 && a.d !== -1)) return false;
+      if (a.d === -1) return game.extra > 0;
+      return !solo || canCredit(game, a.by);
     case 'finish': return drawer && game.phase === 'card';
     case 'next': return drawer && game.phase === 'result' && !ui.awaitDraw;
     case 'nextTeam': {
       if (game.phase !== 'summary') return false;
       if (game.deck.length === 0) return true;
+      if (solo) return game.players![nextTeamIndex(game)] === from;
       return lobby.players.find((p) => p.id === from)?.team === nextTeamIndex(game);
     }
     default: return false;

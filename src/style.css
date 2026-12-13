@@ -479,3 +479,41 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .song-card .tick b{font-size:3cqw;font-weight:800;color:var(--ink);line-height:1}
 .song-card li.ok .tick b,.ans-btn.ok .tick b{display:none}
 .song-card .answers .t b{font-weight:800}
+
+/* ---------- Verso : micro et ondes sonores ---------- */
+.card.back{background:radial-gradient(90% 60% at 50% 41%,color-mix(in srgb,var(--k) 38%,#0c0518),var(--kd) 70%)}
+.card.back svg{display:block}
+
+/* ---------- Passer une carte pendant la recherche, fin de tour automatique ---------- */
+.game.ph-card #drawn{touch-action:pan-y}
+.outro-bar{flex-basis:100%;max-width:240px;height:4px;border-radius:4px;background:#ffffff1f;overflow:hidden}
+.outro-bar i{display:block;height:100%;background:var(--k);transform-origin:left;animation:outro var(--outro,5s) linear forwards}
+@keyframes outro{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+.game.swiping .outro-bar{opacity:.3}
+
+/* ---------- Chacun pour soi ---------- */
+.lteams[hidden],.panel[hidden]{display:none}
+.lteam.solo-list{--k:var(--c3)}
+.solo-list li{display:flex;align-items:center;gap:8px}
+.solo-list li i{width:12px;height:12px;border-radius:50%;background:var(--k);flex:none}
+.gbar .scores.many{flex-wrap:wrap;gap:4px}
+.gbar .scores.many .sc{flex:1 1 22%;padding:3px 8px;font-size:12px;border-radius:10px}
+.gbar .scores.many .sc b{font-size:15px}
+.modal.pick .pickers{display:grid;gap:8px;margin-bottom:14px}
+.pick-p{display:flex;align-items:center;gap:12px;text-align:left;background:color-mix(in srgb,var(--k) 22%,#1a0b33);color:#fff;border:1.5px solid var(--k)}
+.pick-p i{width:14px;height:14px;border-radius:50%;background:var(--k);flex:none}
+.pick-p span{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pick-p b{font-variant-numeric:tabular-nums;opacity:.8}
+.song-card .by{font-style:normal;font-size:3cqw;font-weight:700;padding:.1cqw 1.6cqw;border-radius:999px;background:var(--c2);color:#fff;white-space:nowrap}
+
+/* ---------- Fin de partie : chansons hors liste à ajouter ---------- */
+.end-box{display:grid;gap:16px;justify-items:center;width:min(100%,420px);max-height:100%;overflow:auto}
+.offlist{width:100%}
+.offlist h3{margin:0 0 4px;font-family:var(--display);font-weight:400;font-size:16px}
+.offlist .note{margin:0 0 10px}
+.offlist ul{list-style:none;padding:0;margin:0;display:grid;gap:6px}
+.offlist li{display:flex;align-items:center;gap:10px;padding:8px 8px 8px 14px;border-radius:14px;background:#ffffff12}
+.offlist li span{flex:1;display:grid}
+.offlist small{color:var(--muted);font-size:13px}
+.offlist .btn{min-height:40px;padding:8px 14px}
+.modal.pick h2{font-size:20px;line-height:1.25}
