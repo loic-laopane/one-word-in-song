@@ -8460,6 +8460,10 @@
 "x": "Dédé et Valérie écrit en gros, sur mon"
 },
 {
+"w": "effacer",
+"x": "Les différents s'effaçaient et des rires éclataient"
+},
+{
 "w": "enchaîner",
 "x": "gestes lents, ils prenaient leur temps pour enchaîner"
 },
@@ -10350,6 +10354,10 @@
 "year": 2003,
 "words": [
 {
+"w": "avancer",
+"x": "La nature avançait, y avait pas de chemin"
+},
+{
 "w": "connaître",
 "x": "pas joli joli, et j'connais pas la fin"
 },
@@ -11161,10 +11169,6 @@
 {
 "w": "manteau",
 "x": "Un cortège de manteaux noirs"
-},
-{
-"w": "mentir",
-"x": "C'était nerveux sûr'ment"
 },
 {
 "w": "nerveux",

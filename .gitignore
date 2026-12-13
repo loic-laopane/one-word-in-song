@@ -15,3 +15,7 @@ android/app/release/
 # Clé de debug partagée (voir android/app/build.gradle)
 !android/app/debug.keystore
 scripts/catalogue/.cache/
+
+# Python
+__pycache__/
+*.pyc

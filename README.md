@@ -51,7 +51,8 @@ Le catalogue (`src/cards/songs.json`) est construit à partir des **vraies parol
    (`vocab.txt` : noms communs, adjectifs, verbes à l'infinitif et adverbes, avec leurs pluriels,
    féminins et conjugaisons) et garde pour chacun un extrait de 8 mots au plus, tel quel. Les mots du
    titre sont exclus. Le vocabulaire évite les mots d'une syllabe et les plus banals (« fort », « vie »,
-   « amour ») : des mots de plusieurs syllabes, présents dans 3 à 45 chansons.
+   « amour ») et vise des mots de plusieurs syllabes ; un mot n'y entre que s'il est dans au plus 45
+   chansons, et ne devient une carte que s'il est dans au moins 3.
 
 L'app ne contient que ces courts extraits, jamais les paroles complètes. Un mot devient une carte s'il
 est dans au moins 3 chansons ; une carte propose au plus 12 chansons, prises dans toutes les décennies.
