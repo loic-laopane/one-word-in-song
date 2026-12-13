@@ -16,7 +16,7 @@ import { defaultTeamName, freeColor, TEAM_PALETTE, teamColor as paletteColor, ty
 import { normalize } from '../cards/text';
 import { esc, plural } from './html';
 import { buzz, keepAwake, onBack, onPause, setSilent, setVibrations } from '../native';
-import { beep, buzzerSound, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound } from './sound';
+import { beep, buzzerSound, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound, wrongSound } from './sound';
 import { getLan, type Addr, type FoundGame } from '../net/lan';
 import {
   allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, RESUME_MS, roleOf, startProblem,
@@ -1295,8 +1295,8 @@ export function mountApp(root: HTMLElement): void {
     bz.resumeAt = 0;
     root.querySelector('.modal.pick')?.remove(); // celui qui tire choisissait un joueur : la réponse passe avant
     armAnswer(g, (g.settings.answerSeconds ?? 10) * 1000);
-    buzzerSound();
-    buzz(g.buzz?.by === state.lan?.me ? 'success' : 'warning');
+    // Le son du buzzer, seulement sur le téléphone de celui qui a buzzé ; les autres le voient à l'écran.
+    if (g.buzz?.by === state.lan?.me) { buzzerSound(); buzz('success'); } else buzz('tick');
     render();
   }
 
@@ -1305,7 +1305,10 @@ export function mountApp(root: HTMLElement): void {
     if (bz.timer !== null) clearTimeout(bz.timer);
     bz.timer = null;
     bz.answerEnd = 0;
-    if (g.buzz?.state === 'ok') { successSound(); buzz('success'); } else { oohSound(); buzz('warning'); }
+    // Le verdict sonne sur le téléphone de celui qui a répondu : validation, ou son d'erreur.
+    if (g.buzz?.by === state.lan?.me) {
+      if (g.buzz?.state === 'ok') { successSound(); buzz('success'); } else { wrongSound(); buzz('warning'); }
+    } else buzz('tick');
     render();
   }
 
