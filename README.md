@@ -36,8 +36,9 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
 - **Buzzer** (multijoueur Wi-Fi, activé par défaut) : ceux qui cherchent ont le mot et un buzzer. Le
   premier qui buzze arrête le chrono de la carte (les autres buzzers se désactivent) et a quelques
   secondes (réglable, 10 s par défaut) pour chanter sa réponse. Celui qui tire touche la chanson donnée
-  (ou « Hors liste ») : les points vont à ce joueur ; ou il refuse : tout le monde voit la mauvaise
-  réponse. Il relance ensuite le chrono, après un décompte 3, 2, 1 sur tous les écrans. Celui qui s'est
+  (ou « Hors liste ») : les points vont à ce joueur ; ou il refuse. Tout le monde voit le verdict
+  (bonne ou mauvaise réponse), puis le chrono repart tout seul après un décompte 3, 2, 1 sur tous
+  les écrans. Celui qui s'est
   trompé attend 10 s avant de rebuzzer, sauf si un autre buzze entre-temps.
 - Fin de partie : l'hôte (ou le téléphone en Classique) voit les mots qui ont eu des chansons hors liste
   et peut les noter pour les ajouter au jeu (elles vont dans le rapport de notes).

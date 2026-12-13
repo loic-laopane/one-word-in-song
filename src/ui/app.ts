@@ -19,7 +19,7 @@ import { buzz, keepAwake, onBack, onPause, setSilent, setVibrations } from '../n
 import { beep, buzzerSound, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound, wrongSound } from './sound';
 import { getLan, type Addr, type FoundGame } from '../net/lan';
 import {
-  allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, RESUME_MS, roleOf, startProblem,
+  allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, RESUME_MS, roleOf, VERDICT_MS, startProblem,
   type Action, type Lobby, type Role, type Snapshot,
 } from '../net/protocol';
 import { GuestSession, HostSession, type GuestStatus } from '../net/session';
@@ -426,7 +426,7 @@ export function mountApp(root: HTMLElement): void {
         </section>
         <ul class="rules">
           ${rules}
-          ${lanMode && s.buzzer !== false ? `<li>Buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Celui qui tire la valide ou la refuse, puis relance le chrono (3, 2, 1… c'est reparti).</li>` : ''}
+          ${lanMode && s.buzzer !== false ? `<li>Buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Celui qui tire la valide ou la refuse ; tout le monde voit le verdict, puis le chrono repart après un décompte 3, 2, 1.</li>` : ''}
           <li>Glisse la carte vers la gauche pour passer à la suivante, même avant la fin du temps.</li>
         </ul>
       </div>
@@ -942,7 +942,6 @@ export function mountApp(root: HTMLElement): void {
             onJudge(g);
           }
           break;
-        case 'resume': if (g.phase === 'card' && g.buzz && g.buzz.state !== 'answer') onResume(g, RESUME_MS); break;
         case 'next': if (drawn) swipeToNext(drawn); else { state.awaitDraw = true; render(); } break;
         case 'nextTeam':
           if (outroTimer !== null) { clearTimeout(outroTimer); outroTimer = null; }
@@ -1309,16 +1308,16 @@ export function mountApp(root: HTMLElement): void {
     if (g.buzz?.by === state.lan?.me) {
       if (g.buzz?.state === 'ok') { successSound(); buzz('success'); } else { wrongSound(); buzz('warning'); }
     } else buzz('tick');
+    // Tout le monde lit le verdict, puis un décompte 3, 2, 1 relance le chrono tout seul.
+    scheduleResume(g, VERDICT_MS + RESUME_MS);
     render();
   }
 
-  /** Le chrono va reprendre : décompte 3, 2, 1 sur tous les écrans, pour que personne ne soit surpris. */
-  function onResume(g: Game, ms: number) {
-    endBuzz(g);
+  /** Le chrono reprendra dans `ms` (les 3 dernières secondes, décompte au milieu de tous les écrans). */
+  function scheduleResume(g: Game, ms: number) {
     bz.resumeAt = performance.now() + ms;
     // Celui qui s'est trompé attend encore un peu, à compter de la reprise (sauf si un autre buzze avant).
     if (g.lock) bz.lockUntil = bz.resumeAt + LOCK_MS;
-    render();
   }
 
   /** Horloges du buzzer à l'écran (temps de réponse, décompte de reprise, pénalité). */
@@ -1333,6 +1332,7 @@ export function mountApp(root: HTMLElement): void {
     if (bz.resumeAt) {
       if (now >= bz.resumeAt) {
         bz.resumeAt = 0;
+        endBuzz(g);
         beep(990, 0.3);
         buzz('tick');
         render();
@@ -1340,7 +1340,8 @@ export function mountApp(root: HTMLElement): void {
         return;
       }
       const n = Math.ceil((bz.resumeAt - now) / 1000);
-      if (bz.shown !== `r${n}`) {
+      if (n <= RESUME_MS / 1000 && !view.querySelector('#resume-n')) { render(); return; } // fin du verdict : le décompte apparaît
+      if (n <= RESUME_MS / 1000 && bz.shown !== `r${n}`) {
         bz.shown = `r${n}`;
         beep(660, 0.1);
         buzz('tick');
@@ -1406,7 +1407,7 @@ export function mountApp(root: HTMLElement): void {
       label = b.by === me ? (b.state === 'ok' ? 'Bravo&nbsp;!' : 'Raté&nbsp;!') : 'Pause';
       sub = b.by === me && b.state === 'wrong'
         ? `Tu pourras rebuzzer ${LOCK_MS / 1000} s après la reprise`
-        : 'Le chrono va reprendre';
+        : 'Le chrono reprend dans un instant';
     } else if (bz.resumeAt > now) {
       off = true; cls = 'wait'; label = 'Prêts&nbsp;?'; sub = 'Le chrono reprend';
     } else if (g.lock === me && bz.lockUntil > now) {
@@ -1920,7 +1921,7 @@ export function mountApp(root: HTMLElement): void {
     const bzOn = Boolean(lan && s.buzzer && g.phase === 'card' && g.current);
     const head = bzOn ? buzzHead(g) : '';
     const answering = bzOn && g.buzz?.state === 'answer';
-    const resuming = bzOn && bz.resumeAt > performance.now();
+    const resuming = bzOn && bz.resumeAt > performance.now() && bz.resumeAt - performance.now() <= RESUME_MS;
 
     let status = '';
     let arena = '';
@@ -1973,7 +1974,7 @@ export function mountApp(root: HTMLElement): void {
             </div>`
           : bzOn && g.buzz
             ? `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
-              <button class="btn go big bz-resume" id="bz-resume">${ICON.play}Relancer le chrono</button>`
+              <p class="swipe-text">Le chrono reprend tout seul dans un instant</p>`
             : `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
           <div class="play-bar">
             <button class="btn ghost extra-undo" id="extra-undo" aria-label="Retirer une chanson hors liste"${g.extra ? '' : ' hidden'}>−1</button>
@@ -2064,12 +2065,11 @@ export function mountApp(root: HTMLElement): void {
     };
     on('extra', () => extra(1));
     const once = (id: string, a: Action) => on(id, () => {
-      view.querySelectorAll<HTMLButtonElement>('.bz-bar button, #bz-resume').forEach((x) => { x.disabled = true; }); // en attendant l'hôte
+      view.querySelectorAll<HTMLButtonElement>('.bz-bar button').forEach((x) => { x.disabled = true; }); // en attendant l'hôte
       act(a);
     });
     once('bz-no', { t: 'judge', ok: false });
     once('bz-extra', { t: 'judge', ok: true, extra: true });
-    once('bz-resume', { t: 'resume' });
     on('buzzer', () => {
       const btn = view.querySelector<HTMLButtonElement>('#buzzer')!;
       if (btn.disabled) return;

@@ -50,8 +50,6 @@ export type Action =
   | { t: 'buzz'; by?: string; ms?: number }
   /** Celui qui tire juge la réponse (la chanson trouvée, ou hors liste) ; `timeout` : temps de réponse écoulé (hôte). */
   | { t: 'judge'; ok: boolean; song?: string; extra?: boolean; timeout?: boolean }
-  /** Celui qui tire relance le chrono après sa décision (décompte 3, 2, 1 pour tout le monde). */
-  | { t: 'resume' }
   | { t: 'next' }
   | { t: 'nextTeam' }
   | { t: 'end' };
@@ -125,6 +123,8 @@ export function roleOf(lobby: Lobby, game: Game, me: string): Role {
 /** Buzzer : attente imposée à celui qui s'est trompé, et décompte avant que le chrono reprenne. */
 export const LOCK_MS = 10_000;
 export const RESUME_MS = 3_000;
+/** Buzzer : temps pour lire le verdict (bonne ou mauvaise réponse) avant le décompte de reprise. */
+export const VERDICT_MS = 2_000;
 
 export const MIN_PER_TEAM = 2;
 
@@ -186,7 +186,6 @@ export function allowed(a: Action, from: string, lobby: Lobby, game: Game | null
       if (!a.ok) return true;
       if (a.extra === true) return true;
       return typeof a.song === 'string' && !game.found.includes(a.song);
-    case 'resume': return drawer && game.phase === 'card' && (game.buzz?.state === 'ok' || game.buzz?.state === 'wrong');
     case 'next': return drawer && game.phase === 'result' && !ui.awaitDraw;
     case 'nextTeam': {
       if (game.phase !== 'summary') return false;
