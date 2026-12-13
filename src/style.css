@@ -6,7 +6,7 @@ html{min-height:100%;background:var(--felt2)}
 /* Projecteurs : deux faisceaux depuis le haut, rose et cyan, sur un halo violet. */
 body::before{content:'';position:fixed;inset:0;z-index:-1;pointer-events:none;
   background:conic-gradient(from 160deg at 12% -6%,transparent 0deg,#ff2e8826 10deg,transparent 24deg),conic-gradient(from 176deg at 88% -6%,transparent 0deg,#2de2ff1f 12deg,transparent 26deg),radial-gradient(70% 40% at 50% 100%,#ff2e8818,transparent 70%)}
-body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--felt),var(--felt2)) no-repeat;background-size:100% 100vh;color:#fff;font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,var(--felt),var(--felt2)) no-repeat;background-size:100% 100vh;color:#fff;font:16px/1.5 Outfit,system-ui,sans-serif;overflow-x:clip;-webkit-tap-highlight-color:transparent;isolation:isolate}
 button,input{font:inherit}
 .wrap{max-width:1100px;margin:0 auto;padding:max(16px,env(safe-area-inset-top)) max(16px,4vw,env(safe-area-inset-right)) max(32px,env(safe-area-inset-bottom)) max(16px,4vw,env(safe-area-inset-left))}
 h1{font-size:clamp(26px,4vw,36px);line-height:1.05;letter-spacing:.01em;margin:0;font-weight:400;font-family:var(--display)}
@@ -31,7 +31,6 @@ h2{font-size:clamp(24px,3.4vw,36px);line-height:1.1;letter-spacing:.01em;margin:
 /* Carte */
 .card{background:var(--card);color:var(--ink);border-radius:22px;box-shadow:0 2px 0 #0000001a,0 18px 40px -18px #000a;overflow:hidden;display:flex;flex-direction:column}
 .card .top{display:flex;justify-content:space-between;align-items:center;padding:12px 18px;color:var(--ki,#fff);font-weight:700;font-size:14px;background:var(--k)}
-.card .dots{display:flex;gap:5px}.card .dots i{width:9px;height:9px;border-radius:50%;background:var(--ki,#fff)}
 .card small{display:block;font-size:13px;color:var(--soft)}
 .card .bar{height:8px;background:var(--line)}
 .card .bar div{height:100%;background:var(--k);transform-origin:left}
@@ -161,7 +160,6 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .deck .layer,.deck.empty .slot{border-radius:20px}
 .card:not(.back){aspect-ratio:2/3;container-type:inline-size}
 .card:not(.back) .top{padding:3.4cqw 5cqw;font-size:4.6cqw}
-.card:not(.back) .dots{gap:1.6cqw}.card:not(.back) .dots i{width:2.8cqw;height:2.8cqw}
 .card:not(.back) .bar{height:2.4cqw}
 .card:not(.back) small{font-size:4cqw}
 #drawn,.stage .pic>.card{width:var(--cw);margin-inline:auto}
@@ -246,7 +244,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .lan-box .row .btn{flex:1;min-width:140px}
 .lan-name{display:grid;gap:4px;font-size:14px;color:var(--muted)}
 .lan-name input,.join input{font:inherit;color:#fff;background:var(--deep);border:1px solid #ffffff33;border-radius:12px;padding:10px 12px;min-height:44px}
-.lan-name input.need{border-color:var(--c0);box-shadow:0 0 0 2px #ff5a4e55}
+.lan-name input.need{border-color:var(--c0);box-shadow:0 0 0 2px #ff2e8855}
 .lan-resume{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}
 .lobby .panel,.join .panel{display:grid;gap:14px}
 .lobby .badge{--k:var(--neon);justify-self:start}
@@ -339,7 +337,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .mine li span{flex:1;display:grid}
 .mine li small{color:var(--muted);font-size:13px}
 /* Ajouter une carte */
-.add-card input[aria-invalid=true]{border-color:#ff8a80;box-shadow:0 0 0 2px #ff5a4e40}
+.add-card input[aria-invalid=true]{border-color:#ff8a80;box-shadow:0 0 0 2px #ff2e8840}
 .field-err{color:#ffb4ae;font-size:14px}
 .wrap-chips{flex-wrap:wrap;overflow:visible}
 .chip[aria-checked=true]{background:#fff;color:var(--ink)}
@@ -382,7 +380,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .seg button[aria-checked=true]{background:#fff;color:var(--ink)}
 .modal.why .field{margin-bottom:14px}
 .modal.why .link{display:block;margin:8px auto 0}
-.modal.why input[aria-invalid=true]{border-color:#ff8a80;box-shadow:0 0 0 2px #ff5a4e40}
+.modal.why input[aria-invalid=true]{border-color:#ff8a80;box-shadow:0 0 0 2px #ff2e8840}
 
 /* ---------- Carte One Word in Song : un mot, des chansons ---------- */
 .song-card .word{flex:none;text-align:center;font-weight:800;letter-spacing:-.01em;line-height:1.05;font-size:calc(var(--fw,12) * 1cqw);padding:5cqw 4cqw 2cqw;overflow-wrap:anywhere}
@@ -452,11 +450,11 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 /* ---------- Recto : billet de concert ----------
    En-tête sombre (niveau à la couleur de l'équipe, égaliseur pour la difficulté), mot posé sur une portée,
    perforation de ticket, puis la setlist numérotée. */
-.song-card{background:#fffdf7}
+.song-card{background:#fffdf7;--notch:color-mix(in srgb,var(--felt) 45%,var(--felt2))}
 .song-card .top{background:var(--ink);color:#fff;border-bottom:1.1cqw solid var(--k)}
 .song-card .lvl{display:inline-flex;align-items:center;gap:1.4cqw;padding:.9cqw 2.8cqw .9cqw 2cqw;border-radius:999px;background:var(--k);color:var(--ki,#fff);
   font-family:var(--display);font-weight:400;font-size:3.4cqw;letter-spacing:.06em;text-transform:uppercase;line-height:1.2}
-.song-card .lvl .note{width:3.6cqw;height:3.6cqw;flex:none}
+.song-card .lvl .lvl-ico{width:3.6cqw;height:3.6cqw;flex:none}
 .song-card .eqd{display:flex;align-items:flex-end;gap:1cqw;height:4.4cqw}
 .song-card .eqd i{width:1.5cqw;border-radius:.6cqw;background:#ffffff33}
 .song-card .eqd i:nth-child(1){height:40%}.song-card .eqd i:nth-child(2){height:70%}.song-card .eqd i:nth-child(3){height:100%}
@@ -469,7 +467,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 /* Perforation : pointillés et deux encoches demi-cercle. */
 .song-card .perf{flex:none;position:relative;height:5cqw;background:color-mix(in srgb,var(--k) 9%,#fffdf7) top/100% 50% no-repeat,#fffdf7}
 .song-card .perf::before{content:'';position:absolute;left:6cqw;right:6cqw;top:50%;border-top:.6cqw dashed #cfc5df}
-.song-card .perf::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 50%,var(--felt2) 2.5cqw,transparent 2.6cqw),radial-gradient(circle at 100% 50%,var(--felt2) 2.5cqw,transparent 2.6cqw)}
+.song-card .perf::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 0 50%,var(--notch) 2.5cqw,transparent 2.6cqw),radial-gradient(circle at 100% 50%,var(--notch) 2.5cqw,transparent 2.6cqw)}
 .song-card .count{font-family:var(--display);font-size:3.2cqw;letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .song-card.mode-word .seek{background:transparent;border:.5cqw dashed color-mix(in srgb,var(--k) 45%,#cfc5df)}
 /* Setlist : lignes séparées en pointillés, numéro de piste dans le rond (remplacé par la coche une fois trouvée). */
