@@ -50,6 +50,8 @@ export type Action =
   | { t: 'buzz'; by?: string; ms?: number }
   /** Celui qui tire juge la réponse (la chanson trouvée, ou hors liste) ; `timeout` : temps de réponse écoulé (hôte). */
   | { t: 'judge'; ok: boolean; song?: string; extra?: boolean; timeout?: boolean }
+  /** Fin du décompte après le verdict : le chrono repart (envoyé par l'hôte seul, pour tous au même moment). */
+  | { t: 'resume' }
   | { t: 'next' }
   | { t: 'nextTeam' }
   | { t: 'end' };

@@ -935,6 +935,7 @@ export function mountApp(root: HTMLElement): void {
         case 'extra': if (g.phase === 'card') { addExtra(g, a.d, a.by); afterScoreChange(g, a.d > 0); } break;
         case 'finish': if (g.phase === 'card') finishCard(g, 'done', a.pass ? drawn : undefined); break;
         case 'timeout': if (g.phase === 'card') finishCard(g, 'timeout'); break;
+        case 'resume': if (g.phase === 'card' && g.buzz && g.buzz.state !== 'answer') onResume(g); break;
         case 'buzz': if (a.by && startBuzz(g, a.by)) onBuzz(g, a.ms); break;
         case 'judge':
           if (g.phase === 'card' && g.buzz?.state === 'answer') {
@@ -974,6 +975,8 @@ export function mountApp(root: HTMLElement): void {
       if (g.buzz?.state === 'answer') armAnswer(g, snap.ui.answerMs ?? (g.settings.answerSeconds ?? 10) * 1000);
       if (g.lock && snap.ui.lockMs) bz.lockUntil = now + snap.ui.lockMs;
       if (snap.ui.resumeMs) bz.resumeAt = now + snap.ui.resumeMs;
+      // Verdict sans décompte connu (partie reprise par l'hôte après une fermeture) : on relance le décompte.
+      else if (g.buzz && g.buzz.state !== 'answer') scheduleResume(g, RESUME_MS);
       countdown = makeCountdown(g, remaining);
       render();
       if (!g.buzz && !bz.resumeAt) countdown.start();
@@ -1313,6 +1316,17 @@ export function mountApp(root: HTMLElement): void {
     render();
   }
 
+  /** Top de la reprise (diffusé par l'hôte à la fin du décompte) : le chrono repart partout. */
+  function onResume(g: Game) {
+    endBuzz(g);
+    bz.resumeAt = 0;
+    bz.shown = '';
+    beep(990, 0.3);
+    buzz('tick');
+    render();
+    countdown?.start();
+  }
+
   /** Le chrono reprendra dans `ms` (les 3 dernières secondes, décompte au milieu de tous les écrans). */
   function scheduleResume(g: Game, ms: number) {
     bz.resumeAt = performance.now() + ms;
@@ -1331,16 +1345,12 @@ export function mountApp(root: HTMLElement): void {
     };
     if (bz.resumeAt) {
       if (now >= bz.resumeAt) {
-        bz.resumeAt = 0;
-        endBuzz(g);
-        beep(990, 0.3);
-        buzz('tick');
-        render();
-        if (!g.buzz) countdown?.start();
+        // L'hôte donne le top de la reprise à tous, dans l'ordre des actions (les autres l'attendent).
+        if (state.lan?.host && g.buzz && g.buzz.state !== 'answer') hostBroadcast({ t: 'resume' });
         return;
       }
       const n = Math.ceil((bz.resumeAt - now) / 1000);
-      if (n <= RESUME_MS / 1000 && !view.querySelector('#resume-n')) { render(); return; } // fin du verdict : le décompte apparaît
+      if (n <= RESUME_MS / 1000 && !bz.shown.startsWith('r')) { bz.shown = 'r'; render(); } // fin du verdict : le décompte apparaît
       if (n <= RESUME_MS / 1000 && bz.shown !== `r${n}`) {
         bz.shown = `r${n}`;
         beep(660, 0.1);

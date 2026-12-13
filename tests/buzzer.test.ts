@@ -103,6 +103,7 @@ describe('buzzer : règles de l’hôte', () => {
     expect(allowed({ t: 'judge', ok: true, song: 's1' }, 'ana', lobby, g, ui)).toBe(true);
     judgeBuzz(g, true, { song: 's1' });
     expect(allowed({ t: 'buzz' }, 'cat', lobby, g, ui)).toBe(false); // verdict affiché : on attend la reprise
+    expect(allowed({ t: 'resume' }, 'ana', lobby, g, ui)).toBe(false); // le top de reprise vient de l'hôte seul
     expect(allowed({ t: 'finish' }, 'ana', lobby, g, ui)).toBe(true);
   });
   it('on ne termine pas la carte pendant une réponse', () => {
