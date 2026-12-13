@@ -75,7 +75,7 @@ export interface Play {
 
 /**
  * Buzzer : un joueur a buzzé (identifiant du joueur). `answer` : il répond ; `ok` / `wrong` : celui qui
- * tire a jugé (ou le temps de réponse est passé), le chrono attend d'être relancé.
+ * tire a jugé (ou le temps de réponse est passé) : verdict affiché, puis le chrono repart tout seul.
  */
 export interface Buzz {
   by: string;

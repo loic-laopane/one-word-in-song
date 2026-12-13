@@ -532,8 +532,6 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .bz-pts{font-family:var(--display);font-size:15px}
 .gact .bz-hint{margin:0;font-size:15px;color:var(--muted)}
 .btn.bad{background:var(--c0);color:#fff}
-.bz-resume{width:100%;max-width:420px;animation:bz-glow 1.2s ease-in-out infinite alternate}
-.bz-resume svg{width:20px;height:20px;margin-right:6px;vertical-align:-3px}
 /* La carte de celui qui tire : les chansons se touchent pour valider la réponse. */
 .game.bz-answer #drawn .answers li{animation:bz-pulse-li 1s ease-in-out infinite alternate}
 .game.bz-answer .card .bar,.game.bz-ok .card .bar,.game.bz-wrong .card .bar{filter:grayscale(.7);opacity:.6}
@@ -562,6 +560,5 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 @keyframes bz-pulse{to{transform:scale(1.06)}}
 @keyframes bz-pulse-li{to{background:#ffd23f22}}
 @keyframes bz-ready{50%{box-shadow:0 10px 0 #6b0034,0 14px 30px -6px #ff2e88aa,0 0 0 10px #ff2e8833,0 0 60px -2px var(--c0)}}
-@keyframes bz-glow{to{box-shadow:0 0 0 1px #ffffff30 inset,0 8px 34px -4px #ff2e88}}
 @keyframes bz-count{from{transform:scale(1.5);opacity:.3}30%{transform:scale(1);opacity:1}}
-@media (prefers-reduced-motion:reduce){.buzzer,.buzzer.mine,.bz-head,.bz-clock.low,.resume-count b,.bz-resume,.game.bz-answer #drawn .answers li{animation:none!important}}
+@media (prefers-reduced-motion:reduce){.buzzer,.buzzer.mine,.bz-head,.bz-clock.low,.resume-count b,.game.bz-answer #drawn .answers li{animation:none!important}}
