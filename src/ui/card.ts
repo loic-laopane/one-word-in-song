@@ -33,6 +33,7 @@ export interface CardOptions {
 export const wordSize = (word: string) => Math.round(Math.min(15, 88 / (0.6 * Math.max(4, word.length))) * 10) / 10;
 
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const NOTE = '<svg class="lvl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>';
 const FLAG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
 export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): string {
@@ -42,21 +43,22 @@ export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): str
   const n = card.answers.length;
   const list = mode === 'word'
     ? `<p class="seek">Trouvez une chanson française<br>qui contient ce mot</p>`
-    : `<ol class="answers${mode === 'play' ? ' play' : ''}">${card.answers.map((a) => {
+    : `<ol class="answers${mode === 'play' ? ' play' : ''}">${card.answers.map((a, i) => {
       const ok = found.includes(a.song);
       const body = `<span class="t"><b>${esc(a.title)}</b> <small>${esc(a.artist)}${a.year ? ` · ${a.year}` : ''}</small></span>
           <span class="ex">« ${highlight(esc(a.extract), card.word)} »</span>`;
       if (mode === 'play') {
-        return `<li><button type="button" class="ans-btn${ok ? ' ok' : ''}" data-song="${esc(a.song)}" aria-pressed="${ok}"><i class="tick">${CHECK}</i><span class="body">${body}</span></button></li>`;
+        return `<li><button type="button" class="ans-btn${ok ? ' ok' : ''}" data-song="${esc(a.song)}" aria-pressed="${ok}"><i class="tick" aria-hidden="true"><b>${i + 1}</b>${CHECK}</i><span class="body">${body}</span></button></li>`;
       }
       const flagged = opts.flagged?.includes(a.song);
-      return `<li class="${ok ? 'ok' : ''}"><i class="tick">${ok ? CHECK : ''}</i><span class="body">${body}</span>${opts.flags
+      return `<li class="${ok ? 'ok' : ''}"><i class="tick" aria-hidden="true">${ok ? CHECK : `<b>${i + 1}</b>`}</i><span class="body">${body}</span>${opts.flags
         ? `<button type="button" class="flag-btn" data-flag="${esc(a.song)}" aria-pressed="${Boolean(flagged)}" aria-label="Paroles à vérifier : ${esc(a.title)}">${FLAG}</button>` : ''}</li>`;
     }).join('')}</ol>`;
   return `<article class="card song-card mode-${mode}" data-card-id="${esc(card.id)}" style="${tint(color)};--fw:${wordSize(card.word)}">
-    <div class="top"><span>${esc(label)}</span><span class="dots" aria-label="${esc(DIFF_LABEL[card.difficulty])}">${'<i></i>'.repeat(card.difficulty)}</span></div>
+    <div class="top"><span class="lvl">${NOTE}${esc(label)}</span><span class="eqd" role="img" aria-label="${esc(DIFF_LABEL[card.difficulty])}">${[1, 2, 3].map((d) => `<i${d <= card.difficulty ? ' class="on"' : ''}></i>`).join('')}</span></div>
     ${opts.timerBar ? '<div class="bar"><div data-bar></div></div>' : ''}
     <div class="word" lang="fr">${esc(card.word)}</div>
+    <div class="perf" aria-hidden="true"></div>
     ${mode === 'word' ? '' : `<p class="count">${n} chanson${n > 1 ? 's' : ''} proposée${n > 1 ? 's' : ''}${card.total && card.total > n ? ` sur ${card.total} du catalogue` : ''}</p>`}
     ${list}
   </article>`;

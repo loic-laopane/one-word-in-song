@@ -15,7 +15,7 @@ const quiet = (p: Promise<unknown>) => p.catch(() => undefined);
 export function initNative(): void {
   if (!native) return;
   void quiet(StatusBar.setStyle({ style: Style.Dark }));
-  if (Capacitor.getPlatform() === 'android') void quiet(StatusBar.setBackgroundColor({ color: '#17256b' }));
+  if (Capacitor.getPlatform() === 'android') void quiet(StatusBar.setBackgroundColor({ color: '#0e0522' }));
 }
 
 /** Empêche l'écran de s'éteindre pendant une partie. */
