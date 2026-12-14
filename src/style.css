@@ -562,3 +562,5 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 @keyframes bz-ready{50%{box-shadow:0 10px 0 #6b0034,0 14px 30px -6px #ff2e88aa,0 0 0 10px #ff2e8833,0 0 60px -2px var(--c0)}}
 @keyframes bz-count{from{transform:scale(1.5);opacity:.3}30%{transform:scale(1);opacity:1}}
 @media (prefers-reduced-motion:reduce){.buzzer,.buzzer.mine,.bz-head,.bz-clock.low,.resume-count b,.game.bz-answer #drawn .answers li{animation:none!important}}
+.bz-go{width:100%;max-width:420px}
+.bz-go svg{width:20px;height:20px;margin-right:6px;vertical-align:-3px}

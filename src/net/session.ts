@@ -5,9 +5,10 @@
  */
 import type { Addr, FoundGame, Lan, PeerEvent } from './lan';
 import { LIMITS } from '../game/engine';
-import { joinTeam, type Action, type Down, type Lobby, type Snapshot, type Up } from './protocol';
+import { joinTeam, PROTOCOL, type Action, type Down, type Lobby, type Snapshot, type Up } from './protocol';
 
 const PING_MS = 2000;
+const VERSION_MISMATCH = "Vos applications n'ont pas la même version : installez la dernière sur chaque téléphone.";
 /** Sans nouvelles depuis ce temps, la connexion est tenue pour perdue. */
 const SILENCE_MS = 7500;
 const RETRY_MS = 2500;
@@ -79,6 +80,7 @@ export class HostSession {
   }
 
   private hello(peer: string, m: Extract<Up, { t: 'hello' }>) {
+    if (m.v !== PROTOCOL) { this.send(peer, { t: 'refused', reason: VERSION_MISMATCH }); return; }
     if (m.gid && m.gid !== this.lobby.gid) { this.send(peer, { t: 'refused', reason: "Cette partie n'existe plus." }); return; }
     const id = String(m.id).slice(0, 40);
     const name = String(m.name ?? '').trim().slice(0, 20) || 'Joueur';
@@ -97,7 +99,7 @@ export class HostSession {
     this.peers.set(peer, id);
     if (!this.lobby.started) p.name = name;
     p.online = true;
-    this.send(peer, { t: 'welcome', you: id });
+    this.send(peer, { t: 'welcome', you: id, v: PROTOCOL });
     this.changed();
     if (this.lobby.started) this.send(peer, { t: 'sync', seq: this.seq, snap: this.hooks.snapshot() });
   }
@@ -172,7 +174,7 @@ export class GuestSession {
       else this.onMessage(ev.data as Down | null);
     });
     this.lastSeen = this.now();
-    this.write({ t: 'hello', id: this.me.id, name: this.me.name, ...(this.gid ? { gid: this.gid } : {}) });
+    this.write({ t: 'hello', id: this.me.id, name: this.me.name, v: PROTOCOL, ...(this.gid ? { gid: this.gid } : {}) });
     this.setStatus('online');
   }
 
@@ -187,6 +189,8 @@ export class GuestSession {
     this.lastSeen = this.now();
     switch (m.t) {
       case 'ping': this.write({ t: 'pong' }); break;
+      // Hôte d'une autre version (une ancienne app n'envoie pas la sienne) : on ne joue pas ensemble.
+      case 'welcome': if (m.v !== PROTOCOL) this.end('refused', VERSION_MISMATCH); break;
       case 'lobby': this.gid = m.lobby.gid; this.hooks.onLobby(m.lobby); break;
       case 'sync': this.seq = m.seq; this.hooks.onSync(m.snap); break;
       case 'act':

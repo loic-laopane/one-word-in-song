@@ -50,7 +50,9 @@ export type Action =
   | { t: 'buzz'; by?: string; ms?: number }
   /** Celui qui tire juge la réponse (la chanson trouvée, ou hors liste) ; `timeout` : temps de réponse écoulé (hôte). */
   | { t: 'judge'; ok: boolean; song?: string; extra?: boolean; timeout?: boolean }
-  /** Fin du décompte après le verdict : le chrono repart (envoyé par l'hôte seul, pour tous au même moment). */
+  /** Après le verdict : le décompte de reprise démarre pour tous (celui qui tire, ou l'hôte en automatique). */
+  | { t: 'countdown' }
+  /** Fin du décompte : le chrono repart (envoyé par l'hôte seul, pour tous au même moment). */
   | { t: 'resume' }
   | { t: 'next' }
   | { t: 'nextTeam' }
@@ -74,7 +76,7 @@ export interface Snapshot { lobby: Lobby; game: Game | null; ui: UiSync }
 
 /** Messages invité → hôte. */
 export type Up =
-  | { t: 'hello'; id: string; name: string; gid?: string }
+  | { t: 'hello'; id: string; name: string; gid?: string; v?: number }
   | { t: 'team'; team: number }
   | { t: 'act'; a: Action }
   | { t: 'resync' }
@@ -82,7 +84,7 @@ export type Up =
 
 /** Messages hôte → invité. */
 export type Down =
-  | { t: 'welcome'; you: string }
+  | { t: 'welcome'; you: string; v?: number }
   | { t: 'refused'; reason: string }
   | { t: 'lobby'; lobby: Lobby }
   | { t: 'act'; seq: number; a: Action }
@@ -122,10 +124,15 @@ export function roleOf(lobby: Lobby, game: Game, me: string): Role {
   return drawerOf(lobby, game.team, game.round)?.id === me ? 'drawer' : 'partner';
 }
 
+/**
+ * Version des règles échangées : un téléphone qui n'a pas la même ne peut pas rejoindre la partie
+ * (les actions ne seraient pas rejouées pareil). À augmenter quand les actions changent.
+ */
+export const PROTOCOL = 2;
+
 /** Buzzer : attente imposée à celui qui s'est trompé, et décompte avant que le chrono reprenne. */
 export const LOCK_MS = 10_000;
-export const RESUME_MS = 3_000;
-/** Buzzer : temps pour lire le verdict (bonne ou mauvaise réponse) avant le décompte de reprise. */
+/** Buzzer : temps pour lire le verdict (bonne ou mauvaise réponse) avant le décompte automatique. */
 export const VERDICT_MS = 2_000;
 
 export const MIN_PER_TEAM = 2;
@@ -183,6 +190,11 @@ export function allowed(a: Action, from: string, lobby: Lobby, game: Game | null
     case 'buzz':
       return game.phase === 'card' && game.settings.buzzer === true && !game.buzz && roleOf(lobby, game, from) === 'partner'
         && !(ui.resumeMs ?? 0) && !(game.lock === from && (ui.lockMs ?? 0) > 0);
+    case 'countdown': {
+      if (game.phase !== 'card' || !game.buzz || game.buzz.state === 'answer' || game.buzz.counting) return false;
+      // Celui qui tire ; ou l'hôte, si celui qui tire n'est plus connecté (sinon la carte resterait figée).
+      return drawer || (Boolean(lobby.players.find((p) => p.id === from)?.host) && drawerOfGame(lobby, game)?.online === false);
+    }
     case 'judge':
       if (!drawer || game.phase !== 'card' || !answering || typeof a.ok !== 'boolean' || a.timeout) return false;
       if (!a.ok) return true;

@@ -166,6 +166,47 @@ describe('sessions', () => {
     bob.leave(); bob2.leave(); host.close();
   });
 
+  it('refuse un téléphone qui n’a pas la même version', async () => {
+    const net = fakeNet();
+    const host: HostSession = new HostSession(net.hostLan, lobbyOf(), 'ana', {
+      onLobby: () => undefined, onIntent: () => undefined,
+      snapshot: (): Snapshot => ({ lobby: host.lobby, game: null, ui: { awaitDraw: false, remainingMs: null } }),
+    });
+    await host.open();
+    let refused = '';
+    // Ancienne application : son « hello » n'a pas de version.
+    const lan = net.guestLan();
+    await lan.connect({ host: 'h', port: 1 }, (ev) => {
+      const d = ev.type === 'message' ? ev.data as { t: string; reason?: string } : null;
+      if (d?.t === 'refused') refused = d.reason ?? '';
+    });
+    lan.write({ t: 'hello', id: 'old', name: 'Old' });
+    await flush();
+    expect(refused).toMatch(/même version/);
+    expect(host.lobby.players.map((p) => p.id)).not.toContain('old');
+    host.close();
+  });
+
+  it('quitte un hôte qui n’a pas la même version', async () => {
+    const net = fakeNet();
+    const host: HostSession = new HostSession(net.hostLan, lobbyOf(), 'ana', {
+      onLobby: () => undefined, onIntent: () => undefined,
+      snapshot: (): Snapshot => ({ lobby: host.lobby, game: null, ui: { awaitDraw: false, remainingMs: null } }),
+    });
+    await host.open();
+    // Ancien hôte : son « welcome » n'a pas de version.
+    const send = net.hostLan.send;
+    net.hostLan.send = (peer, msg) => send(peer, (msg as { t: string }).t === 'welcome' ? { t: 'welcome', you: 'bob' } : msg);
+    let refused = '';
+    const bob = new GuestSession(net.guestLan(), { id: 'bob', name: 'Bob' }, {
+      onLobby: () => undefined, onAction: () => undefined, onSync: () => undefined, onStatus: (s, r) => { if (s === 'refused') refused = r ?? ''; },
+    });
+    await bob.join({ host: 'h', port: 1 });
+    await flush();
+    expect(refused).toMatch(/même version/);
+    host.close();
+  });
+
   it("l'invité attend l'hôte coupé puis se reconnecte tout seul", async () => {
     vi.useFakeTimers();
     const net = fakeNet();
