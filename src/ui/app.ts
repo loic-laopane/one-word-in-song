@@ -3,7 +3,7 @@ import { addSuggestion, buildReport, clearNotes, getNotes, noteOf, REASONS, togg
 import { Capacitor } from '@capacitor/core';
 import { Share } from '@capacitor/share';
 import {
-  addExtra, createGame, DEFAULT_SETTINGS, endBuzz, judgeBuzz, leaders, LIMITS, livePoints, nextTeam, resolveCard, sanitizeSettings, startBuzz, startCard, toggleSong,
+  addExtra, createGame, DEFAULT_SETTINGS, endBuzz, startCountdown, judgeBuzz, leaders, LIMITS, livePoints, nextTeam, resolveCard, sanitizeSettings, startBuzz, startCard, toggleSong,
   type Game, type Outcome, type Settings,
   NOBODY_POINT,
   type Play,
@@ -19,7 +19,7 @@ import { buzz, keepAwake, onBack, onPause, setSilent, setVibrations } from '../n
 import { beep, buzzerSound, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound, wrongSound } from './sound';
 import { getLan, type Addr, type FoundGame } from '../net/lan';
 import {
-  allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, RESUME_MS, roleOf, VERDICT_MS, startProblem,
+  allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, roleOf, VERDICT_MS, startProblem,
   type Action, type Lobby, type Role, type Snapshot,
 } from '../net/protocol';
 import { GuestSession, HostSession, type GuestStatus } from '../net/session';
@@ -195,7 +195,9 @@ export function mountApp(root: HTMLElement): void {
 
   /* ---------------- Réglages ---------------- */
 
-  type StepKey = 'perTurn' | 'seconds' | 'deckSize' | 'answerSeconds';
+  type StepKey = 'perTurn' | 'seconds' | 'deckSize' | 'answerSeconds' | 'resumeSeconds';
+  /** Réglages en secondes (affichés « 10 s »), et leur valeur par défaut. */
+  const SECS: Partial<Record<StepKey, number>> = { seconds: 60, answerSeconds: 10, resumeSeconds: 3 };
   const deckNote = (s: Settings) => `Environ ${Math.ceil(s.deckSize / s.teams.length)} par équipe. La partie s'arrête quand le paquet est vide.`;
 
   function stepper(key: StepKey, label: string, value: string, note = '') {
@@ -323,7 +325,15 @@ export function mountApp(root: HTMLElement): void {
             <button type="button" role="radio" data-buzzer="0" aria-checked="${!buzzer}">Sans buzzer</button>
           </div>
           <span class="note">Ceux qui cherchent ont un buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Une mauvaise réponse, et il attend ${LOCK_MS / 1000} s avant de rebuzzer.</span></div>
-        <div id="bz-opts"${buzzer ? '' : ' hidden'}>${stepper('answerSeconds', 'Temps pour répondre après un buzz', `${s.answerSeconds ?? 10} s`)}</div>` : '';
+        <div id="bz-opts"${buzzer ? '' : ' hidden'}>${stepper('answerSeconds', 'Temps pour répondre après un buzz', `${s.answerSeconds ?? 10} s`)}
+          <div class="field"><span class="label" id="lbl-auto">Compte à rebours après la réponse</span>
+            <div class="seg" role="radiogroup" aria-labelledby="lbl-auto">
+              <button type="button" role="radio" data-auto="1" aria-checked="${s.autoResume !== false}">Automatique</button>
+              <button type="button" role="radio" data-auto="0" aria-checked="${s.autoResume === false}">Le tireur relance</button>
+            </div>
+            <span class="note">Tout le monde voit le verdict, puis un compte à rebours relance le chrono pour tous : tout seul, ou quand celui qui tire appuie sur « Relancer le chrono ».</span></div>
+          ${stepper('resumeSeconds', 'Compte à rebours avant la reprise', `${s.resumeSeconds ?? 3} s`)}
+        </div>` : '';
     return `${buzzerOpts}${stepper('perTurn', solo ? 'Cartes par joueur à chaque tour' : 'Cartes par équipe à chaque tour', String(s.perTurn))}
         ${stepper('seconds', 'Temps pour trouver des chansons', `${s.seconds} s`, '1 minute par défaut')}
         ${stepper('deckSize', 'Cartes dans la partie', String(s.deckSize), deckNote(s))}
@@ -341,13 +351,18 @@ export function mountApp(root: HTMLElement): void {
       b.addEventListener('click', () => {
         const key = b.dataset.step as StepKey;
         const dir = Number(b.dataset.dir);
-        const step = key === 'seconds' || key === 'answerSeconds' ? LIMITS[key].step : 1;
-        s[key] = Math.min(LIMITS[key].max, Math.max(LIMITS[key].min, (s[key] ?? 10) + dir * step));
-        view.querySelector(`#out-${key}`)!.textContent = key === 'seconds' || key === 'answerSeconds' ? `${s[key]} s` : String(s[key]);
+        const lim: { min: number; max: number; step?: number } = LIMITS[key];
+        s[key] = Math.min(lim.max, Math.max(lim.min, (s[key] ?? SECS[key] ?? lim.min) + dir * (lim.step ?? 1)));
+        view.querySelector(`#out-${key}`)!.textContent = key in SECS ? `${s[key]} s` : String(s[key]);
         if (key === 'deckSize') view.querySelector('#note-deckSize')!.textContent = deckNote(s);
         changed();
       });
     });
+    view.querySelectorAll<HTMLButtonElement>('[data-auto]').forEach((b) => b.addEventListener('click', () => {
+      s.autoResume = b.dataset.auto === '1';
+      view.querySelectorAll<HTMLButtonElement>('[data-auto]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      changed();
+    }));
     view.querySelectorAll<HTMLButtonElement>('[data-buzzer]').forEach((b) => b.addEventListener('click', () => {
       s.buzzer = b.dataset.buzzer === '1';
       view.querySelectorAll<HTMLButtonElement>('[data-buzzer]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
@@ -426,7 +441,7 @@ export function mountApp(root: HTMLElement): void {
         </section>
         <ul class="rules">
           ${rules}
-          ${lanMode && s.buzzer !== false ? `<li>Buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Celui qui tire la valide ou la refuse ; tout le monde voit le verdict, puis le chrono repart après un décompte 3, 2, 1.</li>` : ''}
+          ${lanMode && s.buzzer !== false ? `<li>Buzzer : le premier qui buzze arrête le chrono et chante sa réponse. Celui qui tire la valide ou la refuse ; tout le monde voit le verdict, puis un compte à rebours relance le chrono pour tous.</li>` : ''}
           <li>Glisse la carte vers la gauche pour passer à la suivante, même avant la fin du temps.</li>
         </ul>
       </div>
@@ -935,6 +950,7 @@ export function mountApp(root: HTMLElement): void {
         case 'extra': if (g.phase === 'card') { addExtra(g, a.d, a.by); afterScoreChange(g, a.d > 0); } break;
         case 'finish': if (g.phase === 'card') finishCard(g, 'done', a.pass ? drawn : undefined); break;
         case 'timeout': if (g.phase === 'card') finishCard(g, 'timeout'); break;
+        case 'countdown': if (startCountdown(g)) onCountdown(g); break;
         case 'resume': if (g.phase === 'card' && g.buzz && g.buzz.state !== 'answer') onResume(g); break;
         case 'buzz': if (a.by && startBuzz(g, a.by)) onBuzz(g, a.ms); break;
         case 'judge':
@@ -974,9 +990,10 @@ export function mountApp(root: HTMLElement): void {
       const now = performance.now();
       if (g.buzz?.state === 'answer') armAnswer(g, snap.ui.answerMs ?? (g.settings.answerSeconds ?? 10) * 1000);
       if (g.lock && snap.ui.lockMs) bz.lockUntil = now + snap.ui.lockMs;
-      if (snap.ui.resumeMs) bz.resumeAt = now + snap.ui.resumeMs;
-      // Verdict sans décompte connu (partie reprise par l'hôte après une fermeture) : on relance le décompte.
-      else if (g.buzz && g.buzz.state !== 'answer') scheduleResume(g, RESUME_MS);
+      if (g.buzz && g.buzz.state !== 'answer') {
+        if (g.buzz.counting) scheduleResume(g, snap.ui.resumeMs ?? resumeMs(g)); // décompte en cours (ou à refaire : partie reprise par l'hôte)
+        else armAutoCountdown(g, VERDICT_MS); // verdict affiché : décompte automatique, ou bouton de celui qui tire
+      }
       countdown = makeCountdown(g, remaining);
       render();
       if (!g.buzz && !bz.resumeAt) countdown.start();
@@ -1311,8 +1328,31 @@ export function mountApp(root: HTMLElement): void {
     if (g.buzz?.by === state.lan?.me) {
       if (g.buzz?.state === 'ok') { successSound(); buzz('success'); } else { wrongSound(); buzz('warning'); }
     } else buzz('tick');
-    // Tout le monde lit le verdict, puis un décompte 3, 2, 1 relance le chrono tout seul.
-    scheduleResume(g, VERDICT_MS + RESUME_MS);
+    // Tout le monde lit le verdict. Puis le décompte de reprise : tout seul (l'hôte le lance pour tous),
+    // ou quand celui qui tire appuie sur « Relancer le chrono ».
+    armAutoCountdown(g, VERDICT_MS);
+    render();
+  }
+
+  const resumeMs = (g: Game) => (g.settings.resumeSeconds ?? 3) * 1000;
+
+  /** Décompte automatique : l'hôte le lance pour tout le monde après la lecture du verdict. */
+  function armAutoCountdown(g: Game, ms: number) {
+    const b = g.buzz;
+    if (!state.lan?.host || !b || g.settings.autoResume === false) return;
+    if (bz.timer !== null) clearTimeout(bz.timer);
+    bz.timer = window.setTimeout(() => {
+      bz.timer = null;
+      if (state.game === g && g.buzz === b && b.state !== 'answer' && !b.counting) hostBroadcast({ t: 'countdown' });
+    }, ms);
+  }
+
+  /** Le décompte de reprise démarre au même moment sur tous les téléphones (action diffusée par l'hôte). */
+  function onCountdown(g: Game, ms = resumeMs(g)) {
+    if (bz.timer !== null) clearTimeout(bz.timer);
+    bz.timer = null;
+    scheduleResume(g, ms);
+    bz.shown = '';
     render();
   }
 
@@ -1327,7 +1367,7 @@ export function mountApp(root: HTMLElement): void {
     countdown?.start();
   }
 
-  /** Le chrono reprendra dans `ms` (les 3 dernières secondes, décompte au milieu de tous les écrans). */
+  /** Le chrono reprendra dans `ms` (décompte au milieu de tous les écrans). */
   function scheduleResume(g: Game, ms: number) {
     bz.resumeAt = performance.now() + ms;
     // Celui qui s'est trompé attend encore un peu, à compter de la reprise (sauf si un autre buzze avant).
@@ -1350,8 +1390,7 @@ export function mountApp(root: HTMLElement): void {
         return;
       }
       const n = Math.ceil((bz.resumeAt - now) / 1000);
-      if (n <= RESUME_MS / 1000 && !bz.shown.startsWith('r')) { bz.shown = 'r'; render(); } // fin du verdict : le décompte apparaît
-      if (n <= RESUME_MS / 1000 && bz.shown !== `r${n}`) {
+      if (bz.shown !== `r${n}`) {
         bz.shown = `r${n}`;
         beep(660, 0.1);
         buzz('tick');
@@ -1414,10 +1453,11 @@ export function mountApp(root: HTMLElement): void {
     } else if (b) {
       off = true;
       cls = 'wait';
-      label = b.by === me ? (b.state === 'ok' ? 'Bravo&nbsp;!' : 'Raté&nbsp;!') : 'Pause';
+      label = b.counting ? 'Prêts&nbsp;?' : b.by === me ? (b.state === 'ok' ? 'Bravo&nbsp;!' : 'Raté&nbsp;!') : 'Pause';
       sub = b.by === me && b.state === 'wrong'
         ? `Tu pourras rebuzzer ${LOCK_MS / 1000} s après la reprise`
-        : 'Le chrono reprend dans un instant';
+        : b.counting ? 'Le chrono reprend'
+          : g.settings.autoResume === false ? `${esc(drawerOfGame(state.lan!.lobby!, g)?.name ?? '')} va relancer le chrono` : 'Le chrono reprend dans un instant';
     } else if (bz.resumeAt > now) {
       off = true; cls = 'wait'; label = 'Prêts&nbsp;?'; sub = 'Le chrono reprend';
     } else if (g.lock === me && bz.lockUntil > now) {
@@ -1931,7 +1971,7 @@ export function mountApp(root: HTMLElement): void {
     const bzOn = Boolean(lan && s.buzzer && g.phase === 'card' && g.current);
     const head = bzOn ? buzzHead(g) : '';
     const answering = bzOn && g.buzz?.state === 'answer';
-    const resuming = bzOn && bz.resumeAt > performance.now() && bz.resumeAt - performance.now() <= RESUME_MS;
+    const resuming = bzOn && Boolean(g.buzz?.counting) && bz.resumeAt > 0;
 
     let status = '';
     let arena = '';
@@ -1984,7 +2024,9 @@ export function mountApp(root: HTMLElement): void {
             </div>`
           : bzOn && g.buzz
             ? `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
-              <p class="swipe-text">Le chrono reprend tout seul dans un instant</p>`
+              ${g.buzz?.counting ? '<p class="swipe-text">Le chrono reprend…</p>'
+                : s.autoResume === false ? `<button class="btn go big bz-go" id="bz-go">${ICON.play}Relancer le chrono</button>`
+                  : '<p class="swipe-text">Le compte à rebours va démarrer</p>'}`
             : `<p class="live" id="live" aria-live="polite">${liveText(g)}</p>
           <div class="play-bar">
             <button class="btn ghost extra-undo" id="extra-undo" aria-label="Retirer une chanson hors liste"${g.extra ? '' : ' hidden'}>−1</button>
@@ -2038,7 +2080,7 @@ export function mountApp(root: HTMLElement): void {
       <div class="gstatus">${status}</div>
       <div class="arena">${arena}</div>
       <div class="gact">${actions}</div>
-      ${resuming ? `<div class="resume-count" role="status"><span>Le chrono reprend dans</span><b id="resume-n">${Math.ceil((bz.resumeAt - performance.now()) / 1000)}</b></div>` : ''}
+      ${resuming ? `<div class="resume-count" role="status"><span>Le chrono reprend dans</span><b id="resume-n">${Math.max(1, Math.ceil((bz.resumeAt - performance.now()) / 1000))}</b></div>` : ''}
     </div>`;
     // La barre de temps reprend là où en est le chrono (redessinée pendant qu'il est arrêté : buzzer, pause).
     const bar = view.querySelector<HTMLElement>('[data-bar]');
@@ -2075,11 +2117,12 @@ export function mountApp(root: HTMLElement): void {
     };
     on('extra', () => extra(1));
     const once = (id: string, a: Action) => on(id, () => {
-      view.querySelectorAll<HTMLButtonElement>('.bz-bar button').forEach((x) => { x.disabled = true; }); // en attendant l'hôte
+      view.querySelectorAll<HTMLButtonElement>('.bz-bar button, #bz-go').forEach((x) => { x.disabled = true; }); // en attendant l'hôte
       act(a);
     });
     once('bz-no', { t: 'judge', ok: false });
     once('bz-extra', { t: 'judge', ok: true, extra: true });
+    once('bz-go', { t: 'countdown' });
     on('buzzer', () => {
       const btn = view.querySelector<HTMLButtonElement>('#buzzer')!;
       if (btn.disabled) return;

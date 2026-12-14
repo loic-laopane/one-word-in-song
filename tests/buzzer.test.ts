@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { createGame, DEFAULT_SETTINGS, endBuzz, judgeBuzz, resolveCard, sanitizeSettings, startBuzz, startCard } from '../src/game/engine';
+import { createGame, DEFAULT_SETTINGS, endBuzz, startCountdown, judgeBuzz, resolveCard, sanitizeSettings, startBuzz, startCard } from '../src/game/engine';
 import { allowed, type Lobby, type UiSync } from '../src/net/protocol';
 
 const solo = sanitizeSettings({ ...DEFAULT_SETTINGS, solo: true, perTurn: 1, teams: ['Ana', 'Bob', 'Cat'], colors: ['bleu', 'rouge', 'vert'] });
@@ -23,6 +23,11 @@ describe('buzzer : réglages', () => {
     expect(sanitizeSettings({ answerSeconds: 2 }).answerSeconds).toBe(5);
     expect(sanitizeSettings({ answerSeconds: 99 }).answerSeconds).toBe(30);
     expect(sanitizeSettings({ answerSeconds: 13 }).answerSeconds).toBe(15);
+    expect(sanitizeSettings({}).autoResume).toBe(true);
+    expect(sanitizeSettings({ autoResume: false }).autoResume).toBe(false);
+    expect(sanitizeSettings({}).resumeSeconds).toBe(3);
+    expect(sanitizeSettings({ resumeSeconds: 0 }).resumeSeconds).toBe(1);
+    expect(sanitizeSettings({ resumeSeconds: 42 }).resumeSeconds).toBe(10);
   });
 });
 
@@ -94,6 +99,7 @@ describe('buzzer : règles de l’hôte', () => {
   it('pendant une réponse, celui qui tire ne fait que juger', () => {
     const g = newSolo();
     expect(allowed({ t: 'judge', ok: false }, 'ana', lobby, g, ui)).toBe(false); // personne n'a buzzé
+    expect(allowed({ t: 'countdown' }, 'ana', lobby, g, ui)).toBe(false);
     startBuzz(g, 'bob');
     expect(allowed({ t: 'toggle', song: 's1', by: 1 }, 'ana', lobby, g, ui)).toBe(false);
     expect(allowed({ t: 'extra', d: 1, by: 1 }, 'ana', lobby, g, ui)).toBe(false);
@@ -104,6 +110,15 @@ describe('buzzer : règles de l’hôte', () => {
     judgeBuzz(g, true, { song: 's1' });
     expect(allowed({ t: 'buzz' }, 'cat', lobby, g, ui)).toBe(false); // verdict affiché : on attend la reprise
     expect(allowed({ t: 'resume' }, 'ana', lobby, g, ui)).toBe(false); // le top de reprise vient de l'hôte seul
+    // Après le verdict, celui qui tire lance le décompte pour tous (une fois).
+    expect(allowed({ t: 'countdown' }, 'bob', lobby, g, ui)).toBe(false);
+    expect(allowed({ t: 'countdown' }, 'ana', lobby, g, ui)).toBe(true);
+    expect(startCountdown(g)).toBe(true);
+    expect(startCountdown(g)).toBe(false);
+    expect(allowed({ t: 'countdown' }, 'ana', lobby, g, ui)).toBe(false);
+    expect(allowed({ t: 'buzz' }, 'cat', lobby, g, ui)).toBe(false);
+    endBuzz(g);
+    expect(g.buzz).toBeNull();
     expect(allowed({ t: 'finish' }, 'ana', lobby, g, ui)).toBe(true);
   });
   it('on ne termine pas la carte pendant une réponse', () => {

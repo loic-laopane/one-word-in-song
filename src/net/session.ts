@@ -5,7 +5,7 @@
  */
 import type { Addr, FoundGame, Lan, PeerEvent } from './lan';
 import { LIMITS } from '../game/engine';
-import { joinTeam, type Action, type Down, type Lobby, type Snapshot, type Up } from './protocol';
+import { joinTeam, PROTOCOL, type Action, type Down, type Lobby, type Snapshot, type Up } from './protocol';
 
 const PING_MS = 2000;
 /** Sans nouvelles depuis ce temps, la connexion est tenue pour perdue. */
@@ -79,6 +79,7 @@ export class HostSession {
   }
 
   private hello(peer: string, m: Extract<Up, { t: 'hello' }>) {
+    if (m.v !== PROTOCOL) { this.send(peer, { t: 'refused', reason: "Vos applications n'ont pas la même version : installez la dernière sur chaque téléphone." }); return; }
     if (m.gid && m.gid !== this.lobby.gid) { this.send(peer, { t: 'refused', reason: "Cette partie n'existe plus." }); return; }
     const id = String(m.id).slice(0, 40);
     const name = String(m.name ?? '').trim().slice(0, 20) || 'Joueur';
@@ -172,7 +173,7 @@ export class GuestSession {
       else this.onMessage(ev.data as Down | null);
     });
     this.lastSeen = this.now();
-    this.write({ t: 'hello', id: this.me.id, name: this.me.name, ...(this.gid ? { gid: this.gid } : {}) });
+    this.write({ t: 'hello', id: this.me.id, name: this.me.name, v: PROTOCOL, ...(this.gid ? { gid: this.gid } : {}) });
     this.setStatus('online');
   }
 

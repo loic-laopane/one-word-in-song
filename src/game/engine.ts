@@ -29,6 +29,10 @@ export interface Settings {
    */
   buzzer?: boolean;
   answerSeconds?: number;
+  /** Buzzer : après le verdict, le décompte de reprise part tout seul (sinon, celui qui tire le lance). */
+  autoResume?: boolean;
+  /** Buzzer : durée du décompte avant que le chrono reprenne (s). */
+  resumeSeconds?: number;
 }
 
 export const LIMITS = {
@@ -40,6 +44,8 @@ export const LIMITS = {
   players: { min: 2, max: 8 },
   /** Buzzer : temps pour donner sa réponse. */
   answerSeconds: { min: 5, max: 30, step: 5 },
+  /** Buzzer : décompte avant la reprise. */
+  resumeSeconds: { min: 1, max: 10, step: 1 },
 } as const;
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -75,7 +81,7 @@ export interface Play {
 
 /**
  * Buzzer : un joueur a buzzé (identifiant du joueur). `answer` : il répond ; `ok` / `wrong` : celui qui
- * tire a jugé (ou le temps de réponse est passé) : verdict affiché, puis le chrono repart tout seul.
+ * tire a jugé (ou le temps de réponse est passé) : verdict affiché, puis décompte et reprise du chrono.
  */
 export interface Buzz {
   by: string;
@@ -86,6 +92,8 @@ export interface Buzz {
   points?: number;
   /** Mauvaise réponse parce que le temps de réponse est écoulé. */
   timeout?: boolean;
+  /** Après le verdict : le décompte de reprise est lancé (pour tout le monde). */
+  counting?: boolean;
 }
 
 /** Carte sur laquelle des chansons hors liste ont été trouvées : à ajouter au jeu, peut-être. */
@@ -146,6 +154,8 @@ export function sanitizeSettings(input: Partial<Settings> | null | undefined): S
     ...(solo ? { solo: true } : {}),
     buzzer: s.buzzer !== false,
     answerSeconds: clamp(Math.round(num(s.answerSeconds, 10) / 5) * 5, LIMITS.answerSeconds.min, LIMITS.answerSeconds.max),
+    autoResume: s.autoResume !== false,
+    resumeSeconds: clamp(Math.round(num(s.resumeSeconds, 3)), LIMITS.resumeSeconds.min, LIMITS.resumeSeconds.max),
   };
 }
 
@@ -222,6 +232,14 @@ export function judgeBuzz(game: Game, ok: boolean, opts: { song?: string; extra?
   else if (opts.extra) addExtra(game, 1, by);
   else return;
   game.buzz = { ...b, state: 'ok', points: livePoints(game) - before, ...(opts.song ? { song: opts.song } : { extra: true }) };
+}
+
+/** Après le verdict : le décompte de reprise démarre (une seule fois). */
+export function startCountdown(game: Game): boolean {
+  const b = game.buzz;
+  if (game.phase !== 'card' || !b || b.state === 'answer' || b.counting) return false;
+  b.counting = true;
+  return true;
 }
 
 /** Le chrono repart : plus de réponse en cours (la pénalité éventuelle reste). */

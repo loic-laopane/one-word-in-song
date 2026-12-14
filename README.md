@@ -37,9 +37,12 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
   premier qui buzze arrête le chrono de la carte (les autres buzzers se désactivent) et a quelques
   secondes (réglable, 10 s par défaut) pour chanter sa réponse. Celui qui tire touche la chanson donnée
   (ou « Hors liste ») : les points vont à ce joueur ; ou il refuse. Tout le monde voit le verdict
-  (bonne ou mauvaise réponse), puis le chrono repart tout seul après un décompte 3, 2, 1 sur tous
-  les écrans. Celui qui s'est
+  (bonne ou mauvaise réponse), puis un compte à rebours (3 s par défaut, réglable) relance le chrono
+  sur tous les écrans en même temps : tout seul (« compte à rebours automatique »), ou quand celui qui
+  tire appuie sur « Relancer le chrono ». Celui qui s'est
   trompé attend 10 s avant de rebuzzer, sauf si un autre buzze entre-temps.
+- Tous les téléphones doivent avoir la même version de l'app pour jouer ensemble (sinon, on ne peut
+  pas rejoindre la partie).
 - Fin de partie : l'hôte (ou le téléphone en Classique) voit les mots qui ont eu des chansons hors liste
   et peut les noter pour les ajouter au jeu (elles vont dans le rapport de notes).
 - Niveau d'une carte : facile si au moins 8 chansons contiennent le mot, moyen à partir de 5, difficile en dessous.

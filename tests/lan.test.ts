@@ -166,6 +166,27 @@ describe('sessions', () => {
     bob.leave(); bob2.leave(); host.close();
   });
 
+  it('refuse un téléphone qui n’a pas la même version', async () => {
+    const net = fakeNet();
+    const host: HostSession = new HostSession(net.hostLan, lobbyOf(), 'ana', {
+      onLobby: () => undefined, onIntent: () => undefined,
+      snapshot: (): Snapshot => ({ lobby: host.lobby, game: null, ui: { awaitDraw: false, remainingMs: null } }),
+    });
+    await host.open();
+    let refused = '';
+    // Ancienne application : son « hello » n'a pas de version.
+    const lan = net.guestLan();
+    await lan.connect({ host: 'h', port: 1 }, (ev) => {
+      const d = ev.type === 'message' ? ev.data as { t: string; reason?: string } : null;
+      if (d?.t === 'refused') refused = d.reason ?? '';
+    });
+    lan.write({ t: 'hello', id: 'old', name: 'Old' });
+    await flush();
+    expect(refused).toMatch(/même version/);
+    expect(host.lobby.players.map((p) => p.id)).not.toContain('old');
+    host.close();
+  });
+
   it("l'invité attend l'hôte coupé puis se reconnecte tout seul", async () => {
     vi.useFakeTimers();
     const net = fakeNet();
