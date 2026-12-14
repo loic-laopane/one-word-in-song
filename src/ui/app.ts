@@ -316,10 +316,11 @@ export function mountApp(root: HTMLElement): void {
   /** Réglages d'une partie (temps, paquet, niveaux) : partie en cours ou valeurs par défaut. */
   function gameOptions(s: Settings): string {
     const solo = state.view === 'lan' && state.lanSolo && !state.game;
-    const lan = state.view === 'lan' && !state.game;
+    // Buzzer : dans l'écran Wi-Fi, et dans les réglages par défaut.
+    const lan = (state.view === 'lan' && !state.game) || state.view === 'settings';
     const buzzer = s.buzzer !== false;
     // Multijoueur : un buzzer sur le téléphone de ceux qui cherchent.
-    const buzzerOpts = lan ? `<div class="field"><span class="label" id="lbl-buzzer">Buzzer</span>
+    const buzzerOpts = lan ? `<div class="field"><span class="label" id="lbl-buzzer">Buzzer${state.view === 'settings' ? ' (multijoueur Wi-Fi)' : ''}</span>
           <div class="seg" role="radiogroup" aria-labelledby="lbl-buzzer">
             <button type="button" role="radio" data-buzzer="1" aria-checked="${buzzer}">Avec buzzer</button>
             <button type="button" role="radio" data-buzzer="0" aria-checked="${!buzzer}">Sans buzzer</button>
@@ -347,6 +348,13 @@ export function mountApp(root: HTMLElement): void {
   }
 
   function bindGameOptions(s: Settings, changed: () => void) {
+    // Wi-Fi : les choix du buzzer sont retenus pour les parties suivantes.
+    const keepBuzzer = () => {
+      if (state.view !== 'lan') return;
+      const { buzzer, answerSeconds, autoResume, resumeSeconds } = s;
+      state.defaults = sanitizeSettings({ ...state.defaults, buzzer, answerSeconds, autoResume, resumeSeconds });
+      persist();
+    };
     view.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => {
       b.addEventListener('click', () => {
         const key = b.dataset.step as StepKey;
@@ -355,18 +363,21 @@ export function mountApp(root: HTMLElement): void {
         s[key] = Math.min(lim.max, Math.max(lim.min, (s[key] ?? SECS[key] ?? lim.min) + dir * (lim.step ?? 1)));
         view.querySelector(`#out-${key}`)!.textContent = key in SECS ? `${s[key]} s` : String(s[key]);
         if (key === 'deckSize') view.querySelector('#note-deckSize')!.textContent = deckNote(s);
+        if (key === 'answerSeconds' || key === 'resumeSeconds') keepBuzzer();
         changed();
       });
     });
     view.querySelectorAll<HTMLButtonElement>('[data-auto]').forEach((b) => b.addEventListener('click', () => {
       s.autoResume = b.dataset.auto === '1';
       view.querySelectorAll<HTMLButtonElement>('[data-auto]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
+      keepBuzzer();
       changed();
     }));
     view.querySelectorAll<HTMLButtonElement>('[data-buzzer]').forEach((b) => b.addEventListener('click', () => {
       s.buzzer = b.dataset.buzzer === '1';
       view.querySelectorAll<HTMLButtonElement>('[data-buzzer]').forEach((x) => x.setAttribute('aria-checked', String(x === b)));
       view.querySelector<HTMLElement>('#bz-opts')!.hidden = !s.buzzer;
+      keepBuzzer();
       changed();
     }));
     const poolNote = () => {
@@ -846,6 +857,9 @@ export function mountApp(root: HTMLElement): void {
         if (state.lan?.host !== host) return;
         state.lan.lobby = l;
         persistHosted();
+        // Verdict affiché, et celui qui devait relancer le chrono vient de partir : l'hôte relance.
+        const g = state.game;
+        if (g?.phase === 'card' && g.buzz && g.buzz.state !== 'answer' && !g.buzz.counting && bz.timer === null) armAutoCountdown(g, VERDICT_MS);
         if (!state.game && !state.joining) render();
       },
       onIntent: (from, a) => hostIntent(from, a),
@@ -991,7 +1005,7 @@ export function mountApp(root: HTMLElement): void {
       if (g.buzz?.state === 'answer') armAnswer(g, snap.ui.answerMs ?? (g.settings.answerSeconds ?? 10) * 1000);
       if (g.lock && snap.ui.lockMs) bz.lockUntil = now + snap.ui.lockMs;
       if (g.buzz && g.buzz.state !== 'answer') {
-        if (g.buzz.counting) scheduleResume(g, snap.ui.resumeMs ?? resumeMs(g)); // décompte en cours (ou à refaire : partie reprise par l'hôte)
+        if (g.buzz.counting) scheduleResume(g, snap.ui.resumeMs ?? resumeMs(g), true); // décompte en cours (ou à refaire : partie reprise par l'hôte)
         else armAutoCountdown(g, VERDICT_MS); // verdict affiché : décompte automatique, ou bouton de celui qui tire
       }
       countdown = makeCountdown(g, remaining);
@@ -1339,7 +1353,10 @@ export function mountApp(root: HTMLElement): void {
   /** Décompte automatique : l'hôte le lance pour tout le monde après la lecture du verdict. */
   function armAutoCountdown(g: Game, ms: number) {
     const b = g.buzz;
-    if (!state.lan?.host || !b || g.settings.autoResume === false) return;
+    const lobby = state.lan?.lobby;
+    // Le tireur relance lui-même… sauf s'il n'est plus connecté : l'hôte relance alors pour tous.
+    const drawerAway = lobby ? drawerOfGame(lobby, g)?.online === false : false;
+    if (!state.lan?.host || !b || (g.settings.autoResume === false && !drawerAway)) return;
     if (bz.timer !== null) clearTimeout(bz.timer);
     bz.timer = window.setTimeout(() => {
       bz.timer = null;
@@ -1368,10 +1385,10 @@ export function mountApp(root: HTMLElement): void {
   }
 
   /** Le chrono reprendra dans `ms` (décompte au milieu de tous les écrans). */
-  function scheduleResume(g: Game, ms: number) {
+  function scheduleResume(g: Game, ms: number, keepLock = false) {
     bz.resumeAt = performance.now() + ms;
     // Celui qui s'est trompé attend encore un peu, à compter de la reprise (sauf si un autre buzze avant).
-    if (g.lock) bz.lockUntil = bz.resumeAt + LOCK_MS;
+    if (g.lock && !(keepLock && bz.lockUntil)) bz.lockUntil = bz.resumeAt + LOCK_MS;
   }
 
   /** Horloges du buzzer à l'écran (temps de réponse, décompte de reprise, pénalité). */
@@ -1387,6 +1404,7 @@ export function mountApp(root: HTMLElement): void {
       if (now >= bz.resumeAt) {
         // L'hôte donne le top de la reprise à tous, dans l'ordre des actions (les autres l'attendent).
         if (state.lan?.host && g.buzz && g.buzz.state !== 'answer') hostBroadcast({ t: 'resume' });
+        else if (bz.shown !== 'r0') { bz.shown = 'r0'; const el = view.querySelector('#resume-n'); if (el) el.textContent = 'GO'; } // le top de l'hôte arrive
         return;
       }
       const n = Math.ceil((bz.resumeAt - now) / 1000);

@@ -84,7 +84,7 @@ export type Up =
 
 /** Messages hôte → invité. */
 export type Down =
-  | { t: 'welcome'; you: string }
+  | { t: 'welcome'; you: string; v?: number }
   | { t: 'refused'; reason: string }
   | { t: 'lobby'; lobby: Lobby }
   | { t: 'act'; seq: number; a: Action }
@@ -190,7 +190,11 @@ export function allowed(a: Action, from: string, lobby: Lobby, game: Game | null
     case 'buzz':
       return game.phase === 'card' && game.settings.buzzer === true && !game.buzz && roleOf(lobby, game, from) === 'partner'
         && !(ui.resumeMs ?? 0) && !(game.lock === from && (ui.lockMs ?? 0) > 0);
-    case 'countdown': return drawer && game.phase === 'card' && !!game.buzz && game.buzz.state !== 'answer' && !game.buzz.counting;
+    case 'countdown': {
+      if (game.phase !== 'card' || !game.buzz || game.buzz.state === 'answer' || game.buzz.counting) return false;
+      // Celui qui tire ; ou l'hôte, si celui qui tire n'est plus connecté (sinon la carte resterait figée).
+      return drawer || (Boolean(lobby.players.find((p) => p.id === from)?.host) && drawerOfGame(lobby, game)?.online === false);
+    }
     case 'judge':
       if (!drawer || game.phase !== 'card' || !answering || typeof a.ok !== 'boolean' || a.timeout) return false;
       if (!a.ok) return true;

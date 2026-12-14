@@ -113,6 +113,10 @@ describe('buzzer : règles de l’hôte', () => {
     // Après le verdict, celui qui tire lance le décompte pour tous (une fois).
     expect(allowed({ t: 'countdown' }, 'bob', lobby, g, ui)).toBe(false);
     expect(allowed({ t: 'countdown' }, 'ana', lobby, g, ui)).toBe(true);
+    // Celui qui tire est parti : l'hôte peut relancer à sa place.
+    const away: Lobby = { ...lobby, players: lobby.players.map((p, i) => ({ ...p, host: i === 1, online: i !== 0 })) };
+    expect(allowed({ t: 'countdown' }, 'bob', away, g, ui)).toBe(true);
+    expect(allowed({ t: 'countdown' }, 'cat', away, g, ui)).toBe(false);
     expect(startCountdown(g)).toBe(true);
     expect(startCountdown(g)).toBe(false);
     expect(allowed({ t: 'countdown' }, 'ana', lobby, g, ui)).toBe(false);
