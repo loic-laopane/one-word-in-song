@@ -103,5 +103,5 @@ npm run android:sync && (cd android && ./gradlew assembleDebug)   # APK (JDK 17 
 | `src/cards/index.ts` | construction des cartes (mot → chansons) |
 | `src/game/engine.ts` | règles et score |
 | `src/net/` | multijoueur Wi-Fi (l'hôte fait foi) |
-| `assets/` | logo de l'app (`logo.png`) et sources de l'icône : `python3 scripts/make-icons.py` génère les icônes Android et l'écran de démarrage, puis `python3 scripts/make-splash.py` ses versions natives |
+| `assets/` | logo de l'app (`logo.png`) et visuel de l'écran de démarrage (`splash.png`) : `python3 scripts/make-icons.py` génère les icônes Android, `python3 scripts/make-splash.py` l'écran de démarrage (app web et versions natives) |
 | `android/` | projet Android généré par Capacitor |
