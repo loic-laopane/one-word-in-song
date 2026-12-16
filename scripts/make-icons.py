@@ -1,12 +1,11 @@
-"""Icônes Android et écran de démarrage à partir du logo (assets/logo.png, carré aux coins arrondis
+"""Icônes Android à partir du logo (assets/logo.png, carré aux coins arrondis
 posés sur du noir).
-Usage : python3 scripts/make-icons.py, puis python3 scripts/make-splash.py (écrans de démarrage natifs).
+Usage : python3 scripts/make-icons.py (l'écran de démarrage : scripts/make-splash.py).
 
 - ic_launcher : le logo tel quel, coins arrondis transparents (anciens lanceurs) ;
 - ic_launcher_round : le logo rogné en cercle ;
 - icône adaptative (Android 8+) : le logo plein cadre au premier plan (coins noirs remplacés par le
-  fond voisin, le lanceur découpe sa forme), fond flouté du même visuel ;
-- src/assets/splash.jpg : le logo au centre d'un fond violet, pour l'écran de démarrage."""
+  fond voisin, le lanceur découpe sa forme), fond flouté du même visuel."""
 import os
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
@@ -92,20 +91,4 @@ edge = tuple(int(c) for c in np.asarray(filled)[H // 2, 4])
 bg_xml = os.path.join(RES, 'values', 'ic_launcher_background.xml')
 open(bg_xml, 'w').write('<?xml version="1.0" encoding="utf-8"?>\n<resources>\n    <color name="ic_launcher_background">#%02X%02X%02X</color>\n</resources>\n' % edge)
 
-# Écran de démarrage : fond violet (dégradé radial, comme l'app), halo, logo au centre.
-SW, SH = 1080, 1920
-yy, xx = np.mgrid[0:SH, 0:SW].astype(np.float32)
-r = np.sqrt(((xx - SW / 2) / SW) ** 2 + ((yy - SH / 2) / SW) ** 2) / 1.05
-t = np.clip(r, 0, 1)[..., None]
-inner, outer = np.array([0x3a, 0x11, 0x70], np.float32), np.array([0x0e, 0x05, 0x22], np.float32)
-splash = Image.fromarray((inner * (1 - t) + outer * t).astype(np.uint8))
-# Au milieu, assez petit pour rester entier une fois recadré en paysage (3:2 : 720 px de haut au centre).
-side, cy = 600, SH // 2
-glow = Image.new('L', (SW, SH), 0)
-ImageDraw.Draw(glow).rounded_rectangle(((SW - side) // 2, cy - side // 2, (SW + side) // 2, cy + side // 2), radius=110, fill=150)
-glow = glow.filter(ImageFilter.GaussianBlur(70))
-splash.paste(Image.new('RGB', (SW, SH), (0x7b, 0x3c, 0xff)), mask=glow)
-logo = rounded.resize((side, side), Image.LANCZOS)
-splash.paste(logo, ((SW - side) // 2, cy - side // 2), logo)
-splash.save(os.path.join(ROOT, 'src', 'assets', 'splash.jpg'), quality=88, optimize=True)
-print('icônes et splash générés ; fond', '#%02X%02X%02X' % edge)
+print('icônes générées ; fond', '#%02X%02X%02X' % edge)
