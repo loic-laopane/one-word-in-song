@@ -29,6 +29,9 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
   rejoignent et choisissent leur équipe (2 joueurs minimum par équipe). Celui qui tire voit les chansons
   et valide ; tous les autres voient le mot, le temps et les points en cours. Celui qui tire change à
   chaque tour. Les cartes de la partie sont envoyées par l'hôte : tout le monde joue avec son catalogue.
+- **Sans l'app** : le salon de l'hôte affiche un QR code et une adresse (`http://IP:port/`). Un joueur sur le
+  même Wi-Fi l'ouvre dans son navigateur : le téléphone hôte lui sert le jeu et une WebSocket sur le port
+  de la partie (`PeerServer.java`). Il rejoint et joue comme les autres ; il ne peut pas créer de partie.
 - Multijoueur Wi-Fi **chacun pour soi** (2 à 8 joueurs) : à son tour, un joueur tire une carte et dit le
   mot ; tous les autres cherchent. Pour chaque chanson trouvée (proposée ou hors liste), il choisit le
   joueur qui l'a trouvée. Même barème, au profit de ce joueur ; si personne ne trouve, 1 point pour celui

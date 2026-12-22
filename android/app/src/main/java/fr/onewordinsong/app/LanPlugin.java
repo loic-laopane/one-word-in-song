@@ -19,21 +19,18 @@ import java.net.Inet4Address;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.NetworkInterface;
-import java.net.ServerSocket;
 import java.net.Socket;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayDeque;
 import java.util.Collections;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * Multijoueur en réseau local (Wi-Fi) : un téléphone héberge la partie, les autres s'y connectent.
  *
  * Transport : TCP, un message JSON par ligne (le JSON ne contient jamais de saut de ligne brut).
+ * Joueurs sur navigateur : l'hôte leur sert aussi l'app web et une WebSocket, sur le même port (PeerServer).
  * Découverte : DNS-SD (NSD Android), service « _owis._tcp », attribut « gid » = identifiant de partie.
  *
  * Événements envoyés à l'app web :
@@ -50,10 +47,7 @@ public class LanPlugin extends Plugin {
     private final ExecutorService io = Executors.newCachedThreadPool();
     /** Écritures dans l'ordre, sans bloquer le fil de l'app. */
     private final ExecutorService writer = Executors.newSingleThreadExecutor();
-    private final AtomicInteger peerCount = new AtomicInteger();
-
-    private ServerSocket server;
-    private final Map<String, Socket> peers = new ConcurrentHashMap<>();
+    private volatile PeerServer server;
 
     private volatile Socket guest;
 
@@ -117,58 +111,21 @@ public class LanPlugin extends Plugin {
         stopServerQuietly();
         String name = call.getString("name", "One Word in Song");
         String gid = call.getString("gid", "");
-        ServerSocket srv = null;
-        int port = -1;
-        for (int i = 0; i < 10 && srv == null; i++) {
-            try {
-                ServerSocket s = new ServerSocket();
-                s.setReuseAddress(true);
-                s.bind(new InetSocketAddress(BASE_PORT + i));
-                srv = s;
-                port = BASE_PORT + i;
-            } catch (IOException e) {
-                srv = null;
-            }
-        }
+        PeerServer srv = PeerServer.open(BASE_PORT, 10, new PeerServer.Listener() {
+            @Override public void join(String peer) { emitPeer("join", peer, null); }
+            @Override public void message(String peer, String data) { emitPeer("message", peer, data); }
+            @Override public void leave(String peer) { emitPeer("leave", peer, null); }
+        }, path -> getContext().getAssets().open("public/" + path)); // l'app web, pour les joueurs sur navigateur
         if (srv == null) {
             call.reject("Aucun port réseau disponible");
             return;
         }
         server = srv;
-        final ServerSocket listening = srv;
-        io.execute(() -> {
-            while (!listening.isClosed()) {
-                try {
-                    Socket s = listening.accept();
-                    s.setTcpNoDelay(true);
-                    s.setKeepAlive(true);
-                    String id = "p" + peerCount.incrementAndGet();
-                    peers.put(id, s);
-                    emitPeer("join", id, null);
-                    io.execute(() -> readPeer(id, s));
-                } catch (IOException e) {
-                    break;
-                }
-            }
-        });
-        register(name, gid, port);
+        register(name, gid, srv.port());
         JSObject r = new JSObject();
-        r.put("port", port);
+        r.put("port", srv.port());
         r.put("ip", localIp());
         call.resolve(r);
-    }
-
-    private void readPeer(String id, Socket s) {
-        try (BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), StandardCharsets.UTF_8))) {
-            String line;
-            while ((line = in.readLine()) != null) {
-                if (!line.isEmpty()) emitPeer("message", id, line);
-            }
-        } catch (IOException ignored) {
-        } finally {
-            closeQuietly(s);
-            if (peers.remove(id) != null) emitPeer("leave", id, null);
-        }
     }
 
     private void emitPeer(String type, String id, String data) {
@@ -181,47 +138,25 @@ public class LanPlugin extends Plugin {
 
     @PluginMethod
     public void send(PluginCall call) {
-        String id = call.getString("peer");
+        PeerServer srv = server;
         String data = call.getString("data");
-        Socket s = id == null ? null : peers.get(id);
-        if (s == null || data == null) {
-            call.resolve();
-            return;
-        }
-        writer.execute(() -> {
-            try {
-                writeLine(s, data);
-            } catch (IOException e) {
-                closeQuietly(s); // la lecture s'arrête et signale le départ
-            }
-        });
+        if (srv != null && data != null) srv.send(call.getString("peer"), data);
         call.resolve();
     }
 
     @PluginMethod
     public void broadcast(PluginCall call) {
+        PeerServer srv = server;
         String data = call.getString("data");
-        if (data == null) {
-            call.resolve();
-            return;
-        }
-        writer.execute(() -> {
-            for (Socket s : peers.values()) {
-                try {
-                    writeLine(s, data);
-                } catch (IOException e) {
-                    closeQuietly(s);
-                }
-            }
-        });
+        if (srv != null && data != null) srv.broadcast(data);
         call.resolve();
     }
 
     /** Coupe un invité (il pourra revenir). */
     @PluginMethod
     public void kick(PluginCall call) {
-        String id = call.getString("peer");
-        if (id != null) closeQuietly(peers.get(id));
+        PeerServer srv = server;
+        if (srv != null) srv.kick(call.getString("peer"));
         call.resolve();
     }
 
@@ -233,15 +168,9 @@ public class LanPlugin extends Plugin {
 
     private void stopServerQuietly() {
         unregister();
-        if (server != null) {
-            try {
-                server.close();
-            } catch (IOException ignored) {
-            }
-            server = null;
-        }
-        for (Socket s : peers.values()) closeQuietly(s);
-        peers.clear();
+        PeerServer srv = server;
+        server = null;
+        if (srv != null) srv.close();
     }
 
     private void register(String name, String gid, int port) {

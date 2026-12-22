@@ -1,12 +1,14 @@
 /**
  * Transport du multijoueur en réseau local.
  * - Sur le téléphone : plugin natif « Lan » (TCP + découverte DNS-SD), voir LanPlugin.java.
- * - Dans le navigateur : simulation entre onglets du même navigateur (BroadcastChannel), pour
+ * - Navigateur d'un joueur sans l'app : la page vient du téléphone hôte (http://IP:port/), qui sert
+ *   aussi une WebSocket ; on ne peut que rejoindre sa partie.
+ * - Ailleurs dans le navigateur : simulation entre onglets du même navigateur (BroadcastChannel), pour
  *   développer et tester sans téléphone.
  * Les messages sont des objets JSON ; le transport ne les interprète pas.
  */
 import { Capacitor, registerPlugin, type PluginListenerHandle } from '@capacitor/core';
-import { decodeCode, encodeCode } from './code';
+import { BASE_PORT, decodeCode, encodeCode } from './code';
 
 export interface Addr { host: string; port: number }
 export interface FoundGame { key: string; name: string; gid: string; addr: Addr }
@@ -17,9 +19,12 @@ export type PeerEvent =
 export type GuestEvent = { type: 'message'; data: unknown } | { type: 'close' };
 
 export interface Lan {
-  readonly kind: 'native' | 'web';
-  /** Ouvre la partie sur le réseau. `code` : à saisir par les autres si la découverte échoue. */
-  startServer(name: string, gid: string, onPeer: (ev: PeerEvent) => void): Promise<{ code: string | null; addr: Addr }>;
+  readonly kind: 'native' | 'web' | 'browser';
+  /**
+   * Ouvre la partie sur le réseau. `code` : à saisir par les autres si la découverte échoue ;
+   * `url` : adresse à ouvrir dans un navigateur pour jouer sans l'app.
+   */
+  startServer(name: string, gid: string, onPeer: (ev: PeerEvent) => void): Promise<{ code: string | null; addr: Addr; url: string | null }>;
   send(peer: string, msg: unknown): void;
   broadcast(msg: unknown): void;
   kick(peer: string): void;
@@ -73,7 +78,7 @@ function nativeLan(): Lan {
         else onPeer(ev.type === 'join' ? { type: 'join', peer: ev.peer } : { type: 'leave', peer: ev.peer });
       });
       const r = await P.startServer({ name, gid });
-      return { code: encodeCode(r.ip, r.port), addr: { host: r.ip ?? '127.0.0.1', port: r.port } };
+      return { code: encodeCode(r.ip, r.port), addr: { host: r.ip ?? '127.0.0.1', port: r.port }, url: r.ip ? `http://${r.ip}:${r.port}/` : null };
     },
     send: (peer, msg) => quiet(P.send({ peer, data: JSON.stringify(msg) })),
     broadcast: (msg) => quiet(P.broadcast({ data: JSON.stringify(msg) })),
@@ -152,7 +157,7 @@ function webLan(): Lan {
         code, peers,
         stop: () => { clearInterval(timer); unlisten(); window.removeEventListener('pagehide', unload); post({ k: 'gone', code }); },
       };
-      return { code, addr: { host: 'web', port: Number(code) } };
+      return { code, addr: { host: 'web', port: Number(code) }, url: null };
     },
     send: (peer, data) => post({ k: 'down', to: peer, data }),
     broadcast: (data) => server?.peers.forEach((to) => post({ k: 'down', to, data })),
@@ -198,9 +203,59 @@ function webLan(): Lan {
   };
 }
 
+/* ------------------------------ Navigateur d'un invité ------------------------------ */
+
+/** Page servie par un téléphone hôte (navigateur d'un joueur sans l'app) : on ne peut que rejoindre sa partie. */
+export function servedByHost(): boolean {
+  if (Capacitor.isNativePlatform() || typeof location === 'undefined' || location.protocol !== 'http:') return false;
+  const port = Number(location.port);
+  return port >= BASE_PORT && port < BASE_PORT + 10;
+}
+
+/** Adresse du téléphone hôte qui a servi la page. */
+export function hostAddr(): Addr {
+  return { host: location.hostname, port: Number(location.port) };
+}
+
+function browserLan(): Lan {
+  let sock: WebSocket | null = null;
+  const unsupported = () => Promise.reject(new Error('Créer une partie demande l’app'));
+  return {
+    kind: 'browser',
+    startServer: unsupported,
+    send: () => undefined,
+    broadcast: () => undefined,
+    kick: () => undefined,
+    stopServer: () => undefined,
+    discover: () => () => undefined,
+    resolveCode: async () => null,
+    connect(addr, onEvent) {
+      this.disconnect();
+      return new Promise<void>((resolve, reject) => {
+        const ws = new WebSocket(`ws://${addr.host}:${addr.port}/ws`);
+        let open = false;
+        const fail = setTimeout(() => ws.close(), 4000);
+        ws.onopen = () => { open = true; clearTimeout(fail); sock = ws; resolve(); };
+        ws.onmessage = (e) => { if (sock === ws) onEvent({ type: 'message', data: parse(e.data) }); };
+        ws.onclose = () => {
+          clearTimeout(fail);
+          if (!open) { reject(new Error('Connexion impossible')); return; }
+          if (sock === ws) { sock = null; onEvent({ type: 'close' }); } // pas d'événement pour un départ voulu
+        };
+      });
+    },
+    write(msg) { if (sock?.readyState === WebSocket.OPEN) sock.send(JSON.stringify(msg)); },
+    disconnect() {
+      const s = sock;
+      sock = null;
+      s?.close();
+    },
+  };
+}
+
 let lan: Lan | null = null;
 /** Le transport de la plateforme (un seul par app). */
 export function getLan(): Lan {
-  lan = lan ?? (Capacitor.isNativePlatform() ? nativeLan() : webLan());
+  lan = lan ?? (Capacitor.isNativePlatform() ? nativeLan() : servedByHost() ? browserLan() : webLan());
   return lan;
 }

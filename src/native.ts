@@ -38,7 +38,11 @@ export function setSilent(on: boolean): void {
 }
 
 export function buzz(kind: Buzz): void {
-  if (!native || silent || !vibrations) return;
+  if (silent || !vibrations) return;
+  if (!native) { // navigateur (joueur sans l'app) : vibreur du navigateur, s'il en a un
+    navigator.vibrate?.(kind === 'tick' ? 15 : kind === 'success' ? [40, 60, 40] : 120);
+    return;
+  }
   if (kind === 'tick') void quiet(Haptics.impact({ style: ImpactStyle.Light }));
   else void quiet(Haptics.notification({ type: kind === 'success' ? NotificationType.Success : NotificationType.Warning }));
 }
