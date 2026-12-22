@@ -17,7 +17,8 @@ import { normalize } from '../cards/text';
 import { esc, plural } from './html';
 import { buzz, keepAwake, onBack, onPause, setSilent, setVibrations } from '../native';
 import { beep, buzzerSound, cardSound, oohSound, riffleSound, setMuted, setSoundEnabled, successSound, tossSound, wrongSound } from './sound';
-import { getLan, type Addr, type FoundGame } from '../net/lan';
+import { getLan, hostAddr, servedByHost, type Addr, type FoundGame } from '../net/lan';
+import { renderSVG } from 'uqr';
 import {
   allowed, drawerOfGame, LOCK_MS, members, newId, nextTeamIndex, roleOf, VERDICT_MS, startProblem,
   type Action, type Lobby, type Role, type Snapshot,
@@ -118,7 +119,7 @@ export function mountApp(root: HTMLElement): void {
     outro: null,
     dealing: false,
     lan: null,
-    joining: false,
+    joining: servedByHost(), // page ouverte depuis le téléphone hôte : on vient pour rejoindre sa partie
     lanSolo: false,
   };
   // Historique des cartes vues, conservé entre les parties et les lancements de l'app.
@@ -566,12 +567,13 @@ export function mountApp(root: HTMLElement): void {
 
   /** Bandeau du mode Wi-Fi : prénom, créer ou rejoindre (et reprendre sa partie). */
   function lanBox(): string {
-    const saved = loadHosted<HostedSave>();
+    const browser = servedByHost(); // sans l'app : on peut rejoindre, pas créer
+    const saved = browser ? null : loadHosted<HostedSave>();
     return `<div class="lan-box">
       ${saved ? `<div class="lan-resume"><button type="button" class="btn go" id="lan-resume">Reprendre ma partie Wi-Fi</button>
         <button type="button" class="link" id="lan-forget">Oublier cette partie</button></div>` : ''}
       <label class="lan-name"><span>Ton prénom</span><input type="text" id="lan-name" maxlength="20" autocomplete="off" value="${esc(playerName())}" placeholder="Ex. Léa"></label>
-      <div class="row"><button type="button" class="btn go" id="lan-create">Créer une partie</button><button type="button" class="btn ghost" id="lan-join">Rejoindre une partie</button></div>
+      <div class="row">${browser ? '' : '<button type="button" class="btn go" id="lan-create">Créer une partie</button>'}<button type="button" class="btn ${browser ? 'go' : 'ghost'}" id="lan-join">Rejoindre une partie</button></div>
     </div>`;
   }
 
@@ -1063,6 +1065,7 @@ export function mountApp(root: HTMLElement): void {
   }
 
   function renderJoin() {
+    if (servedByHost()) { renderBrowserJoin(); return; }
     view.innerHTML = `${topbar('Rejoindre une partie', ICON.wifi)}<div class="setup join"><section class="panel">
       <p class="note">Sur le même Wi-Fi que le téléphone qui a créé la partie.</p>
       <div class="field"><span class="label">Parties trouvées</span><div class="found" id="found"></div></div>
@@ -1098,6 +1101,37 @@ export function mountApp(root: HTMLElement): void {
       void joinLan(addr);
     });
     bindBack();
+  }
+
+  /** Navigateur d'un joueur sans l'app : la partie est celle du téléphone qui a servi la page. */
+  function renderBrowserJoin() {
+    view.innerHTML = `${topbar('Rejoindre la partie', ICON.wifi)}<div class="setup join"><section class="panel">
+      <p class="note">Tu joues depuis ton navigateur, sans l’app : garde cette page ouverte et ton téléphone sur le même Wi-Fi.</p>
+      <label class="lan-name"><span>Ton prénom</span><input type="text" id="lan-name" maxlength="20" autocomplete="off" value="${esc(playerName())}" placeholder="Ex. Léa"></label>
+      <button type="button" class="btn go big" id="browser-go">Rejoindre la partie</button>
+      <p class="note err" id="join-err" role="alert"></p>
+    </section></div>`;
+    const input = view.querySelector<HTMLInputElement>('#lan-name')!;
+    input.addEventListener('input', () => input.classList.remove('need'));
+    const go = () => {
+      const name = input.value.trim();
+      if (!name) { input.focus(); input.classList.add('need'); return; }
+      setPlayerName(name);
+      void joinLan(hostAddr());
+    };
+    view.querySelector('#browser-go')!.addEventListener('click', go);
+    input.addEventListener('keydown', (e) => { if (e.key === 'Enter') go(); });
+    bindBack();
+  }
+
+  /** Invitation à jouer depuis un navigateur : adresse du téléphone hôte et son QR code. */
+  function browserInvite(url: string): string {
+    const qr = renderSVG(url, { border: 2, whiteColor: '#ffffff', blackColor: '#0e0522' });
+    return `<div class="invite">
+      <div class="qr" role="img" aria-label="QR code de la partie">${qr}</div>
+      <p class="note">Sans l’app ? Scanne ce code avec un téléphone sur le même Wi-Fi : on joue dans le navigateur.</p>
+      <p class="note url">${esc(url)}</p>
+    </div>`;
   }
 
   async function joinLan(addr: Addr, gid?: string) {
@@ -1144,7 +1178,7 @@ export function mountApp(root: HTMLElement): void {
     view.innerHTML = `${topbar(`Partie de ${l.hostName}`, ICON.wifi)}<div class="setup lobby"><section class="panel">
       <span class="badge">Partie Wi-Fi</span>
       ${isHost
-        ? `<p class="note">Les autres joueurs ouvrent One Word in Song sur le même Wi-Fi, puis <b>Rejoindre une partie</b>.${l.code ? `<br>Code de la partie : <b class="code">${esc(l.code)}</b>` : ''}</p>`
+        ? `<p class="note">Les autres joueurs ouvrent One Word in Song sur le même Wi-Fi, puis <b>Rejoindre une partie</b>.${l.code ? `<br>Code de la partie : <b class="code">${esc(l.code)}</b>` : ''}</p>${l.url ? browserInvite(l.url) : ''}`
         : l.solo
           ? '<p class="note">Chacun pour soi : à ton tour, tu tires une carte et tu dis le mot ; les autres cherchent les chansons.</p>'
           : '<p class="note">Choisis ton équipe. Celui qui tire voit la réponse ; son partenaire lit les mots à voix haute.</p>'}

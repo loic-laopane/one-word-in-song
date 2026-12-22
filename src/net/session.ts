@@ -37,8 +37,9 @@ export class HostSession {
 
   /** Ouvre la partie sur le réseau (aussi pour la reprendre après un redémarrage de l'app). */
   async open(): Promise<void> {
-    const { code } = await this.lan.startServer(`Partie de ${this.lobby.hostName}`, this.lobby.gid, (ev) => this.onPeer(ev));
+    const { code, url } = await this.lan.startServer(`Partie de ${this.lobby.hostName}`, this.lobby.gid, (ev) => this.onPeer(ev));
     this.lobby.code = code;
+    this.lobby.url = url;
     if (this.beat) clearInterval(this.beat);
     this.beat = setInterval(() => this.heartbeat(), PING_MS);
     this.changed();

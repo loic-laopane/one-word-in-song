@@ -46,9 +46,9 @@ jobs:
       - name: Synchroniser Capacitor
         run: npx cap sync android
 
-      - name: Construire l'APK
+      - name: Tests Android et construction de l'APK
         working-directory: android
-        run: ./gradlew assembleDebug -PversionCode=${{ github.run_number }} --no-daemon
+        run: ./gradlew testDebugUnitTest assembleDebug -PversionCode=${{ github.run_number }} --no-daemon
 
       - name: Renommer l'APK
         run: |

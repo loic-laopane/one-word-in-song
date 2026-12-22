@@ -30,6 +30,8 @@ export interface Lobby {
   started: boolean;
   /** Code à saisir pour rejoindre sans la découverte automatique. */
   code: string | null;
+  /** Adresse à ouvrir dans un navigateur pour jouer sans l'app (téléphone hôte seulement). */
+  url?: string | null;
   /** Chacun pour soi : pas d'équipes, chaque joueur tire à son tour (dans l'ordre d'arrivée). */
   solo?: boolean;
 }

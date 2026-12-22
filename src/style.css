@@ -256,6 +256,11 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .lobby .panel,.join .panel{display:grid;gap:14px}
 .lobby .badge{--k:var(--neon);justify-self:start}
 .lobby .note,.join .note{margin:0}
+.invite{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;padding:12px;border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1f}
+.invite .note:not(.url){flex:1;min-width:140px}
+.invite .qr{flex:none;width:112px;height:112px;border-radius:10px;overflow:hidden;background:#fff}
+.invite .qr svg{display:block;width:100%;height:100%}
+.invite .url{flex-basis:100%;text-align:center;color:var(--neon);font-weight:700;letter-spacing:.02em;overflow-wrap:anywhere}
 .code{font-size:20px;letter-spacing:.12em;color:var(--neon);font-family:var(--display);text-shadow:0 0 12px #2de2ff88}
 .lteams{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
 .lteam{border-radius:16px;padding:12px 14px;background:color-mix(in srgb,var(--k) 18%,var(--deep));border:1px solid color-mix(in srgb,var(--k) 55%,transparent);display:grid;gap:8px}

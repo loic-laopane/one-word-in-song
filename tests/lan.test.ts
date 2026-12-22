@@ -88,7 +88,7 @@ function fakeNet() {
   const deliver = (fn: () => void) => queueMicrotask(fn);
   const hostLan: Lan = {
     kind: 'web',
-    async startServer(_name, _gid, cb) { onPeer = cb; up = true; return { code: '1234', addr: { host: 'h', port: 1 } }; },
+    async startServer(_name, _gid, cb) { onPeer = cb; up = true; return { code: '1234', addr: { host: 'h', port: 1 }, url: null }; },
     send: (peer, msg) => { const c = clients.get(peer); const copy = JSON.parse(JSON.stringify(msg)); if (c) deliver(() => c({ type: 'message', data: copy })); },
     broadcast: (msg) => clients.forEach((c) => { const copy = JSON.parse(JSON.stringify(msg)); deliver(() => c({ type: 'message', data: copy })); }),
     kick: (peer) => { const c = clients.get(peer); clients.delete(peer); if (c) deliver(() => c({ type: 'close' })); },
