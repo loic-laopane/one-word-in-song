@@ -160,8 +160,8 @@ final class PeerServer {
             } finally {
                 remove(id, c);
             }
-        } catch (IOException e) {
-            closeQuietly(s);
+        } catch (IOException | RuntimeException e) {
+            closeQuietly(s); // une requête malformée ne doit jamais arrêter l'app
         }
     }
 
@@ -192,6 +192,12 @@ final class PeerServer {
         OutputStream out = s.getOutputStream();
         String key = headers.get("sec-websocket-key");
         if (path.equals("/ws") && key != null && "websocket".equalsIgnoreCase(headers.get("upgrade"))) {
+            if (!sameOrigin(headers.get("host"), headers.get("origin"))) {
+                out.write("HTTP/1.1 403 Forbidden\r\nContent-Length: 0\r\nConnection: close\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
+                out.flush();
+                closeQuietly(s);
+                return;
+            }
             out.write(("HTTP/1.1 101 Switching Protocols\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Accept: "
                     + acceptKey(key) + "\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
             out.flush();
@@ -224,7 +230,7 @@ final class PeerServer {
             long len = b1 & 0x7f;
             if (len == 126) len = in.readUnsignedShort();
             else if (len == 127) len = in.readLong();
-            if (len < 0 || len + msg.size() > MAX_LINE) return;
+            if (len < 0 || len > MAX_LINE - msg.size()) return; // trop long (sans débordement de l'addition)
             byte[] mask = new byte[4];
             boolean masked = (b1 & 0x80) != 0;
             if (masked) in.readFully(mask);
@@ -279,6 +285,16 @@ final class PeerServer {
         out.write((head + "Content-Length: " + body.length + "\r\nConnection: close\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
         out.write(body);
         out.flush();
+    }
+
+    /**
+     * WebSocket : seulement depuis la page servie par ce téléphone, ouverte par son adresse IP.
+     * Une autre page web ouverte sur le réseau (Origin différente, ou nom de domaine qui pointerait
+     * ici) ne peut pas se mêler à la partie.
+     */
+    static boolean sameOrigin(String host, String origin) {
+        if (host == null || !host.matches("(\\d{1,3}\\.){3}\\d{1,3}(:\\d+)?|localhost(:\\d+)?")) return false;
+        return origin == null || origin.equals("http://" + host);
     }
 
     static String contentType(String path) {

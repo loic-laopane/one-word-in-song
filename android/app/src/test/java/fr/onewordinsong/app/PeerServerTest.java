@@ -2,6 +2,7 @@ package fr.onewordinsong.app;
 
 import static org.junit.Assert.assertArrayEquals;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
 
@@ -85,6 +86,44 @@ public class PeerServerTest {
     }
 
     @Test
+    public void webSocketSeulementDepuisLaPageDeLHote() {
+        assertTrue(PeerServer.sameOrigin("192.168.1.42:47820", "http://192.168.1.42:47820"));
+        assertTrue(PeerServer.sameOrigin("192.168.1.42:47820", null));
+        assertFalse(PeerServer.sameOrigin("192.168.1.42:47820", "https://pub.example"));
+        assertFalse(PeerServer.sameOrigin("evil.example:47820", "http://evil.example:47820"));
+        assertFalse(PeerServer.sameOrigin(null, null));
+    }
+
+    private String upgrade(String origin) throws IOException {
+        try (Socket s = connect()) {
+            s.getOutputStream().write(("GET /ws HTTP/1.1\r\nHost: 127.0.0.1:" + server.port() + "\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                    + "Origin: " + origin + "\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+            return PeerServer.readLine(s.getInputStream());
+        }
+    }
+
+    @Test
+    public void refuseUneAutrePageWeb() throws IOException {
+        assertEquals("HTTP/1.1 403 Forbidden", upgrade("https://pub.example"));
+        assertTrue(events.isEmpty());
+    }
+
+    @Test
+    public void tropLongNArretePasLeServeur() throws Exception {
+        try (Socket s = connect()) {
+            OutputStream out = s.getOutputStream();
+            out.write(("GET /ws HTTP/1.1\r\nHost: 127.0.0.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+                    + "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
+            assertTrue(next().startsWith("join "));
+            out.write(masked(0x01, "{".getBytes(StandardCharsets.UTF_8)));
+            // Fragment suivant annoncé à 2^63 − 1 octets : refusé, la connexion se ferme.
+            out.write(new byte[] {(byte) 0x80, (byte) 0xff, 0x7f, -1, -1, -1, -1, -1, -1, -1, 1, 2, 3, 4});
+            assertTrue(next().startsWith("leave "));
+        }
+        assertTrue(get("/").startsWith("HTTP/1.1 200 OK")); // le serveur répond toujours
+    }
+
+    @Test
     public void sertLAppWeb() throws IOException {
         String home = get("/?join");
         assertTrue(home.startsWith("HTTP/1.1 200 OK"));
@@ -142,7 +181,7 @@ public class PeerServerTest {
     public void joueurSurNavigateur() throws Exception {
         try (Socket s = connect()) {
             OutputStream out = s.getOutputStream();
-            out.write(("GET /ws HTTP/1.1\r\nHost: x\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
+            out.write(("GET /ws HTTP/1.1\r\nHost: 127.0.0.1\r\nUpgrade: websocket\r\nConnection: Upgrade\r\n"
                     + "Sec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n").getBytes(StandardCharsets.US_ASCII));
             DataInputStream in = new DataInputStream(s.getInputStream());
             assertEquals("HTTP/1.1 101 Switching Protocols", PeerServer.readLine(in));
