@@ -32,6 +32,8 @@ export interface Lobby {
   code: string | null;
   /** Adresse à ouvrir dans un navigateur pour jouer sans l'app (téléphone hôte seulement). */
   url?: string | null;
+  /** Écrans communs (plateau : TV, tablette) connectés : ils montrent la partie, sans y jouer. */
+  boards?: number;
   /** Chacun pour soi : pas d'équipes, chaque joueur tire à son tour (dans l'ordre d'arrivée). */
   solo?: boolean;
 }
@@ -78,7 +80,8 @@ export interface Snapshot { lobby: Lobby; game: Game | null; ui: UiSync }
 
 /** Messages invité → hôte. */
 export type Up =
-  | { t: 'hello'; id: string; name: string; gid?: string; v?: number }
+  /** `role: 'board'` : un écran commun (plateau), qui suit la partie sans être un joueur. */
+  | { t: 'hello'; id: string; name: string; gid?: string; v?: number; role?: 'board' }
   | { t: 'team'; team: number }
   | { t: 'act'; a: Action }
   | { t: 'resync' }
@@ -130,7 +133,7 @@ export function roleOf(lobby: Lobby, game: Game, me: string): Role {
  * Version des règles échangées : un téléphone qui n'a pas la même ne peut pas rejoindre la partie
  * (les actions ne seraient pas rejouées pareil). À augmenter quand les actions changent.
  */
-export const PROTOCOL = 2;
+export const PROTOCOL = 3;
 
 /** Buzzer : attente imposée à celui qui s'est trompé, et décompte avant que le chrono reprenne. */
 export const LOCK_MS = 10_000;

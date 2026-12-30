@@ -55,6 +55,17 @@ describe('partie', () => {
     expect(leaders(g)).toEqual([0]);
   });
 
+  it('compte les cartes jouées par équipe (défausses du plateau)', () => {
+    const g = createGame({ ...DEFAULT_SETTINGS, perTurn: 2 }, ['a', 'b', 'c', 'd', 'e']);
+    expect(g.played).toEqual([0, 0]);
+    startCard(g); resolveCard(g, 'done');
+    resolveCard(g, 'done'); // double appui : ignoré
+    startCard(g); resolveCard(g, 'timeout');
+    nextTeam(g);
+    startCard(g); resolveCard(g, 'done');
+    expect(g.played).toEqual([2, 1]);
+  });
+
   it("ignore les gestes hors d'une carte et finit quand le paquet est vide", () => {
     const g = createGame(base, deckOf(1));
     toggleSong(g, 's1'); addExtra(g, 1);

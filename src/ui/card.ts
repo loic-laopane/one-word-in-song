@@ -33,6 +33,8 @@ export interface CardOptions {
 
 /** Taille du mot (en % de la largeur de la carte) : le mot le plus long doit tenir sur une ligne. */
 export const wordSize = (word: string) => Math.round(Math.min(15, 88 / (0.6 * Math.max(4, word.length))) * 10) / 10;
+/** Mot seul sur la carte (ceux qui cherchent) : un quart plus grand, sans dépasser la largeur de la carte. */
+export const bigWordSize = (word: string) => Math.round(Math.min(wordSize(word) * 1.25, 90 / (0.6 * Math.max(4, word.length))) * 10) / 10;
 
 const CHECK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const NOTE = '<svg class="lvl-ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><circle cx="6" cy="18" r="3" fill="currentColor"/><circle cx="17" cy="16" r="3" fill="currentColor"/></svg>';
@@ -57,7 +59,7 @@ export function renderCard(card: Card, color: Tint, opts: CardOptions = {}): str
       return `<li class="${ok ? 'ok' : ''}"><i class="tick" aria-hidden="true">${ok ? CHECK : `<b>${i + 1}</b>`}</i><span class="body">${body}</span>${opts.flags
         ? `<button type="button" class="flag-btn" data-flag="${esc(a.song)}" aria-pressed="${Boolean(flagged)}" aria-label="Paroles à vérifier : ${esc(a.title)}">${FLAG}</button>` : ''}</li>`;
     }).join('')}</ol>`;
-  return `<article class="card song-card mode-${mode}" data-card-id="${esc(card.id)}" style="${tint(color)};--fw:${wordSize(card.word)}">
+  return `<article class="card song-card mode-${mode}" data-card-id="${esc(card.id)}" style="${tint(color)};--fw:${wordSize(card.word)};--fwb:${bigWordSize(card.word)}">
     <div class="top"><span class="lvl">${NOTE}${esc(label)}</span><span class="eqd" role="img" aria-label="${esc(DIFF_LABEL[card.difficulty])}">${[1, 2, 3].map((d) => `<i${d <= card.difficulty ? ' class="on"' : ''}></i>`).join('')}</span></div>
     ${opts.timerBar ? '<div class="bar"><div data-bar></div></div>' : ''}
     <div class="word" lang="fr">${esc(card.word)}</div>

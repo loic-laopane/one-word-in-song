@@ -396,7 +396,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 
 /* ---------- Carte One Word in Song : un mot, des chansons ---------- */
 .song-card .word{flex:none;text-align:center;font-weight:800;letter-spacing:-.01em;line-height:1.05;font-size:calc(var(--fw,12) * 1cqw);padding:5cqw 4cqw 2cqw;overflow-wrap:anywhere}
-.song-card.mode-word .word{flex:1;display:grid;place-items:center;font-size:calc(var(--fw,12) * 1.25cqw)}
+.song-card.mode-word .word{flex:1;display:grid;place-items:center;font-size:calc(var(--fwb,15) * 1cqw)}
 .song-card .seek{flex:none;margin:0 6cqw 8cqw;padding:3cqw 4cqw;border-radius:4cqw;background:color-mix(in srgb,var(--k) 13%,#fff);text-align:center;font-size:4.4cqw;line-height:1.35}
 .song-card .count{flex:none;margin:0 0 2cqw;text-align:center;color:var(--soft);font-size:3.8cqw}
 .song-card .answers{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;list-style:none;margin:0;padding:0 3cqw 3cqw;display:flex;flex-direction:column;gap:1.4cqw;touch-action:pan-y}
@@ -576,3 +576,120 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 @media (prefers-reduced-motion:reduce){.buzzer,.buzzer.mine,.bz-head,.bz-clock.low,.resume-count b,.game.bz-answer #drawn .answers li{animation:none!important}}
 .bz-go{width:100%;max-width:420px}
 .bz-go svg{width:20px;height:20px;margin-right:6px;vertical-align:-3px}
+
+/* ---------------- Plateau (écran commun : TV, tablette) ----------------
+   Un tapis de jeu vu de dessus : les joueurs assis autour, la carte au milieu, une défausse par équipe
+   devant ses joueurs. En haut : les scores, le chrono et ce qui se passe. Tout est en unités d'écran,
+   lisible de loin quelle que soit la taille de la TV. */
+.board{position:relative;height:100vh;height:100dvh;display:flex;flex-direction:column;gap:1.2vh;padding:2vh 2.5vw 2.5vh;font-size:clamp(14px,1.45vw,32px);overflow:hidden}
+.board .note{color:var(--muted);margin:0}
+.board .logo{font-size:clamp(40px,6.5vw,140px);margin:0}
+.b-wait{align-items:center;justify-content:center;text-align:center;gap:4vh}
+.b-lead{margin:0;font-size:1.5em;display:flex;align-items:center;gap:.6em}
+.b-wait .btn{font-size:1.2em;padding:.7em 2em}
+.b-wait .btn:focus-visible{outline:4px solid var(--neon);outline-offset:4px}
+/* Bandeau du haut : scores (ou titre) à gauche, chrono et état de la partie à droite. */
+.b-bar{flex:none;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.3fr);gap:2.5vw;align-items:center;height:14vh;overflow:hidden}
+.b-brand .logo{font-size:clamp(24px,2.8vw,64px);text-align:left}
+.b-bar .scores{margin:0;grid-template-columns:repeat(auto-fit,minmax(7em,1fr));gap:.8vw}
+.b-bar .sc{font-size:1.05em;padding:.35em .9em;border-radius:.8em}
+.b-bar .sc b{font-size:1.7em}
+.b-status{display:flex;align-items:center;justify-content:flex-end;gap:1.6vw;min-width:0}
+.b-status .time{font-size:clamp(44px,6.4vw,140px)!important;margin:0!important;flex:none}
+.b-text{display:flex;flex-direction:column;align-items:flex-start;gap:.25em;min-width:0;max-width:100%}
+.b-text>*{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.b-text h2{margin:0;font-size:1.75em;line-height:1.15}
+.b-team-name{margin:0;font-weight:800;font-size:.9em;text-transform:uppercase;letter-spacing:.1em;color:color-mix(in srgb,var(--k,#fff) 55%,#fff)}
+.b-where{margin:0;font-size:1.1em;color:var(--muted)}
+.b-where b{color:#fff}
+.b-wait-line{margin:0;display:flex;align-items:center;gap:.5em;color:var(--muted)}
+.b-text .live{font-size:1.2em}
+.b-text .live b{font-size:1.15em}
+.b-hint{color:var(--c1)}
+.b-text .bz-head{justify-content:flex-start;margin:0;font-size:1.6em;padding:.35em .9em;gap:.3em .5em}
+.b-text .bz-head small{font-size:.65em}
+.b-text .bz-clock{min-width:1.6em;height:1.6em;font-size:.9em}
+/* Le tapis : feutrine violette, bord rembourré, liseré néon à la couleur de l'équipe qui joue. */
+.b-table-wrap{flex:1;min-height:0;display:flex;padding:2.4em 6.5em}
+.b-table{flex:1;position:relative;border-radius:clamp(60px,18vh,320px);
+  background:radial-gradient(ellipse at 50% 45%,#4a1c94 0,#2c0d63 55%,#1a063f 100%);
+  border:clamp(8px,1.4vh,22px) solid #150630;
+  box-shadow:0 0 0 2px color-mix(in srgb,var(--k,#8a5cff) 70%,transparent),0 0 60px -10px color-mix(in srgb,var(--k,#8a5cff) 60%,transparent),inset 0 0 80px #0009,inset 0 0 0 1px #ffffff14;
+  transition:box-shadow .5s}
+.b-table::before{content:'';position:absolute;inset:6%;border-radius:inherit;border:1px dashed #ffffff14;pointer-events:none}
+/* Ce qui est posé au milieu : la carte, ou le salon, le bilan, le classement. */
+.b-felt{position:absolute;inset:11% 23%;display:grid;place-items:center;container-type:size}
+.b-center{display:grid;place-items:center;max-height:100%;min-height:0}
+.b-slot{--cw:min(100cqw,calc(100cqh / 1.5) * .97);position:relative;width:var(--cw);aspect-ratio:2/3}
+.b-slot #drawn{position:absolute;inset:0;transform:rotate(-1.4deg)}
+.b-slot #drawn .song-card{width:100%;height:100%;aspect-ratio:auto}
+.b-empty{position:absolute;inset:0;display:grid;place-content:center;gap:.3em;text-align:center;border:3px dashed #ffffff33;border-radius:6%;color:var(--muted);font-size:1.1em}
+.b-empty span{color:#fff;font-weight:800;font-size:1.3em}
+.b-join{gap:1.4vh;text-align:center}
+.b-join .qr{width:min(55cqh,60cqw);aspect-ratio:1;border-radius:4%;overflow:hidden;background:#fff;box-shadow:0 0 50px -10px var(--neon)}
+.b-join .qr svg{display:block;width:100%;height:100%}
+.b-scan{margin:0;font-family:var(--display);font-size:1.5em}
+.b-join .url{margin:0;color:var(--neon);font-weight:700;font-size:1.15em;overflow-wrap:anywhere}
+.b-summary{width:min(100%,46em);max-height:100cqh;overflow:auto}
+.b-summary .log{width:100%;margin:0;font-size:1.05em}
+.b-summary .log li{background:#0e052299}
+.b-summary .log li b{font-size:1.2em}
+.b-summary .log li small{font-size:.8em}
+.b-final{gap:3vh}
+.b-final h2{margin:0;font-family:var(--display);font-size:3.2em;text-align:center;text-shadow:0 0 30px var(--c0)}
+.b-final .ranking{width:min(100%,26em);font-size:1.3em}
+.b-final .ranking li{font-size:1em;background:#0e0522aa}
+/* Les joueurs, assis autour : celui qui tire brille, celui qui a buzzé clignote. */
+.b-seat{position:absolute;z-index:4;transform:translate(-50%,-50%);display:flex;align-items:center;gap:.45em;max-width:13em;padding:.45em .95em;border-radius:999px;
+  background:color-mix(in srgb,var(--k,#6e6390) 35%,#120527);border:2px solid color-mix(in srgb,var(--k,#cdbfea) 75%,transparent);box-shadow:0 6px 18px #0008;
+  font-weight:700;font-size:1.1em;white-space:nowrap;transition:transform .3s,box-shadow .3s,background .3s}
+.b-seat i{width:.65em;height:.65em;border-radius:50%;background:var(--k,#cdbfea);flex:none}
+.b-seat span{overflow:hidden;text-overflow:ellipsis}
+.b-seat b{margin-left:.2em;padding:0 .45em;border-radius:999px;background:#0006;font-variant-numeric:tabular-nums}
+.b-seat em{font-style:normal;font-size:.72em;text-transform:uppercase;letter-spacing:.06em;padding:.1em .55em;border-radius:999px;background:#fff;color:#1b1030}
+.b-seat.off{opacity:.45}
+.b-seat.drawer{transform:translate(-50%,-50%) scale(1.12);box-shadow:0 0 0 3px var(--k),0 0 30px var(--k)}
+.b-seat.bz-answer{transform:translate(-50%,-50%) scale(1.22);background:var(--c1);color:#2a1600;border-color:var(--c1);animation:seat-buzz .6s ease-in-out infinite alternate}
+.b-seat.bz-answer em{background:#2a1600;color:var(--c1)}
+.b-seat.bz-ok{background:var(--c2);color:#032b22;border-color:var(--c2);box-shadow:0 0 30px var(--c2)}
+.b-seat.bz-wrong{background:var(--c0);border-color:var(--c0);box-shadow:0 0 30px var(--c0)}
+.b-seat.locked{opacity:.6;filter:grayscale(.6)}
+@keyframes seat-buzz{from{box-shadow:0 0 0 4px var(--c1),0 0 20px var(--c1)}to{box-shadow:0 0 0 8px #ffd23f66,0 0 50px var(--c1)}}
+/* Défausses : petites piles de dos de cartes sur le tapis, devant les joueurs de chaque équipe. */
+.b-discard{--dw:clamp(44px,5.2vw,110px);position:absolute;z-index:2;transform:translate(-50%,-50%);width:var(--dw);aspect-ratio:2/3}
+.b-discard.empty{border:2px dashed color-mix(in srgb,var(--k) 45%,transparent);border-radius:8%;opacity:.7}
+.b-dcard{position:absolute;inset:0;transform:translate(calc(var(--d) * 1.5px),calc(var(--d) * -1.5px)) rotate(var(--r))}
+.b-dcard .card.back{width:100%;height:100%;max-width:none;aspect-ratio:auto;box-shadow:0 2px 6px #0008}
+.b-discard.incoming .b-dcard:last-of-type{visibility:hidden}
+.b-discard.bump{animation:pile-bump .35s ease-out}
+@keyframes pile-bump{50%{transform:translate(-50%,-50%) scale(1.12)}}
+.b-dlabel{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:.35em;white-space:nowrap;font-size:.75em;font-weight:700;color:#ffffffb0;text-shadow:0 1px 4px #000}
+/* Cartes en vol (arrivée depuis un joueur, départ vers la défausse). */
+.b-fly{z-index:60}
+.b-fly .face .card{width:100%;height:100%}
+.b-game .resume-count span{font-size:2em}
+.b-game .resume-count b{font-size:clamp(120px,22vw,420px)}
+.board-tools{position:fixed;right:1vw;bottom:1vw;z-index:40;opacity:.4}
+.board-tools:hover,.board-tools:focus-within{opacity:1}
+.board-lost{position:fixed;left:50%;bottom:3vh;z-index:50;transform:translateX(-50%);margin:0;display:flex;align-items:center;gap:.6em;padding:.7em 1.4em;border-radius:999px;background:var(--deep);border:1px solid #ffffff33;font-size:clamp(16px,1.4vw,30px);box-shadow:0 10px 40px #000a}
+/* Tablette en portrait : bandeau sur deux lignes, tapis en hauteur. */
+@media (orientation:portrait){
+  .board{font-size:clamp(14px,2.4vw,30px)}
+  .b-bar{grid-template-columns:minmax(0,1fr);gap:1vh}
+  .b-status{justify-content:flex-start}
+  .b-table-wrap{padding:2.2em 3.2em}
+  .b-felt{inset:13% 24%}
+  .b-bar{height:auto}
+}
+@media (prefers-reduced-motion:reduce){.b-seat.bz-answer,.b-discard.bump{animation:none}}
+/* Salon de l'hôte : l'écran commun, facultatif. */
+.board-box{border-radius:14px;background:#ffffff0a;border:1px solid #ffffff1f}
+.board-box summary{display:flex;align-items:center;gap:10px;padding:12px 14px;cursor:pointer;list-style:none}
+.board-box summary::-webkit-details-marker{display:none}
+.board-box summary .ico{width:22px;height:22px;flex:none;color:var(--neon)}
+.board-box summary span{flex:1}
+.board-box summary small{color:var(--muted)}
+.board-box summary em{font-style:normal;font-weight:700;font-size:13px;padding:2px 10px;border-radius:999px;background:color-mix(in srgb,var(--c2) 25%,transparent);color:var(--c2)}
+.board-box .invite{margin:0 12px 12px}
+.board-box>.note{margin:0 14px 14px}
+.board-box a{color:var(--neon)}

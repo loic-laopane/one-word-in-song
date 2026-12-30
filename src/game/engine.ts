@@ -129,6 +129,8 @@ export interface Game {
   deck: string[];
   /** Cartes perso du paquet : envoyées avec la partie, pour les téléphones qui ne les ont pas. */
   custom?: Card[];
+  /** Cartes jouées par chaque équipe (la défausse de chacune, sur le plateau). */
+  played?: number[];
 }
 
 const clamp = (n: number, min: number, max: number) => Math.min(max, Math.max(min, Math.round(n)));
@@ -179,7 +181,7 @@ export function createGame(settings: Settings, deck: readonly string[]): Game {
   if (deck.length === 0) throw new Error('Paquet vide');
   return {
     settings: s, scores: s.teams.map(() => 0), round: 1, team: 0, turn: [], current: null, found: [], extra: 0,
-    phase: 'ready', deck: deck.slice(), offList: [],
+    phase: 'ready', deck: deck.slice(), played: s.teams.map(() => 0), offList: [],
     ...(s.solo ? { foundBy: [], extraBy: [] } : {}),
   };
 }
@@ -300,6 +302,8 @@ export const livePoints = (game: Game) => cardPoints(game.found.length, game.ext
 export function resolveCard(game: Game, outcome: Outcome): void {
   if (game.phase !== 'card' || !game.current) return; // double appui ou minuteur en retard : on ignore
   const points = livePoints(game);
+  game.played = game.played ?? game.settings.teams.map(() => 0);
+  game.played[game.team] = (game.played[game.team] ?? 0) + 1;
   if (game.settings.solo) {
     const by = game.foundBy ?? [];
     const extraBy = game.extraBy ?? [];

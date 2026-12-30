@@ -44,6 +44,19 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
   sur tous les écrans en même temps : tout seul (« compte à rebours automatique »), ou quand celui qui
   tire appuie sur « Relancer le chrono ». Celui qui s'est
   trompé attend 10 s avant de rebuzzer, sauf si un autre buzze entre-temps.
+- **Plateau (écran commun, facultatif)** : une TV ou une tablette sur le même Wi-Fi ouvre l'adresse du
+  plateau affichée dans le salon de l'hôte (`http://IP:port/?board`, avec QR code). Ce n'est pas un
+  joueur : il montre un tapis de jeu avec les joueurs assis autour (coéquipiers côte à côte), la carte qui
+  arrive en tournant depuis la place de celui qui tire, le chrono, le buzz, le verdict, les scores, puis
+  la carte qui se retourne et part sur la défausse de son équipe (une défausse commune en chacun pour
+  soi). Les chansons restent sur le téléphone de celui qui tire pendant la recherche ; le plateau ne les
+  montre qu'à la fin de la carte. Sans lui, on joue comme avant.
+- **Tester le plateau sans TV** : `npm run dev`, puis, dans le même navigateur, un onglet hôte
+  (`http://localhost:5173/`, Multijoueur Wi-Fi › Créer), des onglets joueurs (Rejoindre, avec le code)
+  et un onglet `http://localhost:5173/?board` : il rejoint tout seul la partie annoncée. Chaque onglet a
+  sa propre identité. Avec l'APK : ouvrir l'adresse du plateau dans le navigateur d'un ordinateur sur le
+  même Wi-Fi (F11 pour le plein écran) ; les outils de développement (mode appareil) simulent une TV
+  1920×1080 ou une tablette.
 - Tous les téléphones doivent avoir la même version de l'app pour jouer ensemble (sinon, on ne peut
   pas rejoindre la partie).
 - Fin de partie : l'hôte (ou le téléphone en Classique) voit les mots qui ont eu des chansons hors liste
