@@ -139,6 +139,8 @@ export function mountApp(root: HTMLElement): void {
     reason: '',
     retry: null as number | null,
     stopFind: null as (() => void) | null,
+    /** Défausse vers laquelle une carte vole (sa carte du dessus reste cachée jusqu'à l'arrivée). */
+    incoming: null as string | null,
   };
 
   // Historique des cartes vues, conservé entre les parties et les lancements de l'app.
@@ -2336,8 +2338,11 @@ export function mountApp(root: HTMLElement): void {
     const seats: Seat[] = [];
     const piles: { team: number; angle: number }[] = [];
     if (g?.players || l.solo) {
-      const list = g?.players ? g.players.flatMap((id) => l.players.filter((p) => p.id === id)) : l.players.filter((p) => p.online);
-      list.forEach((p, i) => seats.push({ p, angle: Math.PI / 2 + (2 * Math.PI * i) / list.length, k: i }));
+      // k : l'indice du joueur dans la partie (son score, sa couleur), même s'il manque quelqu'un au salon.
+      const list = g?.players
+        ? g.players.flatMap((id, k) => l.players.filter((p) => p.id === id).map((p) => ({ p, k })))
+        : l.players.filter((p) => p.online).map((p, k) => ({ p, k }));
+      list.forEach(({ p, k }, i) => seats.push({ p, angle: Math.PI / 2 + (2 * Math.PI * i) / list.length, k }));
       if (g) piles.push({ team: -1, angle: Math.PI });
     } else {
       const teams = l.teams.length;
@@ -2388,7 +2393,8 @@ export function mountApp(root: HTMLElement): void {
       const color = teamColor(team < 0 ? g.team : team);
       const backs = Array.from({ length: Math.min(n, 5) }, (_, i) => `<div class="b-dcard" style="--r:${tilts[i]}deg;--d:${i}">${renderBack(color)}</div>`).join('');
       const label = team < 0 ? 'Défausse' : esc(g.settings.teams[team]);
-      return `<div class="b-discard${n ? '' : ' empty'}" id="discard-${team < 0 ? 'all' : team}" style="${at(angle, 0.68)};${tint(color)}" role="img" aria-label="Défausse de ${label} : ${plural(n, 'carte')}">
+      const id = `discard-${team < 0 ? 'all' : team}`;
+      return `<div class="b-discard${n ? '' : ' empty'}${bd.incoming === id ? ' incoming' : ''}" id="${id}" style="${at(angle, 0.68)};${tint(color)}" role="img" aria-label="Défausse de ${label} : ${plural(n, 'carte')}">
         ${backs}<span class="b-dlabel">${n ? plural(n, 'carte') : label}</span></div>`;
     }).join('');
   }
@@ -2543,7 +2549,8 @@ export function mountApp(root: HTMLElement): void {
     Object.assign(fly.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, transformOrigin: '50% 50%' });
     fly.innerHTML = `<div class="flip"><div class="face front">${html}</div><div class="face back">${renderBack(color)}</div></div>`;
     document.body.append(fly);
-    pile.classList.add('incoming'); // la carte du dessus n'apparaît qu'à l'arrivée
+    bd.incoming = pile.id; // la carte du dessus n'apparaît qu'à l'arrivée (même si le plateau se redessine)
+    pile.classList.add('incoming');
     const dx = to.left + to.width / 2 - (from.left + from.width / 2);
     const dy = to.top + to.height / 2 - (from.top + from.height / 2);
     const scale = to.width / from.width;
@@ -2559,8 +2566,9 @@ export function mountApp(root: HTMLElement): void {
       { transform: 'rotateY(180deg)' },
     ], { duration, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => undefined).then(() => {
       fly.remove();
-      pile.classList.remove('incoming');
-      if (pile.isConnected) { pile.classList.remove('bump'); void pile.offsetWidth; pile.classList.add('bump'); }
+      if (bd.incoming === pile.id) bd.incoming = null;
+      const now = view.querySelector<HTMLElement>(`#${pile.id}`); // la pile a pu être redessinée pendant le vol
+      if (now) { now.classList.remove('incoming', 'bump'); void now.offsetWidth; now.classList.add('bump'); }
       tossSound();
     });
   }

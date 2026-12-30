@@ -620,8 +620,8 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 /* Ce qui est posé au milieu : la carte, ou le salon, le bilan, le classement. */
 .b-felt{position:absolute;inset:11% 23%;display:grid;place-items:center;container-type:size}
 .b-center{display:grid;place-items:center;max-height:100%;min-height:0}
-.b-slot{--cw:min(100cqw,calc(100cqh / 1.5) * .97);position:relative;width:var(--cw);aspect-ratio:2/3}
-.b-slot #drawn{position:absolute;inset:0;transform:rotate(-1.4deg)}
+.b-slot{--cw:min(97cqw,calc(100cqh / 1.5) * .97);position:relative;width:var(--cw);aspect-ratio:2/3}
+.b-slot #drawn{position:absolute;inset:0}
 .b-slot #drawn .song-card{width:100%;height:100%;aspect-ratio:auto}
 .b-empty{position:absolute;inset:0;display:grid;place-content:center;gap:.3em;text-align:center;border:3px dashed #ffffff33;border-radius:6%;color:var(--muted);font-size:1.1em}
 .b-empty span{color:#fff;font-weight:800;font-size:1.3em}
@@ -635,7 +635,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .b-summary .log li{background:#0e052299}
 .b-summary .log li b{font-size:1.2em}
 .b-summary .log li small{font-size:.8em}
-.b-final{gap:3vh}
+.b-final{gap:3vh;max-height:100cqh;overflow:auto}
 .b-final h2{margin:0;font-family:var(--display);font-size:3.2em;text-align:center;text-shadow:0 0 30px var(--c0)}
 .b-final .ranking{width:min(100%,26em);font-size:1.3em}
 .b-final .ranking li{font-size:1em;background:#0e0522aa}
@@ -677,7 +677,8 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
   .board{font-size:clamp(14px,2.4vw,30px)}
   .b-bar{grid-template-columns:minmax(0,1fr);gap:1vh}
   .b-status{justify-content:flex-start}
-  .b-table-wrap{padding:2.2em 3.2em}
+  .b-table-wrap{padding:2.2em 4.6em}
+  .b-seat{max-width:8.5em}
   .b-felt{inset:13% 24%}
   .b-bar{height:auto}
 }
