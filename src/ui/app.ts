@@ -2382,20 +2382,36 @@ export function mountApp(root: HTMLElement): void {
   /** Carte jouée encore posée sur le tapis (déjà comptée dans `played`, pas encore sur sa défausse). */
   const resolvedOnTable = (g: Game) => (g.phase === 'result' && !state.awaitDraw) || state.outro === 'outcome' || state.outro === 'clearing';
 
-  /** Défausses : une par équipe, devant ses joueurs (une seule, commune, en chacun pour soi). */
+  /**
+   * Défausses : hors du tapis, chacune dans le coin de l'écran le plus proche de ses joueurs (bas d'abord :
+   * à 2 équipes, en bas à gauche et en bas à droite) ; une seule, commune, en chacun pour soi.
+   * Au plus 4 équipes : un coin chacune.
+   */
   function discardPiles(g: Game, piles: ReturnType<typeof boardLayout>['piles']): string {
     const played = g.played ?? [];
     const tilts = [-9, 6, -3, 11, -6];
+    const corners = [
+      { cls: 'c-bl', angle: (3 * Math.PI) / 4 },
+      { cls: 'c-br', angle: Math.PI / 4 },
+      { cls: 'c-tl', angle: (5 * Math.PI) / 4 },
+      { cls: 'c-tr', angle: (7 * Math.PI) / 4 },
+    ];
+    const gap = (a: number, b: number) => { const d = Math.abs(a - b) % (2 * Math.PI); return Math.min(d, 2 * Math.PI - d); };
+    const free = [...corners];
     return piles.map(({ team, angle }) => {
+      // Coin libre le plus proche (à égalité, le premier de la liste : en bas).
+      const pick = free.reduce((best, c) => (gap(c.angle, angle) < gap(best.angle, angle) - 1e-6 ? c : best), free[0] ?? corners[0]);
+      free.splice(free.indexOf(pick), 1);
       const mine = team < 0 || team === g.team;
       const raw = team < 0 ? played.reduce((x, y) => x + y, 0) : played[team] ?? 0;
       const n = Math.max(0, raw - (mine && resolvedOnTable(g) ? 1 : 0));
       const color = teamColor(team < 0 ? g.team : team);
       const backs = Array.from({ length: Math.min(n, 5) }, (_, i) => `<div class="b-dcard" style="--r:${tilts[i]}deg;--d:${i}">${renderBack(color)}</div>`).join('');
       const label = team < 0 ? 'Défausse' : esc(g.settings.teams[team]);
+      const caption = n ? `${team < 0 ? 'Défausse' : label} · ${plural(n, 'carte')}` : label;
       const id = `discard-${team < 0 ? 'all' : team}`;
-      return `<div class="b-discard${n ? '' : ' empty'}${bd.incoming === id ? ' incoming' : ''}" id="${id}" style="${at(angle, 0.68)};${tint(color)}" role="img" aria-label="Défausse de ${label} : ${plural(n, 'carte')}">
-        ${backs}<span class="b-dlabel">${n ? plural(n, 'carte') : label}</span></div>`;
+      return `<div class="b-discard ${pick.cls}${n ? '' : ' empty'}${bd.incoming === id ? ' incoming' : ''}" id="${id}" style="${tint(color)}" role="img" aria-label="Défausse de ${label} : ${plural(n, 'carte')}">
+        ${backs}<span class="b-dlabel">${caption}</span></div>`;
     }).join('');
   }
 

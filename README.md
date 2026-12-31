@@ -48,8 +48,8 @@ chansons françaises dont les paroles contiennent ce mot (« Je l'aime à mourir
   plateau affichée dans le salon de l'hôte (`http://IP:port/?board`, avec QR code). Ce n'est pas un
   joueur : il montre un tapis de jeu avec les joueurs assis autour (coéquipiers côte à côte), la carte qui
   arrive en tournant depuis la place de celui qui tire, le chrono, le buzz, le verdict, les scores, puis
-  la carte qui se retourne et part sur la défausse de son équipe (une défausse commune en chacun pour
-  soi). Les chansons restent sur le téléphone de celui qui tire pendant la recherche ; le plateau ne les
+  la carte qui se retourne et part sur la défausse de son équipe, posée hors du tapis dans le coin de
+  l'écran de son côté (une défausse commune en chacun pour soi). Les chansons restent sur le téléphone de celui qui tire pendant la recherche ; le plateau ne les
   montre qu'à la fin de la carte. Sans lui, on joue comme avant.
 - **Tester le plateau sans TV** : `npm run dev`, puis, dans le même navigateur, un onglet hôte
   (`http://localhost:5173/`, Multijoueur Wi-Fi › Créer), des onglets joueurs (Rejoindre, avec le code)

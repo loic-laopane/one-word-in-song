@@ -618,7 +618,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
   transition:box-shadow .5s}
 .b-table::before{content:'';position:absolute;inset:6%;border-radius:inherit;border:1px dashed #ffffff14;pointer-events:none}
 /* Ce qui est posé au milieu : la carte, ou le salon, le bilan, le classement. */
-.b-felt{position:absolute;inset:11% 23%;display:grid;place-items:center;container-type:size}
+.b-felt{position:absolute;inset:11% 16%;display:grid;place-items:center;container-type:size}
 .b-center{display:grid;place-items:center;max-height:100%;min-height:0}
 .b-slot{--cw:min(97cqw,calc(100cqh / 1.5) * .97);position:relative;width:var(--cw);aspect-ratio:2/3}
 .b-slot #drawn{position:absolute;inset:0}
@@ -655,15 +655,22 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
 .b-seat.bz-wrong{background:var(--c0);border-color:var(--c0);box-shadow:0 0 30px var(--c0)}
 .b-seat.locked{opacity:.6;filter:grayscale(.6)}
 @keyframes seat-buzz{from{box-shadow:0 0 0 4px var(--c1),0 0 20px var(--c1)}to{box-shadow:0 0 0 8px #ffd23f66,0 0 50px var(--c1)}}
-/* Défausses : petites piles de dos de cartes sur le tapis, devant les joueurs de chaque équipe. */
-.b-discard{--dw:clamp(44px,5.2vw,110px);position:absolute;z-index:2;transform:translate(-50%,-50%);width:var(--dw);aspect-ratio:2/3}
+/* Défausses : petites piles de dos de cartes hors du tapis, dans les coins de l'écran, du côté de leurs
+   joueurs (dans la marge autour de la table). Le nom est côté intérieur de l'écran. */
+.b-discard{--dw:clamp(40px,4.8vw,104px);position:absolute;z-index:2;width:var(--dw);aspect-ratio:2/3}
+.b-discard.c-bl,.b-discard.c-tl{right:calc(100% + .9em)}
+.b-discard.c-br,.b-discard.c-tr{left:calc(100% + .9em)}
+.b-discard.c-bl,.b-discard.c-br{bottom:-1.6em}
+.b-discard.c-tl,.b-discard.c-tr{top:-1.6em}
 .b-discard.empty{border:2px dashed color-mix(in srgb,var(--k) 45%,transparent);border-radius:8%;opacity:.7}
 .b-dcard{position:absolute;inset:0;transform:translate(calc(var(--d) * 1.5px),calc(var(--d) * -1.5px)) rotate(var(--r))}
 .b-dcard .card.back{width:100%;height:100%;max-width:none;aspect-ratio:auto;box-shadow:0 2px 6px #0008}
 .b-discard.incoming .b-dcard:last-of-type{visibility:hidden}
 .b-discard.bump{animation:pile-bump .35s ease-out}
-@keyframes pile-bump{50%{transform:translate(-50%,-50%) scale(1.12)}}
-.b-dlabel{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:.35em;white-space:nowrap;font-size:.75em;font-weight:700;color:#ffffffb0;text-shadow:0 1px 4px #000}
+@keyframes pile-bump{50%{transform:scale(1.12)}}
+.b-dlabel{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.72em;font-weight:700;color:#ffffffc0;text-shadow:0 1px 4px #000}
+.c-bl .b-dlabel,.c-br .b-dlabel{bottom:100%;margin-bottom:.5em}
+.c-tl .b-dlabel,.c-tr .b-dlabel{top:100%;margin-top:.5em}
 /* Cartes en vol (arrivée depuis un joueur, départ vers la défausse). */
 .b-fly{z-index:60}
 .b-fly .face .card{width:100%;height:100%}
@@ -679,7 +686,7 @@ input[type=search]{width:100%;font-size:16px;padding:10px 14px;min-height:44px;b
   .b-status{justify-content:flex-start}
   .b-table-wrap{padding:2.2em 4.6em}
   .b-seat{max-width:8.5em}
-  .b-felt{inset:13% 24%}
+  .b-felt{inset:12% 23%}
   .b-bar{height:auto}
 }
 @media (prefers-reduced-motion:reduce){.b-seat.bz-answer,.b-discard.bump{animation:none}}
