@@ -166,6 +166,48 @@ describe('sessions', () => {
     bob.leave(); bob2.leave(); host.close();
   });
 
+  it('un plateau suit la partie sans être un joueur', async () => {
+    const net = fakeNet();
+    const intents: string[] = [];
+    const host: HostSession = new HostSession(net.hostLan, lobbyOf(), 'ana', {
+      onLobby: () => undefined,
+      onIntent: (from, a) => intents.push(`${from}:${a.t}`),
+      snapshot: (): Snapshot => ({ lobby: host.lobby, game: null, ui: { awaitDraw: false, remainingMs: null } }),
+    });
+    await host.open();
+    const seen: string[] = [];
+    let lobbySeen: Lobby | null = null;
+    const board = new GuestSession(net.guestLan(), { id: 'tv', name: 'Plateau' }, {
+      onLobby: (l) => { lobbySeen = l; }, onAction: (a) => seen.push(a.t), onSync: () => seen.push('sync'), onStatus: () => undefined,
+    }, () => Date.now(), 'board');
+    await board.join({ host: 'h', port: 1 });
+    await flush();
+    // Pas dans les joueurs, mais compté comme écran connecté.
+    expect(host.lobby.players.map((p) => p.id)).toEqual(['ana']);
+    expect(lobbySeen!.boards).toBe(1);
+    // Il reçoit les actions, mais les siennes sont ignorées (même une fois la partie lancée).
+    host.dispatch({ t: 'draw' });
+    board.act({ t: 'finish' });
+    board.setTeam(0);
+    await flush();
+    expect(seen).toEqual(['draw']);
+    expect(intents).toEqual([]);
+    expect(host.lobby.players[0].team).toBeNull();
+    // Partie lancée : un plateau peut encore arriver, il reçoit l'instantané.
+    host.lobby.started = true;
+    const board2 = new GuestSession(net.guestLan(), { id: 'tv2', name: 'Plateau' }, {
+      onLobby: () => undefined, onAction: () => undefined, onSync: () => seen.push('sync2'), onStatus: () => undefined,
+    }, () => Date.now(), 'board');
+    await board2.join({ host: 'h', port: 1 });
+    await flush();
+    expect(seen).toContain('sync2');
+    expect(host.lobby.boards).toBe(2);
+    board.leave();
+    await flush();
+    expect(host.lobby.boards).toBe(1);
+    board2.leave(); host.close();
+  });
+
   it('refuse un téléphone qui n’a pas la même version', async () => {
     const net = fakeNet();
     const host: HostSession = new HostSession(net.hostLan, lobbyOf(), 'ana', {

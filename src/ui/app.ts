@@ -102,6 +102,11 @@ function loadSettings(): Settings {
   return sanitizeSettings(saved ?? DEFAULT_SETTINGS);
 }
 
+/** Page ouverte avec « ?board » : écran commun (plateau) de la partie. */
+function boardUrl(): boolean {
+  return typeof location !== 'undefined' && new URLSearchParams(location.search).has('board');
+}
+
 export function mountApp(root: HTMLElement): void {
   const state: State = {
     view: 'home',
@@ -119,9 +124,25 @@ export function mountApp(root: HTMLElement): void {
     outro: null,
     dealing: false,
     lan: null,
-    joining: servedByHost(), // page ouverte depuis le téléphone hôte : on vient pour rejoindre sa partie
+    joining: servedByHost() && !boardUrl(), // page ouverte depuis le téléphone hôte : on vient pour rejoindre sa partie
     lanSolo: false,
   };
+  /**
+   * Écran commun (plateau : TV, tablette), ouvert avec « ?board » : il montre la partie en grand,
+   * sans y jouer. `started` : l'écran a été touché une fois (le son ne marche qu'après un geste).
+   */
+  const bd = {
+    on: boardUrl(),
+    started: false,
+    muted: false,
+    id: `board-${newId()}`,
+    reason: '',
+    retry: null as number | null,
+    stopFind: null as (() => void) | null,
+    /** Défausse vers laquelle une carte vole (sa carte du dessus reste cachée jusqu'à l'arrivée). */
+    incoming: null as string | null,
+  };
+
   // Historique des cartes vues, conservé entre les parties et les lancements de l'app.
   const pile = new HistoryPile({ load: () => load<string[]>(SEEN_KEY), save: (ids) => save(SEEN_KEY, ids) });
   const poolIds = (s: Settings) => allCards()
@@ -174,15 +195,17 @@ export function mountApp(root: HTMLElement): void {
 
   function render() {
     // Écran allumé uniquement pendant une partie en cours (pas sur les réglages ni le classement final).
-    const awake = Boolean(state.game && state.game.phase !== 'end');
+    const awake = bd.on || Boolean(state.game && state.game.phase !== 'end');
     if (awake !== screenAwake) { screenAwake = awake; keepAwake(awake); }
-    // En partie, l'écran de jeu prend toute la place.
-    root.querySelector('.wrap')!.classList.toggle('in-game', Boolean(state.game));
+    // En partie, l'écran de jeu prend toute la place (et le plateau, toujours).
+    root.querySelector('.wrap')!.classList.toggle('in-game', Boolean(state.game) || bd.on);
     // Multijoueur : les spectateurs (autre équipe) n'entendent ni ne sentent le tour des autres.
+    // Le plateau, lui, fait entendre toute la partie (et ne vibre pas).
     const g = state.game;
     const quiet = Boolean(state.lan?.lobby && g && ['ready', 'card', 'result'].includes(g.phase) && myRole(g) === 'spectator');
-    setMuted(quiet);
-    setSilent(quiet);
+    setMuted(bd.on ? bd.muted : quiet);
+    setSilent(bd.on || quiet);
+    if (bd.on) { renderBoard(); return; }
     persistHosted(); // l'hôte garde la partie à jour (après chaque changement d'écran)
     if (state.game) renderGame(state.game);
     else if (state.joining) renderJoin();
@@ -240,6 +263,8 @@ export function mountApp(root: HTMLElement): void {
   /** Icônes au trait : elles prennent la couleur du texte (currentColor). */
   const svg = (body: string) => `<svg class="ico" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
   const ICON = {
+    tv: svg('<rect x="2.5" y="4.5" width="19" height="12.5" rx="2"/><path d="M8 20.5h8M12 17v3.5"/>'),
+    mute: svg('<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z"/><path d="m16 9.5 5 5M21 9.5l-5 5"/>'),
     classic: svg('<rect x="3.5" y="6" width="11" height="15" rx="2" transform="rotate(-8 9 13.5)"/><rect x="9.5" y="3" width="11" height="15" rx="2"/><path d="M13 8h4M13 11.5h4M13 15h2.5"/>'),
     wifi: svg('<path d="M2.5 9a14 14 0 0 1 19 0"/><path d="M5.5 12.5a9.5 9.5 0 0 1 13 0"/><path d="M8.7 16a5 5 0 0 1 6.6 0"/><circle cx="12" cy="19.5" r="1.2" fill="currentColor"/>'),
     gear: svg('<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/>'),
@@ -957,8 +982,8 @@ export function mountApp(root: HTMLElement): void {
     } else if (state.game) {
       const g = state.game;
       const quiet = myRole(g) === 'spectator' && a.t !== 'nextTeam';
-      setMuted(quiet);
-      setSilent(quiet);
+      setMuted(bd.on ? bd.muted : quiet);
+      setSilent(bd.on || quiet);
       const drawn = view.querySelector<HTMLElement>('#drawn');
       switch (a.t) {
         case 'draw': if (g.phase === 'ready' || g.phase === 'result') drawCard(g); break;
@@ -1031,10 +1056,12 @@ export function mountApp(root: HTMLElement): void {
     setMuted(false);
     setSilent(false);
     quitGame();
+    if (bd.on) boardRetry(); // le plateau attend la partie suivante
   }
 
   /** Côté invité : état de la connexion avec l'hôte. */
   function onGuestStatus(st: GuestStatus, reason?: string) {
+    if (bd.on) { boardStatus(st, reason); return; }
     root.querySelector('.modal.lan-wait')?.remove();
     const hostName = state.lan?.lobby?.hostName ?? "l'hôte";
     if (st === 'lost') {
@@ -1178,7 +1205,7 @@ export function mountApp(root: HTMLElement): void {
     view.innerHTML = `${topbar(`Partie de ${l.hostName}`, ICON.wifi)}<div class="setup lobby"><section class="panel">
       <span class="badge">Partie Wi-Fi</span>
       ${isHost
-        ? `<p class="note">Les autres joueurs ouvrent One Word in Song sur le même Wi-Fi, puis <b>Rejoindre une partie</b>.${l.code ? `<br>Code de la partie : <b class="code">${esc(l.code)}</b>` : ''}</p>${l.url ? browserInvite(l.url) : ''}`
+        ? `<p class="note">Les autres joueurs ouvrent One Word in Song sur le même Wi-Fi, puis <b>Rejoindre une partie</b>.${l.code ? `<br>Code de la partie : <b class="code">${esc(l.code)}</b>` : ''}</p>${l.url ? browserInvite(l.url) : ''}${boardInvite(l)}`
         : l.solo
           ? '<p class="note">Chacun pour soi : à ton tour, tu tires une carte et tu dis le mot ; les autres cherchent les chansons.</p>'
           : '<p class="note">Choisis ton équipe. Celui qui tire voit la réponse ; son partenaire lit les mots à voix haute.</p>'}
@@ -1272,7 +1299,7 @@ export function mountApp(root: HTMLElement): void {
   }
 
   /** Cartes du tour : le mot, les chansons trouvées, les points. */
-  function turnLog(g: Game): string {
+  function turnLog(g: Game, rate = true): string {
     return `<ul class="log">${g.turn.map((p) => {
       const c = getCard(p.cardId);
       const who = (i: number | undefined) => (p.by && i !== undefined ? ` (${g.settings.teams[i]})` : '');
@@ -1280,7 +1307,7 @@ export function mountApp(root: HTMLElement): void {
       if (p.extra) titles.push(`${p.extra} hors liste${p.extraBy ? ` (${p.extraBy.map((i) => g.settings.teams[i]).join(', ')})` : ''}`);
       const pts = p.gains ? p.gains.reduce((a, b) => a + b, 0) : p.points;
       const tag = p.gains ? (pts ? gainsText(p, g) : '0 pt') : pts ? `+${pts} pt${pts > 1 ? 's' : ''}` : '0 pt';
-      return `<li class="${pts ? 'found' : 'none'}" data-card="${esc(p.cardId)}"><span><b>${esc(c.word)}</b><small>${titles.length ? esc(titles.join(' · ')) : 'Aucune chanson trouvée'}</small></span><em>${tag}</em>${rateBar(p.cardId)}</li>`;
+      return `<li class="${pts ? 'found' : 'none'}" data-card="${esc(p.cardId)}"><span><b>${esc(c.word)}</b><small>${titles.length ? esc(titles.join(' · ')) : 'Aucune chanson trouvée'}</small></span><em>${tag}</em>${rate ? rateBar(p.cardId) : ''}</li>`;
     }).join('')}</ul>`;
   }
 
@@ -1310,7 +1337,8 @@ export function mountApp(root: HTMLElement): void {
 
   function drawCard(g: Game) {
     // Position de la carte du dessus avant de redessiner : l'animation part de là.
-    const fromRect = view.querySelector('[data-deck-top]')?.getBoundingClientRect() ?? null;
+    // Plateau : la carte part de la place du joueur qui la tire.
+    const fromRect = view.querySelector(bd.on ? '.b-seat.drawer' : '[data-deck-top]')?.getBoundingClientRect() ?? null;
     const scrollBefore = window.scrollY;
     const id = startCard(g);
     state.awaitDraw = false;
@@ -1363,7 +1391,7 @@ export function mountApp(root: HTMLElement): void {
     root.querySelector('.modal.pick')?.remove(); // celui qui tire choisissait un joueur : la réponse passe avant
     armAnswer(g, (g.settings.answerSeconds ?? 10) * 1000);
     // Le son du buzzer, seulement sur le téléphone de celui qui a buzzé ; les autres le voient à l'écran.
-    if (g.buzz?.by === state.lan?.me) { buzzerSound(); buzz('success'); } else buzz('tick');
+    if (g.buzz?.by === state.lan?.me) { buzzerSound(); buzz('success'); } else if (bd.on) buzzerSound(); else buzz('tick');
     render();
   }
 
@@ -1373,7 +1401,7 @@ export function mountApp(root: HTMLElement): void {
     bz.timer = null;
     bz.answerEnd = 0;
     // Le verdict sonne sur le téléphone de celui qui a répondu : validation, ou son d'erreur.
-    if (g.buzz?.by === state.lan?.me) {
+    if (g.buzz?.by === state.lan?.me || bd.on) { // et sur le plateau, pour toute la salle
       if (g.buzz?.state === 'ok') { successSound(); buzz('success'); } else { wrongSound(); buzz('warning'); }
     } else buzz('tick');
     // Tout le monde lit le verdict. Puis le décompte de reprise : tout seul (l'hôte le lance pour tous),
@@ -1613,6 +1641,7 @@ export function mountApp(root: HTMLElement): void {
   /** La carte part vers le haut, se retourne et se pose, un peu de travers, à sa place. */
   function animateDraw(from: DOMRect | null, target: HTMLElement | null, color: TeamColor): Promise<void> {
     if (!from || !target || !state.arriving || typeof Element.prototype.animate !== 'function') return Promise.resolve();
+    if (bd.on) return boardArrive(from, target, color);
     const to = target.getBoundingClientRect();
     const fly = document.createElement('div');
     fly.className = 'flying';
@@ -1732,6 +1761,14 @@ export function mountApp(root: HTMLElement): void {
 
   /** Carte jouée glissée à gauche : elle sort de l'écran et on retrouve le paquet à tirer. */
   function swipeToNext(el: HTMLElement) {
+    if (bd.on) { // plateau : la carte se retourne et part sur la défausse
+      const from = el.getBoundingClientRect();
+      const html = el.innerHTML;
+      state.awaitDraw = true;
+      render();
+      if (state.game) boardDiscard(from, html, teamColor(state.game.team));
+      return;
+    }
     const table = el.closest<HTMLElement>('.table');
     const t = table?.getBoundingClientRect();
     const from = getComputedStyle(el).transform;
@@ -1906,6 +1943,14 @@ export function mountApp(root: HTMLElement): void {
       state.outro = null; // l'animation d'arrivée ne se joue qu'une fois
     };
     state.outro = 'clearing';
+    if (bd.on) { // plateau : la dernière carte part sur la défausse, et le bilan s'affiche
+      const el = view.querySelector<HTMLElement>('#drawn');
+      const from = el?.getBoundingClientRect();
+      const html = el?.innerHTML ?? '';
+      showSummary();
+      if (from) boardDiscard(from, html, teamColor(g.team));
+      return;
+    }
     const game = view.querySelector<HTMLElement>('.game');
     const played = view.querySelector<HTMLElement>('#drawn');
     const layers = [...view.querySelectorAll<HTMLElement>('.table .deck .layer')].reverse(); // du dessus vers le dessous
@@ -2211,6 +2256,346 @@ export function mountApp(root: HTMLElement): void {
     });
     on('quit', () => (state.lan ? confirmQuit() : quitGame()));
     on('resume', resume);
+  }
+
+  /* ---------------- Plateau (écran commun) ---------------- */
+
+  /** Le plateau cherche la partie : celle du téléphone qui a servi la page, ou (test) celle d'un autre onglet. */
+  function boardConnect() {
+    if (bd.retry !== null) { clearTimeout(bd.retry); bd.retry = null; }
+    if (state.lan || bd.stopFind) return;
+    if (servedByHost()) { void boardJoin(hostAddr()); return; }
+    let found = false;
+    bd.stopFind = getLan().discover((f) => {
+      if (found) return;
+      found = true;
+      bd.stopFind?.();
+      bd.stopFind = null;
+      void boardJoin(f.addr, f.gid);
+    }, () => undefined);
+  }
+
+  function boardRetry() {
+    if (bd.retry === null) bd.retry = window.setTimeout(() => { bd.retry = null; boardConnect(); }, 3000);
+  }
+
+  async function boardJoin(addr: Addr, gid?: string) {
+    if (state.lan) return;
+    const guest: GuestSession = new GuestSession(getLan(), { id: bd.id, name: 'Plateau' }, {
+      onLobby: (l) => {
+        if (state.lan?.guest !== guest) return;
+        state.lan.lobby = l;
+        bd.reason = '';
+        if (!state.game) render();
+      },
+      onAction: (a) => { if (state.lan?.guest === guest) applyAction(a); },
+      onSync: (snap) => { if (state.lan?.guest === guest) { bd.reason = ''; applySnapshot(snap); } },
+      onStatus: (st, reason) => { if (state.lan?.guest === guest) boardStatus(st, reason); },
+    }, undefined, 'board');
+    state.lan = { me: bd.id, lobby: null, host: null, guest };
+    try {
+      await guest.join(addr, gid);
+    } catch {
+      if (state.lan?.guest === guest) state.lan = null;
+      boardRetry();
+    }
+  }
+
+  /** Connexion du plateau : bandeau si l'hôte ne répond plus ; partie finie → on attend la suivante. */
+  function boardStatus(st: GuestStatus, reason?: string) {
+    root.querySelector('.board-lost')?.remove();
+    if (st === 'lost') {
+      root.insertAdjacentHTML('beforeend', '<p class="board-lost" role="status"><span class="spinner" aria-hidden="true"></span>Connexion perdue : on attend le téléphone de l’hôte…</p>');
+    } else if (st === 'closed' || st === 'refused') {
+      bd.reason = reason ?? '';
+      leaveLan(); // relance la recherche
+    }
+  }
+
+  /** Lien (ou QR code) pour ouvrir le plateau, dans le salon de l'hôte : facultatif. */
+  function boardInvite(l: Lobby): string {
+    const n = l.boards ?? 0;
+    const url = l.url ? `${l.url}?board` : null;
+    return `<details class="board-box"${n ? ' open' : ''}>
+      <summary>${ICON.tv}<span><b>Écran commun</b> <small>TV, tablette · facultatif</small></span>${n ? `<em class="ok">${n > 1 ? `${n} écrans connectés` : 'Connecté'}</em>` : ''}</summary>
+      ${url
+        ? `<div class="invite"><div class="qr" role="img" aria-label="QR code du plateau">${renderSVG(url, { border: 2, whiteColor: '#ffffff', blackColor: '#0e0522' })}</div>
+          <p class="note">Le plateau montre la carte, le chrono, les buzz et les scores à tout le monde. Ouvre cette adresse dans le navigateur de la TV ou d’une tablette, sur le même Wi-Fi.</p>
+          <p class="note url">${esc(url)}</p></div>`
+        : '<p class="note">Le plateau montre la carte, le chrono, les buzz et les scores à tout le monde. <a href="?board" target="_blank" rel="noopener">Ouvrir le plateau dans un onglet</a></p>'}
+    </details>`;
+  }
+
+  /**
+   * Places autour du tapis (angles en radians, 0 = à droite, sens des aiguilles d'une montre) et, pour
+   * chaque défausse, l'angle devant lequel elle est posée.
+   * - En équipes : chaque équipe a son côté de la table (la première à gauche, la deuxième à droite…),
+   *   ses joueurs côte à côte, et sa défausse devant eux.
+   * - Chacun pour soi : tout le monde en cercle dans l'ordre du tirage, une défausse commune à gauche.
+   */
+  function boardLayout(l: Lobby, g: Game | null) {
+    type Seat = { p: Lobby['players'][number]; angle: number; k: number | null };
+    const seats: Seat[] = [];
+    const piles: { team: number; angle: number }[] = [];
+    if (g?.players || l.solo) {
+      // k : l'indice du joueur dans la partie (son score, sa couleur), même s'il manque quelqu'un au salon.
+      const list = g?.players
+        ? g.players.flatMap((id, k) => l.players.filter((p) => p.id === id).map((p) => ({ p, k })))
+        : l.players.filter((p) => p.online).map((p, k) => ({ p, k }));
+      list.forEach(({ p, k }, i) => seats.push({ p, angle: Math.PI / 2 + (2 * Math.PI * i) / list.length, k }));
+      if (g) piles.push({ team: -1, angle: Math.PI });
+    } else {
+      const teams = l.teams.length;
+      const arc = (2 * Math.PI) / teams;
+      for (let t = 0; t < teams; t++) {
+        const center = Math.PI + arc * t; // l'équipe 1 à gauche, la 2 à droite (ou en triangle, en carré…)
+        const list = members(l, t);
+        const span = Math.min(arc * 0.45, 0.32 * Math.PI); // coéquipiers serrés autour de leur défausse
+        list.forEach((p, j) => seats.push({ p, angle: center + (list.length > 1 ? span * (j / (list.length - 1) - 0.5) : 0), k: t }));
+        if (g) piles.push({ team: t, angle: center });
+      }
+      // Pas encore d'équipe (salon) : en bas, entre les équipes.
+      const free = l.players.filter((p) => p.team === null);
+      free.forEach((p, j) => seats.push({ p, angle: Math.PI / 2 + (free.length > 1 ? 0.5 * (j / (free.length - 1) - 0.5) : 0), k: null }));
+    }
+    return { seats, piles };
+  }
+
+  const at = (angle: number, r: number) => `left:${(50 + 50 * r * Math.cos(angle)).toFixed(2)}%;top:${(50 + 50 * r * Math.sin(angle)).toFixed(2)}%`;
+
+  function boardSeats(l: Lobby, g: Game | null, seats: ReturnType<typeof boardLayout>['seats']): string {
+    const drawer = g && g.phase !== 'end' && g.phase !== 'summary' ? drawerOfGame(l, g)?.id : null;
+    const b = g?.phase === 'card' ? g.buzz : null;
+    const now = performance.now();
+    return seats.map(({ p, angle, k }) => {
+      const color = k === null ? null : g ? teamColor(k) : l.solo ? paletteColor(TEAM_PALETTE[k]?.id) : lanColor(l, k);
+      let cls = p.online ? '' : ' off';
+      let tag = '';
+      if (b?.by === p.id) { cls += ` bz-${b.state}`; tag = b.state === 'answer' ? 'Buzz&nbsp;!' : b.state === 'ok' ? '✓' : '✗'; }
+      else if (p.id === drawer) { cls += ' drawer'; tag = 'tire'; }
+      else if (g?.lock === p.id && bz.lockUntil > now) cls += ' locked';
+      const score = g?.players && k !== null ? `<b>${g.scores[k]}</b>` : '';
+      return `<div class="b-seat${cls}" data-pid="${esc(p.id)}" style="${at(angle, 1)};${color ? tint(color) : ''}"><i></i><span>${esc(p.name)}</span>${score}${tag ? `<em>${tag}</em>` : ''}</div>`;
+    }).join('');
+  }
+
+  /** Carte jouée encore posée sur le tapis (déjà comptée dans `played`, pas encore sur sa défausse). */
+  const resolvedOnTable = (g: Game) => (g.phase === 'result' && !state.awaitDraw) || state.outro === 'outcome' || state.outro === 'clearing';
+
+  /**
+   * Défausses : hors du tapis, chacune dans le coin de l'écran le plus proche de ses joueurs (bas d'abord :
+   * à 2 équipes, en bas à gauche et en bas à droite) ; une seule, commune, en chacun pour soi.
+   * Au plus 4 équipes : un coin chacune.
+   */
+  function discardPiles(g: Game, piles: ReturnType<typeof boardLayout>['piles']): string {
+    const played = g.played ?? [];
+    const tilts = [-9, 6, -3, 11, -6];
+    const corners = [
+      { cls: 'c-bl', angle: (3 * Math.PI) / 4 },
+      { cls: 'c-br', angle: Math.PI / 4 },
+      { cls: 'c-tl', angle: (5 * Math.PI) / 4 },
+      { cls: 'c-tr', angle: (7 * Math.PI) / 4 },
+    ];
+    const gap = (a: number, b: number) => { const d = Math.abs(a - b) % (2 * Math.PI); return Math.min(d, 2 * Math.PI - d); };
+    const free = [...corners];
+    return piles.map(({ team, angle }) => {
+      // Coin libre le plus proche (à égalité, le premier de la liste : en bas).
+      const pick = free.reduce((best, c) => (gap(c.angle, angle) < gap(best.angle, angle) - 1e-6 ? c : best), free[0] ?? corners[0]);
+      free.splice(free.indexOf(pick), 1);
+      const mine = team < 0 || team === g.team;
+      const raw = team < 0 ? played.reduce((x, y) => x + y, 0) : played[team] ?? 0;
+      const n = Math.max(0, raw - (mine && resolvedOnTable(g) ? 1 : 0));
+      const color = teamColor(team < 0 ? g.team : team);
+      const backs = Array.from({ length: Math.min(n, 5) }, (_, i) => `<div class="b-dcard" style="--r:${tilts[i]}deg;--d:${i}">${renderBack(color)}</div>`).join('');
+      const label = team < 0 ? 'Défausse' : esc(g.settings.teams[team]);
+      const caption = n ? `${team < 0 ? 'Défausse' : label} · ${plural(n, 'carte')}` : label;
+      const id = `discard-${team < 0 ? 'all' : team}`;
+      return `<div class="b-discard ${pick.cls}${n ? '' : ' empty'}${bd.incoming === id ? ' incoming' : ''}" id="${id}" style="${tint(color)}" role="img" aria-label="Défausse de ${label} : ${plural(n, 'carte')}">
+        ${backs}<span class="b-dlabel">${caption}</span></div>`;
+    }).join('');
+  }
+
+  /** La défausse où va la carte de l'équipe (ou du joueur) qui joue. */
+  const discardOf = (g: Game) => view.querySelector<HTMLElement>(g.players ? '#discard-all' : `#discard-${g.team}`);
+
+  function renderBoard() {
+    const lan = state.lan;
+    const l = lan?.lobby;
+    const g = state.game;
+    const tools = `<div class="board-tools"><button type="button" class="icon-btn" id="b-sound" aria-label="${bd.muted ? 'Activer le son' : 'Couper le son'}" aria-pressed="${bd.muted}">${bd.muted ? ICON.mute : ICON.sound}</button></div>`;
+    if (!bd.started) {
+      view.innerHTML = `<div class="board b-wait">
+        <h1 class="logo">One Word<span>in Song</span></h1>
+        <p class="b-lead">Écran commun de la partie</p>
+        <button type="button" class="btn go big" id="b-start" autofocus>Afficher le plateau</button>
+        <p class="note">Le plateau montre la carte, le chrono, les buzz et les scores. On joue avec les téléphones.</p>
+      </div>`;
+      const go = view.querySelector<HTMLButtonElement>('#b-start')!;
+      go.focus();
+      go.addEventListener('click', () => {
+        bd.started = true;
+        beep(880, 0.05); // le son ne marche qu'après un geste : on l'ouvre maintenant
+        void document.documentElement.requestFullscreen?.().catch(() => undefined);
+        boardConnect();
+        render();
+      });
+      return;
+    }
+    if (!l) {
+      view.innerHTML = `<div class="board b-wait">
+        <h1 class="logo">One Word<span>in Song</span></h1>
+        <p class="b-lead"><span class="spinner" aria-hidden="true"></span>${lan ? 'Connexion à la partie…' : 'En attente d’une partie…'}</p>
+        <p class="note">${bd.reason ? `${esc(bd.reason)}<br>` : ''}Créez une partie dans <b>Multijoueur Wi-Fi</b> : le plateau la rejoindra tout seul.</p>
+      </div>${tools}`;
+      bindBoardTools();
+      return;
+    }
+    const { seats, piles } = boardLayout(l, g);
+    const brand = `<div class="b-brand"><h1 class="logo">One Word<span>in Song</span></h1></div>`;
+    let left = brand;
+    let status = '';
+    let felt = '';
+    let color = l.solo || !l.teams.length ? null : lanColor(l, 0);
+    if (!g) {
+      // Salon : le QR code au milieu du tapis ; les joueurs prennent place autour à mesure qu'ils arrivent.
+      const n = l.players.filter((p) => p.online).length;
+      const qr = l.url ? renderSVG(l.url, { border: 2, whiteColor: '#ffffff', blackColor: '#0e0522' }) : '';
+      felt = `<div class="b-center b-join">
+        ${qr ? `<div class="qr" role="img" aria-label="QR code pour rejoindre">${qr}</div><p class="b-scan">Scannez pour jouer</p><p class="url">${esc(l.url!)}</p>` : '<p class="b-scan">Rejoignez la partie</p>'}
+        <p class="note">${qr ? 'ou, avec l’app : ' : 'Avec l’app : '}<b>Multijoueur Wi-Fi › Rejoindre une partie</b>${l.code ? ` · code <b class="code">${esc(l.code)}</b>` : ''}</p>
+      </div>`;
+      status = `<div class="b-text"><p class="b-where">Partie de <b>${esc(l.hostName)}</b>${l.solo ? ' · chacun pour soi' : ''}</p>
+        <p class="b-wait-line"><span class="spinner" aria-hidden="true"></span>${plural(n, 'joueur')} · ${esc(l.hostName)} lancera la partie</p></div>`;
+    } else {
+      const s = g.settings;
+      color = teamColor(g.team);
+      const team = esc(s.teams[g.team]);
+      const solo = Boolean(s.solo);
+      const drawerName = esc(drawerOfGame(l, g)?.name ?? '');
+      const cardOf = s.perTurn > 1 ? `Carte ${Math.min(g.turn.length + 1, s.perTurn)}/${s.perTurn} · ` : '';
+      const where = `${cardOf}Tour ${g.round}`;
+      const last = g.turn[g.turn.length - 1];
+      const toDraw = g.phase === 'ready' || (g.phase === 'result' && state.awaitDraw);
+      const bzOn = Boolean(s.buzzer && g.phase === 'card' && g.current);
+      state.dealing = false; // pas de distribution sur le plateau : les cartes viennent des joueurs
+      if (!solo) left = scoreboard(g); // chacun pour soi : les scores sont à côté des noms, autour du tapis
+      const slot = (inner: string) => `<div class="b-center"><div class="b-slot">${inner}</div></div>`;
+      const text = (title: string, sub: string) => `<div class="b-text"><p class="b-team-name">${team}</p><h2>${title}</h2><p class="b-where">${sub}</p></div>`;
+      if (g.phase === 'end') {
+        const top = leaders(g);
+        felt = `<div class="b-center b-final"><h2>${top.length > 1 ? 'Égalité&nbsp;!' : `${esc(s.teams[top[0]])} gagne&nbsp;!`}</h2>${ranking(g)}</div>`;
+        status = '<div class="b-text"><h2>Fin de la partie</h2><p class="b-where">Toutes les cartes ont été jouées.</p></div>';
+      } else if (toDraw) {
+        felt = slot(`<div class="b-empty"><span>${solo ? team : drawerName}</span>tire une carte</div>`);
+        status = `<p class="time" id="time">${s.seconds} s</p>${text(`À ${solo ? team : drawerName} de tirer`, where)}`;
+      } else if (g.phase === 'card' && g.current) {
+        felt = slot(`<div id="drawn" class="placed${state.arriving ? ' arriving' : ''}">${renderCard(getCard(g.current), color, { mode: 'word', timerBar: true })}</div>`);
+        const head = bzOn ? buzzHead(g) : '';
+        status = `<p class="time${state.secondsLeft <= 5 ? ' low' : ''}${g.buzz ? ' frozen' : ''}" id="time" aria-live="off">${state.secondsLeft} s</p>
+          <div class="b-text">${head || `<p class="b-team-name">${team}${s.buzzer ? ' · <span class="b-hint">une chanson&nbsp;? buzzez&nbsp;!</span>' : ''}</p><h2>${solo ? 'Tout le monde cherche' : `${team} cherche`}&nbsp;!</h2>`}
+          <p class="live" id="live" aria-live="polite">${liveText(g)}</p></div>`;
+      } else if (g.phase === 'result' || state.outro === 'outcome' || state.outro === 'clearing') {
+        felt = slot(`<div id="drawn" class="placed">${renderCard(getCard(last.cardId), color, { mode: 'reveal', found: last.found, by: finders(g, last.found, last.by) })}</div>`);
+        status = text(outcomeTitle(last), outcomeText(last, g));
+      } else {
+        const pts = g.turn.reduce((n, p) => n + (p.gains ? p.gains.reduce((x, y) => x + y, 0) : p.points), 0);
+        const won = solo ? s.teams.flatMap((name, i) => {
+          const n = g.turn.reduce((x, p) => x + (p.gains?.[i] ?? 0), 0);
+          return n ? [`${esc(name)} +${n}`] : [];
+        }).join(' · ') : '';
+        const after = g.deck.length === 0 ? 'Le paquet est vide : place au classement.' : `Ensuite : <b>${esc(s.teams[nextTeamIndex(g)])}</b>.`;
+        felt = `<div class="b-center b-summary">${turnLog(g, false)}</div>`;
+        status = `<div class="b-text"><p class="b-team-name">${solo ? `Carte de ${team}` : `Bilan du tour · ${team}`}</p><h2>${won || plural(pts, 'point')}</h2><p class="b-where">${after}</p></div>`;
+      }
+    }
+    const resuming = Boolean(g && g.phase === 'card' && g.buzz?.counting && bz.resumeAt > 0);
+    const bzCls = g?.phase === 'card' && g.buzz ? ` bz-${g.buzz.state}` : '';
+    view.innerHTML = `<div class="board b-game${g ? ` ph-${g.phase}` : ' b-lobby'}${bzCls}"${color ? ` style="${tint(color)}"` : ''}>
+      <header class="b-bar"><div class="b-left">${left}</div><div class="b-status">${status}</div></header>
+      <div class="b-table-wrap"><div class="b-table">
+        <div class="b-felt">${felt}</div>
+        ${g ? discardPiles(g, piles) : ''}
+        ${boardSeats(l, g, seats)}
+      </div></div>
+      ${resuming ? `<div class="resume-count" role="status"><span>Le chrono reprend dans</span><b id="resume-n">${Math.max(1, Math.ceil((bz.resumeAt - performance.now()) / 1000))}</b></div>` : ''}
+    </div>${tools}`;
+    if (g) {
+      const timeBar = view.querySelector<HTMLElement>('[data-bar]');
+      if (timeBar && countdown && countdown.remaining > 0) timeBar.style.transform = `scaleX(${countdown.remaining / (g.settings.seconds * 1000)})`;
+      syncBuzzTick();
+      // Fin du tour : les chansons de la dernière carte restent affichées, puis le bilan (comme sur les téléphones).
+      if (state.outro === 'outcome' && outroTimer === null) outroTimer = window.setTimeout(() => autoClear(g), OUTRO_MS);
+    }
+    bindBoardTools();
+  }
+
+  /** Plateau : la carte part de la place du joueur qui la tire, tourne en volant, se retourne en se posant. */
+  function boardArrive(from: DOMRect, target: HTMLElement, color: TeamColor): Promise<void> {
+    const to = target.getBoundingClientRect();
+    const fly = document.createElement('div');
+    fly.className = 'flying b-fly';
+    Object.assign(fly.style, { left: `${to.left}px`, top: `${to.top}px`, width: `${to.width}px`, height: `${to.height}px`, transformOrigin: '50% 50%' });
+    fly.innerHTML = `<div class="flip"><div class="face front">${target.innerHTML}</div><div class="face back">${renderBack(color)}</div></div>`;
+    document.body.append(fly);
+    const dx = from.left + from.width / 2 - (to.left + to.width / 2);
+    const dy = from.top + from.height / 2 - (to.top + to.height / 2);
+    const duration = 950; // comme l'attente des autres téléphones : le chrono part partout en même temps
+    const move = fly.animate([
+      { transform: `translate(${dx}px, ${dy}px) scale(.2) rotate(-200deg)`, opacity: 0.3, offset: 0, easing: 'cubic-bezier(.25,.7,.35,1)' },
+      { transform: `translate(${dx * 0.12}px, ${dy * 0.12}px) scale(.9) rotate(-12deg)`, opacity: 1, offset: 0.6, easing: 'ease-out' },
+      { transform: `translate(0, -8px) scale(1.04) rotate(${PLACED_TILT - 1}deg)`, offset: 0.88 },
+      { transform: `rotate(${PLACED_TILT}deg)`, offset: 1 },
+    ], { duration, fill: 'forwards' });
+    fly.querySelector<HTMLElement>('.flip')!.animate([
+      { transform: 'rotateY(180deg)', offset: 0 },
+      { transform: 'rotateY(180deg)', offset: 0.5 },
+      { transform: 'rotateY(0deg)', offset: 0.88 },
+      { transform: 'rotateY(0deg)', offset: 1 },
+    ], { duration, easing: 'cubic-bezier(.4,0,.2,1)', fill: 'forwards' });
+    return move.finished.catch(() => undefined).then(() => fly.remove());
+  }
+
+  /** Plateau : la carte terminée se retourne et part sur la défausse (`from` : où elle était posée). */
+  function boardDiscard(from: DOMRect, html: string, color: TeamColor) {
+    const pile = state.game ? discardOf(state.game) : null;
+    if (!pile || reducedMotion() || typeof Element.prototype.animate !== 'function') return;
+    const to = pile.getBoundingClientRect();
+    const fly = document.createElement('div');
+    fly.className = 'flying b-fly';
+    Object.assign(fly.style, { left: `${from.left}px`, top: `${from.top}px`, width: `${from.width}px`, height: `${from.height}px`, transformOrigin: '50% 50%' });
+    fly.innerHTML = `<div class="flip"><div class="face front">${html}</div><div class="face back">${renderBack(color)}</div></div>`;
+    document.body.append(fly);
+    bd.incoming = pile.id; // la carte du dessus n'apparaît qu'à l'arrivée (même si le plateau se redessine)
+    pile.classList.add('incoming');
+    const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+    const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+    const scale = to.width / from.width;
+    const duration = 750;
+    fly.animate([
+      { transform: `rotate(${PLACED_TILT}deg)` },
+      { transform: `translate(${dx * 0.25}px, ${dy * 0.25 - 30}px) scale(${0.6 + scale * 0.4}) rotate(-8deg)`, offset: 0.4 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${scale}) rotate(${-14 + Math.random() * 10}deg)` },
+    ], { duration, easing: 'cubic-bezier(.45,0,.3,1)', fill: 'forwards' });
+    fly.querySelector<HTMLElement>('.flip')!.animate([
+      { transform: 'rotateY(0deg)' },
+      { transform: 'rotateY(180deg)', offset: 0.45 },
+      { transform: 'rotateY(180deg)' },
+    ], { duration, easing: 'ease-in-out', fill: 'forwards' }).finished.catch(() => undefined).then(() => {
+      fly.remove();
+      if (bd.incoming === pile.id) bd.incoming = null;
+      const now = view.querySelector<HTMLElement>(`#${pile.id}`); // la pile a pu être redessinée pendant le vol
+      if (now) { now.classList.remove('incoming', 'bump'); void now.offsetWidth; now.classList.add('bump'); }
+      tossSound();
+    });
+  }
+
+  function bindBoardTools() {
+    view.querySelector('#b-sound')?.addEventListener('click', () => {
+      bd.muted = !bd.muted;
+      setMuted(bd.muted);
+      if (!bd.muted) beep(880, 0.05);
+      render();
+    });
   }
 
   /* ---------------- Galerie ---------------- */

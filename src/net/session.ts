@@ -24,6 +24,8 @@ export interface HostHooks {
 export class HostSession {
   seq = 0;
   private peers = new Map<string, string>();
+  /** Écrans communs (plateau) : ils reçoivent tout, n'agissent sur rien. */
+  private boards = new Set<string>();
   private seen = new Map<string, number>();
   private beat: ReturnType<typeof setInterval> | null = null;
 
@@ -63,6 +65,7 @@ export class HostSession {
     if (ev.type === 'join') { this.seen.set(ev.peer, this.now()); return; }
     if (ev.type === 'leave') {
       this.seen.delete(ev.peer);
+      if (this.boards.delete(ev.peer)) { this.changed(); return; }
       const id = this.peers.get(ev.peer);
       this.peers.delete(ev.peer);
       const p = this.lobby.players.find((x) => x.id === id);
@@ -73,6 +76,10 @@ export class HostSession {
     const m = ev.data as Up | null;
     if (!m || typeof m !== 'object') return;
     if (m.t === 'hello') { this.hello(ev.peer, m); return; }
+    if (this.boards.has(ev.peer)) {
+      if (m.t === 'resync') this.send(ev.peer, { t: 'sync', seq: this.seq, snap: this.hooks.snapshot() });
+      return; // un plateau ne joue pas
+    }
     const id = this.peers.get(ev.peer);
     if (!id) return;
     if (m.t === 'team') { if (joinTeam(this.lobby, id, m.team)) this.changed(); }
@@ -84,6 +91,7 @@ export class HostSession {
     if (m.v !== PROTOCOL) { this.send(peer, { t: 'refused', reason: VERSION_MISMATCH }); return; }
     if (m.gid && m.gid !== this.lobby.gid) { this.send(peer, { t: 'refused', reason: "Cette partie n'existe plus." }); return; }
     const id = String(m.id).slice(0, 40);
+    if (m.role === 'board') { this.board(peer, id); return; }
     const name = String(m.name ?? '').trim().slice(0, 20) || 'Joueur';
     let p = this.lobby.players.find((x) => x.id === id);
     if (!p) {
@@ -105,8 +113,18 @@ export class HostSession {
     if (this.lobby.started) this.send(peer, { t: 'sync', seq: this.seq, snap: this.hooks.snapshot() });
   }
 
+  /** Un écran commun arrive (ou revient) : le salon, et la partie si elle a commencé. */
+  private board(peer: string, id: string) {
+    if (this.peers.has(peer)) return; // déjà joueur sur cette connexion
+    this.boards.add(peer);
+    this.send(peer, { t: 'welcome', you: id, v: PROTOCOL });
+    this.changed();
+    if (this.lobby.started) this.send(peer, { t: 'sync', seq: this.seq, snap: this.hooks.snapshot() });
+  }
+
   /** Le salon a changé : tout le monde le reçoit. */
   changed(): void {
+    this.lobby.boards = this.boards.size;
     this.broadcast({ t: 'lobby', lobby: this.lobby });
     this.hooks.onLobby(this.lobby);
   }
@@ -154,6 +172,8 @@ export class GuestSession {
     public readonly me: { id: string; name: string },
     private readonly hooks: GuestHooks,
     private readonly now: () => number = () => Date.now(),
+    /** `board` : écran commun (plateau), qui suit la partie sans y jouer. */
+    private readonly role?: 'board',
   ) {}
 
   /** Première connexion : échoue (exception) si l'hôte ne répond pas. */
@@ -175,7 +195,7 @@ export class GuestSession {
       else this.onMessage(ev.data as Down | null);
     });
     this.lastSeen = this.now();
-    this.write({ t: 'hello', id: this.me.id, name: this.me.name, v: PROTOCOL, ...(this.gid ? { gid: this.gid } : {}) });
+    this.write({ t: 'hello', id: this.me.id, name: this.me.name, v: PROTOCOL, ...(this.gid ? { gid: this.gid } : {}), ...(this.role ? { role: this.role } : {}) });
     this.setStatus('online');
   }
 
